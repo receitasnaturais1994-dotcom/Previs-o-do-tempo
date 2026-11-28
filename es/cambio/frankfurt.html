@@ -23,7 +23,14 @@
         .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; text-align: left; }
         .detail-card { background: rgba(255,255,255,0.08); padding: 15px; border-radius: 14px; font-size: 14px; }
         .detail-card span { display: block; color: rgba(255,255,255,0.6); font-size: 12px; margin-bottom: 4px; }
-        .cta-box { margin-top: 30px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
+        .editorial-section { margin-top: 24px; text-align: left; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 22px; line-height: 1.7; font-size: 14px; color: rgba(255,255,255,0.88); }
+        .editorial-section h2 { font-size: 18px; color: #74c0fc; margin-bottom: 12px; font-weight: 600; }
+        .editorial-section h3 { font-size: 15px; color: #fff; margin: 16px 0 6px; font-weight: 600; }
+        .editorial-section p { margin-bottom: 12px; }
+        .editorial-section ul { margin: 8px 0 14px 20px; }
+        .editorial-section li { margin-bottom: 7px; }
+        .editorial-section p:last-child { margin-bottom: 0; }
+        .cta-box { margin-top: 24px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
         .cta-box p { font-size: 14px; margin-bottom: 12px; color: rgba(255,255,255,0.9); }
         .btn-home { display: inline-block; background: #4dabf7; color: #0b192c; padding: 10px 20px; border-radius: 12px; font-weight: bold; text-decoration: none; font-size: 14px; transition: background 0.2s; }
         .btn-home:hover { background: #74c0fc; }
@@ -39,6 +46,47 @@
         <h1>Mercado de Divisas de Fráncfort</h1>
         <div class="location-sub">📍 Distrito Bancario de Fráncfort (Tipos de Cambio EUR en Vivo)</div>
         <div id="exchange-box"><p style="color: rgba(255,255,255,0.7); padding: 20px;">Obteniendo cotizaciones en vivo...</p></div>
+
+        <article class="editorial-section">
+            <h2>Panorama del Euro (EUR) y del Mercado Cambiario en Fráncfort</h2>
+            <p>
+                El <strong>distrito bancario de Fráncfort</strong> es uno de los núcleos financieros más relevantes de Europa y sede del <strong>Banco Central Europeo (BCE)</strong>, además de concentrar entidades bancarias, gestoras de activos y mesas de tesorería. Seguir el <strong>Euro (EUR)</strong> desde Fráncfort ayuda a comprender tanto las condiciones monetarias y económicas de la eurozona como el flujo de capitales y comercio entre Europa y el resto del mundo.
+            </p>
+            <p>
+                Cuando el panel muestra la base <strong>1,00 EUR</strong>, cada valor indica cuántas unidades de la moneda extranjera equivalen a un euro en la cotización de referencia consultada. Este seguimiento facilita comparar el poder adquisitivo relativo del euro en comercio exterior, viajes, remesas y análisis macroeconómico.
+            </p>
+
+            <h3>Cómo leer los pares de referencia mostrados en la página</h3>
+            <p>
+                Cada divisa comparada frente al euro responde a equilibrios propios de tasas de interés, actividad económica y flujos financieros:
+            </p>
+            <ul>
+                <li><strong>Dólar Estadounidense (EUR/USD):</strong> Indica cuántos dólares estadounidenses vale un euro. Es el par más negociado y seguido del mercado cambiario global, sensible al diferencial de tasas entre el BCE y la Reserva Federal, datos de inflación y empleo en ambas regiones y el tono general del dólar.</li>
+                <li><strong>Libra Esterlina (EUR/GBP):</strong> Refleja la relación entre la moneda común europea y la divisa del Reino Unido, influida por las decisiones del Bank of England y del BCE, indicadores económicos europeos y británicos y los flujos comerciales entre ambos bloques.</li>
+                <li><strong>Real Brasileño (EUR/BRL):</strong> Muestra cuántos reales brasileños equivalen a un euro, combinando la trayectoria internacional del euro con factores domésticos de Brasil como la tasa Selic, la inflación, la dinámica fiscal, las materias primas y los flujos de capital.</li>
+                <li><strong>Franco Suizo (EUR/CHF):</strong> Conecta la eurozona con Suiza y suele observarse de cerca por el diferencial de tasas entre el BCE y el Banco Nacional Suizo, el superávit de cuenta corriente suizo y el papel del franco en episodios de aversión o búsqueda de riesgo.</li>
+            </ul>
+
+            <h3>Factores clave que mueven el Euro (EUR)</h3>
+            <p>
+                Las variaciones del euro a lo largo de los días, semanas y meses suelen responder a un conjunto de variables económicas y financieras amplias:
+            </p>
+            <ul>
+                <li><strong>Política monetaria del Banco Central Europeo (BCE):</strong> Decisiones sobre tasas de interés oficiales, proyecciones de inflación en la eurozona, ritmo de balance y comunicaciones del consejo de gobierno influyen directamente en los rendimientos europeos y en la divisa.</li>
+                <li><strong>Actividad económica, inflación y comercio en la eurozona:</strong> Datos de crecimiento del PIB, índice de precios al consumidor (IPCA), empleo, confianza industrial y balanza comercial en economías clave como Alemania y Francia ayudan a calibrar el pulso de la región.</li>
+                <li><strong>Diferencial de tasas y apetito de riesgo global:</strong> Los movimientos de las tasas en Estados Unidos, el Reino Unido y Suiza, junto con los cambios en el sentimiento de riesgo internacional, redefinen los flujos entre divisas.</li>
+                <li><strong>Dinámica de las monedas cruzadas (USD, GBP, BRL y CHF):</strong> En las cotizaciones frente a otras divisas, los acontecimientos macroeconómicos y monetarios de cada contraparte también inciden de forma directa en el tipo de cambio observado.</li>
+            </ul>
+
+            <h3>Tipo de cambio de referencia frente a operación práctica y carácter informativo</h3>
+            <p>
+                Las cotizaciones mostradas corresponden a una referencia informativa de mercado/API abierta y pueden diferir de las tasas finales aplicadas en transferencias internacionales, cambio de moneda, tarjetas o intermediarios financieros debido a márgenes (<em>spreads</em>), comisiones, impuestos y horarios de actualización. Observar el tipo de cambio en horizontes más amplios evita sacar conclusiones a partir de movimientos aislados de una sola sesión.
+            </p>
+            <p>
+                Todo el contenido de esta página tiene fines estrictamente informativos y educativos. Los datos, descripciones y comentarios mostrados no constituyen asesoramiento financiero, recomendación de inversión, oferta de operaciones cambiarias ni garantía de resultados futuros.
+            </p>
+        </article>
+
         <div class="cta-box">
             <p>Explora el pronóstico climático global, centros financieros e inteligencia multiactivo.</p>
             <a href="../../index.html" class="btn-home">Abrir Portal Global Metis 🚀</a>
