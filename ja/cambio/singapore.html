@@ -23,7 +23,14 @@
         .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; text-align: left; }
         .detail-card { background: rgba(255,255,255,0.08); padding: 15px; border-radius: 14px; font-size: 14px; }
         .detail-card span { display: block; color: rgba(255,255,255,0.6); font-size: 12px; margin-bottom: 4px; }
-        .cta-box { margin-top: 30px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
+        .editorial-section { margin-top: 24px; text-align: left; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 22px; line-height: 1.75; font-size: 14px; color: rgba(255,255,255,0.88); }
+        .editorial-section h2 { font-size: 18px; color: #74c0fc; margin-bottom: 12px; font-weight: 600; }
+        .editorial-section h3 { font-size: 15px; color: #fff; margin: 16px 0 6px; font-weight: 600; }
+        .editorial-section p { margin-bottom: 12px; }
+        .editorial-section ul { margin: 8px 0 14px 20px; }
+        .editorial-section li { margin-bottom: 7px; }
+        .editorial-section p:last-child { margin-bottom: 0; }
+        .cta-box { margin-top: 24px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
         .cta-box p { font-size: 14px; margin-bottom: 12px; color: rgba(255,255,255,0.9); }
         .btn-home { display: inline-block; background: #4dabf7; color: #0b192c; padding: 10px 20px; border-radius: 12px; font-weight: bold; text-decoration: none; font-size: 14px; transition: background 0.2s; }
         .btn-home:hover { background: #74c0fc; }
@@ -39,6 +46,46 @@
         <h1>シンガポール外国為替市場</h1>
         <div class="location-sub">📍 マリーナベイ・シンガポール（SGD リアルタイムレート）</div>
         <div id="exchange-box"><p style="color: rgba(255,255,255,0.7); padding: 20px;">最新為替レートを取得中...</p></div>
+
+        <article class="editorial-section">
+            <h2>マリーナベイ・シンガポールとシンガポールドル（SGD）為替市場の概要</h2>
+            <p>
+                <strong>マリーナベイ・シンガポール</strong>は、東南アジアおよびアジア太平洋地域を代表する金融・ビジネス・外国為替取引の中心地の一つであり、国際銀行、資産運用会社、証券・決済インフラ、多国籍企業の拠点が集積しています。シンガポールから<strong>シンガポールドル（SGD）</strong>の為替レートを確認することは、通貨バスケット制度を通じた金融政策やインフレ・貿易動向だけでなく、アジア域内の資金フローやグローバル金利環境の影響を把握する手がかりになります。
+            </p>
+            <p>
+                表示パネルでは<strong>基準：1.00 SGD</strong>を起点として、参照レートに基づき1シンガポールドルが各通貨の何単位に相当するかを示しています。国際貿易や海外渡航・出張、送金、経済動向の比較を行う際の目安として確認できます。
+            </p>
+
+            <h3>表示されている通貨ペアの見方</h3>
+            <p>
+                1シンガポールドルに対して表示される各通貨のレートは、それぞれ異なる金融政策や経済ファンダメンタルズ、資金需給のバランスを反映しています。
+            </p>
+            <ul>
+                <li><strong>米ドル（SGD/USD）：</strong> 1シンガポールドルが何米ドルに相当するかを示し、シンガポール金融管理局（MAS）によるS$NEER（名目実効為替レート）の政策運営やインフレ動向と、米連邦準備制度理事会（FRB）の金融政策・米国債利回りやグローバルなドル相場の流れに影響されます。</li>
+                <li><strong>ユーロ（SGD/EUR）：</strong> 1シンガポールドルが何ユーロに相当するかを示し、SGD側のバスケット運営・貿易要因に加えて、欧州中央銀行（ECB）の金融政策やユーロ圏の景気・インフレ動向、対米ドルでのユーロ相場の動きが反映されます。</li>
+                <li><strong>ブラジルレアル（SGD/BRL）：</strong> 1シンガポールドルが何ブラジルレアルに相当するかを示し、SGD側の要因に加えて、ブラジルの政策金利（Selic）、インフレ率、財政動向、コモディティ市況や新興国市場への資金フローなどの影響を受けます。</li>
+                <li><strong>日本円（SGD/JPY）：</strong> 1シンガポールドルが何日本円に相当するかを示し、SGD側の動向と、日本銀行（BoJ）の金融政策・国内金利、日米金利差やグローバルなリスク選好・リスク回避による円相場の変動などが組み合わさって動きます。</li>
+            </ul>
+
+            <h3>シンガポールドル（SGD）の為替レートを動かす主な要因</h3>
+            <p>
+                シンガポールドルの為替レートが日々や中長期で変動する背景には、主に次のような経済・金融要因があります。
+            </p>
+            <ul>
+                <li><strong>シンガポール金融管理局（MAS）のS$NEER政策とインフレ動向：</strong> MASは金利ではなく主要貿易相手通貨バスケットに対する名目実効為替レート（S$NEER）の傾き・中心値・バンド幅を調整して物価安定を図る枠組みを採用しており、コアCPIなどのインフレ指標や政策見直しはSGDの水準や方向性に直結します。</li>
+                <li><strong>対外貿易・製造業・観光・地域経済指標：</strong> 高い貿易開放度を持つシンガポールでは、輸出入統計、エレクトロニクスや製造業の生産・PMI、物流・観光・金融サービス需要、アジア地域の景気動向が経済環境を映し出します。</li>
+                <li><strong>グローバル金利・米ドル動向と相手通貨の事情：</strong> 米国金利や世界の資本フロー、米ドルの強弱に加え、EUR、BRL、JPYそれぞれの国内経済や中央銀行の動向も各クロスレートの水準に影響します。</li>
+            </ul>
+
+            <h3>参考レートと実取引の違い・ご留意事項</h3>
+            <p>
+                本ページに表示されるレートはオープン為替レートAPIおよび市場参照データに基づく情報であり、銀行送金、両替所、カード決済や金融機関で実際に適用されるレートとは異なる場合があります。実際の取引ではスプレッド（売値と買値の差）、手数料、税金、更新タイミングなどが加味されるため、単日の変動だけでなく中長期的な推移もあわせて確認することが役立ちます。
+            </p>
+            <p>
+                本ページの掲載情報は情報提供および学習・参考を目的としたものであり、金融・投資助言、売買の推奨・勧誘、外国為替取引の提供や将来の成果を保証するものではありません。
+            </p>
+        </article>
+
         <div class="cta-box">
             <p>世界の天気予報、金融ハブ、マルチアセット情報もあわせてチェックできます。</p>
             <a href="../../index.html" class="btn-home">Global Metis ポータルを開く 🚀</a>
