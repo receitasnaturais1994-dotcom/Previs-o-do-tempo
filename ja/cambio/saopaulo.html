@@ -23,7 +23,14 @@
         .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; text-align: left; }
         .detail-card { background: rgba(255,255,255,0.08); padding: 15px; border-radius: 14px; font-size: 14px; }
         .detail-card span { display: block; color: rgba(255,255,255,0.6); font-size: 12px; margin-bottom: 4px; }
-        .cta-box { margin-top: 30px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
+        .editorial-section { margin-top: 24px; text-align: left; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 22px; line-height: 1.75; font-size: 14px; color: rgba(255,255,255,0.88); }
+        .editorial-section h2 { font-size: 18px; color: #74c0fc; margin-bottom: 12px; font-weight: 600; }
+        .editorial-section h3 { font-size: 15px; color: #fff; margin: 16px 0 6px; font-weight: 600; }
+        .editorial-section p { margin-bottom: 12px; }
+        .editorial-section ul { margin: 8px 0 14px 20px; }
+        .editorial-section li { margin-bottom: 7px; }
+        .editorial-section p:last-child { margin-bottom: 0; }
+        .cta-box { margin-top: 24px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
         .cta-box p { font-size: 14px; margin-bottom: 12px; color: rgba(255,255,255,0.9); }
         .btn-home { display: inline-block; background: #4dabf7; color: #0b192c; padding: 10px 20px; border-radius: 12px; font-weight: bold; text-decoration: none; font-size: 14px; transition: background 0.2s; }
         .btn-home:hover { background: #74c0fc; }
@@ -39,6 +46,46 @@
         <h1>サンパウロ外国為替市場</h1>
         <div class="location-sub">📍 パウリスタ通り・ファリアリマ（BRL リアルタイムレート）</div>
         <div id="exchange-box"><p style="color: rgba(255,255,255,0.7); padding: 20px;">最新為替レートを取得中...</p></div>
+
+        <article class="editorial-section">
+            <h2>パウリスタ通り・ファリアリマとブラジルレアル（BRL）為替市場の概要</h2>
+            <p>
+                <strong>パウリスタ通り・ファリアリマ</strong>は、ブラジルおよび中南米を代表する金融・ビジネス・外国為替取引の中心地であり、銀行、資産運用会社、証券・ディーリング部門、多国籍企業の拠点が集積しています。サンパウロから<strong>ブラジルレアル（BRL）</strong>の為替レートを確認することは、ブラジルの金融政策やインフレ・財政動向だけでなく、コモディティ市況や新興国市場への資金フローを把握する手がかりになります。
+            </p>
+            <p>
+                表示パネルでは<strong>基準：1.00 BRL</strong>を起点として、参照レートに基づき1ブラジルレアルが各通貨の何単位に相当するかを示しています。国際貿易や送金、海外渡航、経済動向の比較を行う際の目安として確認できます。
+            </p>
+
+            <h3>表示されている通貨ペアの見方</h3>
+            <p>
+                1ブラジルレアルに対して表示される各通貨のレートは、それぞれ異なる金融政策や経済ファンダメンタルズ、資金需給のバランスを反映しています。
+            </p>
+            <ul>
+                <li><strong>米ドル（BRL/USD）：</strong> 1ブラジルレアルが何米ドルに相当するかを示し、ブラジル中央銀行の政策金利（Selic）と米連邦準備制度理事会（FRB）の金利差や米国債利回り、ブラジルの財政・インフレ見通し、貿易収支やグローバルなドル相場の流れに影響されます。</li>
+                <li><strong>ユーロ（BRL/EUR）：</strong> 1ブラジルレアルが何ユーロに相当するかを示し、BRL側の国内金利・財政・コモディティ要因に加えて、欧州中央銀行（ECB）の金融政策やユーロ圏の景気・インフレ動向、対米ドルでのユーロ相場の動きが反映されます。</li>
+                <li><strong>英ポンド（BRL/GBP）：</strong> 1ブラジルレアルが何英ポンドに相当するかを示し、BRL側の要因に加えて、イングランド銀行（BoE）の金融政策や英国のインフレ・雇用・景気指標、対米ドルでのポンド相場の動きなどが組み合わさって動きます。</li>
+                <li><strong>日本円（BRL/JPY）：</strong> 1ブラジルレアルが何日本円に相当するかを示し、ブラジルと日本の金利差や日本銀行（BoJ）の金融政策・国内金利、グローバルなリスク選好・リスク回避による円相場の変動などが反映されます。</li>
+            </ul>
+
+            <h3>ブラジルレアル（BRL）の為替レートを動かす主な要因</h3>
+            <p>
+                ブラジルレアルの為替レートが日々や中長期で変動する背景には、主に次のような経済・金融要因があります。
+            </p>
+            <ul>
+                <li><strong>ブラジル中央銀行の金融政策（Selic）とインフレ・財政動向：</strong> 基準金利（Selic）の水準や今後の引き締め・引き下げ見通し、消費者物価指数（IPCA）やインフレ期待、財政収支・公的債務の持続性に関する評価は、金利魅力度や為替レートに直結します。</li>
+                <li><strong>鉄鉱石・原油・農産物などのコモディティ市況と貿易収支：</strong> 鉄鉱石や原油、大豆・砂糖・コーヒーなどの国際価格や海外需要、輸出入のバランスは、ブラジルの外貨獲得力や交易条件、企業・経済のファンダメンタルズに関わります。</li>
+                <li><strong>米国金利・グローバルなリスク選好と資金フロー：</strong> 米国債利回りやFRBの政策見通し、世界的なリスク選好・リスク回避の変化、海外投資家による新興国資産やキャリー取引の資金流入出も日々の値動きに反映されます。</li>
+            </ul>
+
+            <h3>参考レートと実取引の違い・ご留意事項</h3>
+            <p>
+                本ページに表示されるレートはオープン為替レートAPIおよび市場参照データに基づく情報であり、銀行送金、両替所、カード決済や金融機関で実際に適用されるレートとは異なる場合があります。実際の取引ではスプレッド（売値と買値の差）、手数料、税金、更新タイミングなどが加味されるため、単日の変動だけでなく中長期的な推移もあわせて確認することが役立ちます。
+            </p>
+            <p>
+                本ページの掲載情報は情報提供および学習・参考を目的としたものであり、金融・投資助言、売買の推奨・勧誘、外国為替取引の提供や将来の成果を保証するものではありません。
+            </p>
+        </article>
+
         <div class="cta-box">
             <p>世界の天気予報、金融ハブ、マルチアセット情報もあわせてチェックできます。</p>
             <a href="../../index.html" class="btn-home">Global Metis ポータルを開く 🚀</a>
