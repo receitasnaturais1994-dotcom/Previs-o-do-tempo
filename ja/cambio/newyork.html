@@ -23,7 +23,14 @@
         .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; text-align: left; }
         .detail-card { background: rgba(255,255,255,0.08); padding: 15px; border-radius: 14px; font-size: 14px; }
         .detail-card span { display: block; color: rgba(255,255,255,0.6); font-size: 12px; margin-bottom: 4px; }
-        .cta-box { margin-top: 30px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
+        .editorial-section { margin-top: 24px; text-align: left; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 22px; line-height: 1.75; font-size: 14px; color: rgba(255,255,255,0.88); }
+        .editorial-section h2 { font-size: 18px; color: #74c0fc; margin-bottom: 12px; font-weight: 600; }
+        .editorial-section h3 { font-size: 15px; color: #fff; margin: 16px 0 6px; font-weight: 600; }
+        .editorial-section p { margin-bottom: 12px; }
+        .editorial-section ul { margin: 8px 0 14px 20px; }
+        .editorial-section li { margin-bottom: 7px; }
+        .editorial-section p:last-child { margin-bottom: 0; }
+        .cta-box { margin-top: 24px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
         .cta-box p { font-size: 14px; margin-bottom: 12px; color: rgba(255,255,255,0.9); }
         .btn-home { display: inline-block; background: #4dabf7; color: #0b192c; padding: 10px 20px; border-radius: 12px; font-weight: bold; text-decoration: none; font-size: 14px; transition: background 0.2s; }
         .btn-home:hover { background: #74c0fc; }
@@ -39,6 +46,46 @@
         <h1>ニューヨーク外国為替市場</h1>
         <div class="location-sub">📍 マンハッタン・ニューヨーク（USD リアルタイムレート）</div>
         <div id="exchange-box"><p style="color: rgba(255,255,255,0.7); padding: 20px;">最新為替レートを取得中...</p></div>
+
+        <article class="editorial-section">
+            <h2>マンハッタン・ニューヨークと米ドル（USD）為替市場の概要</h2>
+            <p>
+                <strong>マンハッタン・ニューヨーク</strong>は、世界最大の金融・資本市場の一つであり、外国為替取引、米国債市場、国際決済、資産運用の中枢として機能しています。ニューヨークから<strong>米ドル（USD）</strong>の為替レートを確認することは、米国の金融政策や景気・インフレ動向だけでなく、世界の金利環境や国際的な資金フローの方向性を把握する手がかりになります。
+            </p>
+            <p>
+                表示パネルでは<strong>基準：1.00 USD</strong>を起点として、参照レートに基づき1米ドルが各通貨の何単位に相当するかを示しています。国際貿易や海外渡航、送金、経済比較を行う際の目安として確認できます。
+            </p>
+
+            <h3>表示されている通貨ペアの見方</h3>
+            <p>
+                1米ドルに対して表示される各通貨のレートは、それぞれ異なる金融政策や経済ファンダメンタルズ、市場需給のバランスを反映しています。
+            </p>
+            <ul>
+                <li><strong>ユーロ（USD/EUR）：</strong> 1米ドルが何ユーロに相当するかを示し、米連邦準備制度理事会（FRB）と欧州中央銀行（ECB）の金利差や金融政策見通し、米国・ユーロ圏の景気やインフレ動向、世界的なリスク選好の変化に影響されます。</li>
+                <li><strong>英ポンド（USD/GBP）：</strong> 1米ドルが何英ポンドに相当するかを示し、米国と英国の金利差やインフレ・雇用・景気指標、FRBとイングランド銀行（BoE）の政策スタンスの違いなどを映し出します。</li>
+                <li><strong>ブラジルレアル（USD/BRL）：</strong> 1米ドルが何ブラジルレアルに相当するかを示し、米金利やドル相場の流れに加えて、ブラジルの政策金利（Selic）、インフレ率、財政動向、コモディティ市況や新興国市場への資金フローなどの影響を受けます。</li>
+                <li><strong>日本円（USD/JPY）：</strong> 1米ドルが何日本円に相当するかを示し、日米金利差やFRBと日本銀行（BoJ）の金融政策・国内金利、日米の物価・景気指標、市場におけるリスク選好・リスク回避の動向などが組み合わさって動きます。</li>
+            </ul>
+
+            <h3>米ドル（USD）の為替レートを動かす主な要因</h3>
+            <p>
+                米ドルの為替レートが日々や中長期で変動する背景には、主に次のような経済・金融要因があります。
+            </p>
+            <ul>
+                <li><strong>米連邦準備制度理事会（FRB）の金融政策と米国債利回り：</strong> 政策金利（FFレート）の水準や見通し、インフレ率（CPI・PCE）、米国債利回りの動きやFOMC声明・経済予測は、ドル建て資産の魅力や為替相場に直結します。</li>
+                <li><strong>米国の雇用・消費・景気・貿易指標：</strong> 非農業部門雇用者数、失業率、個人消費支出、GDP成長率、ISM景況感指数、貿易・財政関連データなどは、米国経済の強弱や金利見通しの前提となります。</li>
+                <li><strong>グローバルなリスク環境と相手通貨の事情：</strong> 世界的な景気サイクルや地政学・金融市場の変動に伴う資金移動に加え、EUR、GBP、BRL、JPYそれぞれの国内経済や中央銀行の動向も各レートの水準に影響します。</li>
+            </ul>
+
+            <h3>参考レートと実取引の違い・ご留意事項</h3>
+            <p>
+                本ページに表示されるレートはオープン為替レートAPIおよび市場参照データに基づく情報であり、銀行送金、両替所、カード決済や金融機関で実際に適用されるレートとは異なる場合があります。実際の取引ではスプレッド（売値と買値の差）、手数料、税金、更新タイミングなどが加味されるため、単日の変動だけでなく中長期的な推移もあわせて確認することが役立ちます。
+            </p>
+            <p>
+                本ページの掲載情報は情報提供および学習・参考を目的としたものであり、金融・投資助言、売買の推奨・勧誘、外国為替取引の提供や将来の成果を保証するものではありません。
+            </p>
+        </article>
+
         <div class="cta-box">
             <p>世界の天気予報、金融ハブ、マルチアセット情報もあわせてチェックできます。</p>
             <a href="../../index.html" class="btn-home">Global Metis ポータルを開く 🚀</a>
