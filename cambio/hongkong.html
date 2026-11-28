@@ -22,7 +22,14 @@
         .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; text-align: left; }
         .detail-card { background: rgba(255,255,255,0.08); padding: 15px; border-radius: 14px; font-size: 14px; }
         .detail-card span { display: block; color: rgba(255,255,255,0.6); font-size: 12px; margin-bottom: 4px; }
-        .cta-box { margin-top: 30px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
+        .editorial-section { margin-top: 24px; text-align: left; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 22px; line-height: 1.7; font-size: 14px; color: rgba(255,255,255,0.88); }
+        .editorial-section h2 { font-size: 18px; color: #74c0fc; margin-bottom: 12px; font-weight: 600; }
+        .editorial-section h3 { font-size: 15px; color: #fff; margin: 16px 0 6px; font-weight: 600; }
+        .editorial-section p { margin-bottom: 12px; }
+        .editorial-section ul { margin: 8px 0 14px 20px; }
+        .editorial-section li { margin-bottom: 7px; }
+        .editorial-section p:last-child { margin-bottom: 0; }
+        .cta-box { margin-top: 24px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
         .cta-box p { font-size: 14px; margin-bottom: 12px; color: rgba(255,255,255,0.9); }
         .btn-home { display: inline-block; background: #4dabf7; color: #0b192c; padding: 10px 20px; border-radius: 12px; font-weight: bold; text-decoration: none; font-size: 14px; transition: background 0.2s; }
         .btn-home:hover { background: #74c0fc; }
@@ -46,6 +53,45 @@
         </div>
 
         <div id="exchange-box"><p style="color: #ff6b6b;">Loading live currency data...</p></div>
+
+        <article class="editorial-section">
+            <h2>Central, Hong Kong and the Hong Kong Dollar (HKD) Foreign Exchange Market</h2>
+            <p>
+                <strong>Central in Hong Kong</strong> anchors one of Asia's premier international banking, capital markets, wealth management, and foreign exchange hubs, serving as a vital financial bridge connecting Mainland China with global markets. Tracking the <strong>Hong Kong Dollar (HKD)</strong> from Central highlights a currency regime designed around exchange-rate stability alongside regional capital flows, domestic liquidity conditions, and global interest rate cycles.
+            </p>
+            <p>
+                The live rate module uses <strong>Base: 1.00 HKD</strong> as its starting point, showing how many units of each quoted currency equal one Hong Kong dollar based on reference market data. It provides a practical benchmark for trade, travel, remittances, and cross-currency comparisons.
+            </p>
+
+            <h3>How to Read the Displayed Currency Pairs</h3>
+            <p>
+                Each rate relative to 1.00 HKD reflects the currency's linked-exchange-rate anchor together with the monetary policy, macro backdrop, and market dynamics of the counter-currency:
+            </p>
+            <ul>
+                <li><strong>US Dollar (HKD/USD):</strong> Shows how many U.S. dollars one Hong Kong dollar buys. Under Hong Kong's Linked Exchange Rate System managed by the Hong Kong Monetary Authority (HKMA), HKD trades within a convertibility band against USD (around 7.75 to 7.85 HKD per USD), meaning HKD/USD stays tightly anchored while domestic liquidity and HIBOR adjust with capital flows and U.S. rates.</li>
+                <li><strong>Euro (HKD/EUR):</strong> Shows how many euros one Hong Kong dollar buys. Because HKD tracks closely with USD, movements in HKD/EUR largely mirror broader EUR/USD fluctuations driven by European Central Bank (ECB) and U.S. Federal Reserve policy expectations, eurozone and U.S. data, and global risk sentiment.</li>
+                <li><strong>British Pound (HKD/GBP):</strong> Shows how many British pounds one Hong Kong dollar buys, reflecting HKD's USD-linked stability alongside Bank of England (BoE) rate policy, UK inflation and labor data, and sterling's broader market performance.</li>
+                <li><strong>Japanese Yen (HKD/JPY):</strong> Shows how many Japanese yen one Hong Kong dollar buys, combining HKD's USD anchor with Bank of Japan (BoJ) monetary policy, Japanese bond yields and inflation, and shifts in global risk appetite that frequently move the yen.</li>
+            </ul>
+
+            <h3>Key Drivers Behind Hong Kong Dollar (HKD) Liquidity and Cross Rates</h3>
+            <p>
+                While HKD/USD is managed within a target band, domestic HKD liquidity and HKD cross rates respond to several recurring financial and economic forces:
+            </p>
+            <ul>
+                <li><strong>HKMA Linked Exchange Rate System, Aggregate Balance, and HIBOR:</strong> Capital inflows or outflows—driven by equity market activity, IPOs, dividend flows, or interest rate differentials with USD—can push spot USD/HKD toward either side of the convertibility zone, prompting HKMA operations that affect interbank liquidity (Aggregate Balance) and HIBOR rates.</li>
+                <li><strong>U.S. Federal Reserve Policy and Global Interest Rates:</strong> Because Hong Kong maintains an open capital account and currency peg to the U.S. dollar, U.S. policy rates and Treasury yields strongly influence domestic funding costs, credit conditions, and asset valuations.</li>
+                <li><strong>Mainland China Economic Momentum, Cross-Border Flows, and Counter-Currency Trends:</strong> Economic activity and capital flows across Mainland China and the broader Asia-Pacific region shape regional market sentiment, while EUR, GBP, and JPY dynamics drive cross-rate movements against HKD.</li>
+            </ul>
+
+            <h3>Reference Rates vs. Actual Transactions and Information Notice</h3>
+            <p>
+                Rates displayed on this page come from an open exchange-rates API and market reference feeds and may differ from rates offered by banks, money transfer providers, currency exchange counters, or payment cards. Actual transactions include spreads, fees, taxes, and update timing differences, so checking multi-day and multi-week trends alongside single-day moves is helpful.
+            </p>
+            <p>
+                This content is provided for informational and educational purposes only and does not constitute investment advice, financial recommendations, foreign exchange execution services, or an offer or solicitation to buy or sell any currency or financial instrument.
+            </p>
+        </article>
 
         <div class="cta-box">
             <p>Explore global weather tracking, financial weather hubs, and multi-asset intelligence.</p>
