@@ -23,7 +23,14 @@
         .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; text-align: left; }
         .detail-card { background: rgba(255,255,255,0.08); padding: 15px; border-radius: 14px; font-size: 14px; }
         .detail-card span { display: block; color: rgba(255,255,255,0.6); font-size: 12px; margin-bottom: 4px; }
-        .cta-box { margin-top: 30px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
+        .editorial-section { margin-top: 24px; text-align: left; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 22px; line-height: 1.75; font-size: 14px; color: rgba(255,255,255,0.88); }
+        .editorial-section h2 { font-size: 18px; color: #74c0fc; margin-bottom: 12px; font-weight: 600; }
+        .editorial-section h3 { font-size: 15px; color: #fff; margin: 16px 0 6px; font-weight: 600; }
+        .editorial-section p { margin-bottom: 12px; }
+        .editorial-section ul { margin: 8px 0 14px 20px; }
+        .editorial-section li { margin-bottom: 7px; }
+        .editorial-section p:last-child { margin-bottom: 0; }
+        .cta-box { margin-top: 24px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
         .cta-box p { font-size: 14px; margin-bottom: 12px; color: rgba(255,255,255,0.9); }
         .btn-home { display: inline-block; background: #4dabf7; color: #0b192c; padding: 10px 20px; border-radius: 12px; font-weight: bold; text-decoration: none; font-size: 14px; transition: background 0.2s; }
         .btn-home:hover { background: #74c0fc; }
@@ -39,6 +46,46 @@
         <h1>香港外国為替市場</h1>
         <div class="location-sub">📍 セントラル・香港（HKD リアルタイムレート）</div>
         <div id="exchange-box"><p style="color: rgba(255,255,255,0.7); padding: 20px;">最新為替レートを取得中...</p></div>
+
+        <article class="editorial-section">
+            <h2>セントラル・香港の金融ハブと香港ドル（HKD）為替市場の概要</h2>
+            <p>
+                <strong>セントラル・香港</strong>は、銀行、資産運用、証券、外国為替取引が集積するアジアを代表する国際金融センターの一つです。香港から<strong>香港ドル（HKD）</strong>の為替レートを確認することは、アジア太平洋地域の資金フローや貿易決済の動向、さらには米ドル連動の通貨制度を通じたグローバル金利環境の影響を把握する手がかりになります。
+            </p>
+            <p>
+                表示パネルでは<strong>基準：1.00 HKD</strong>を起点として、参照レートに基づき1香港ドルが各通貨の何単位に相当するかを示しています。貿易や出張・旅行、送金、経済比較を行う際の目安として確認できます。
+            </p>
+
+            <h3>表示されている通貨ペアの見方</h3>
+            <p>
+                1香港ドルに対して表示される各通貨のレートは、それぞれ異なる通貨制度や金融政策、経済・市場環境のバランスを反映しています。
+            </p>
+            <ul>
+                <li><strong>米ドル（HKD/USD）：</strong> 1香港ドルが何米ドルに相当するかを示します。香港ドルは米ドルとのリンク為替制度（ペッグ制）の下で一定の交換レンジ帯に安定させる枠組みで運用されており、対米ドルレートは制度の安定性や香港の銀行間流動性・資金需要を映し出します。</li>
+                <li><strong>ユーロ（HKD/EUR）：</strong> 1香港ドルが何ユーロに相当するかを示し、HKDの米ドル連動性に加えて、欧州中央銀行（ECB）の金融政策やユーロ圏の景況・インフレ動向、対米ドルでのユーロ相場の動きが反映されます。</li>
+                <li><strong>ブラジルレアル（HKD/BRL）：</strong> 1香港ドルが何ブラジルレアルに相当するかを示し、米ドル連動のHKD側の動きに加えて、ブラジルの政策金利（Selic）、インフレ率、財政動向、コモディティ市況や新興国市場への資金フローなどの影響を受けます。</li>
+                <li><strong>日本円（HKD/JPY）：</strong> 1香港ドルが何日本円に相当するかを示し、米ドル連動のHKD側の特性と、日本銀行（BoJ）の金融政策・国内金利、日米金利差やグローバルなリスク選好・リスク回避による円相場の変動が組み合わさって動きます。</li>
+            </ul>
+
+            <h3>香港ドル（HKD）の為替レートを動かす主な要因</h3>
+            <p>
+                香港ドルの対外レートや各通貨とのクロスレートが変動する背景には、主に次のような経済・金融要因があります。
+            </p>
+            <ul>
+                <li><strong>リンク為替制度（ペッグ制）と香港金融管理局（HKMA）の運用：</strong> HKDは米ドルに対して定められた交換帯（7.75〜7.85 HKD/USD）内で推移するようHKMAが市場介入や流動性調整を通じて維持しており、域内の資金需給やIPO・配当・決算などの資金移動が交換帯内の位置に影響を与えます。</li>
+                <li><strong>米国金利・金融政策とHKD金利の連動：</strong> 米連邦準備制度理事会（FRB）の政策金利や米国債利回りの動きは、香港の市場金利や銀行の貸出・預金金利、資本フローを通じて香港ドルを取り巻く金融環境に影響します。</li>
+                <li><strong>アジアの貿易・地域景気と相手通貨の事情：</strong> 香港の貿易・物流・金融サービス需要や地域経済の動向に加え、EUR、BRL、JPYそれぞれの国内経済や中央銀行の動向も各クロスレートの水準に影響します。</li>
+            </ul>
+
+            <h3>参考レートと実取引の違い・ご留意事項</h3>
+            <p>
+                本ページに表示されるレートはオープン為替レートAPIおよび市場参照データに基づく情報であり、銀行送金、両替所、カード決済や金融機関で実際に適用されるレートとは異なる場合があります。実際の取引ではスプレッド（売値と買値の差）、手数料、税金、更新タイミングなどが加味されるため、単日の変動だけでなく中長期的な推移もあわせて確認することが役立ちます。
+            </p>
+            <p>
+                本ページの掲載情報は情報提供および学習・参考を目的としたものであり、金融・投資助言、売買の推奨・勧誘、外国為替取引の提供や将来の成果を保証するものではありません。
+            </p>
+        </article>
+
         <div class="cta-box">
             <p>世界の天気予報、金融ハブ、マルチアセット情報もあわせてチェックできます。</p>
             <a href="../../index.html" class="btn-home">Global Metis ポータルを開く 🚀</a>
