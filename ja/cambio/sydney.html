@@ -23,7 +23,14 @@
         .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; text-align: left; }
         .detail-card { background: rgba(255,255,255,0.08); padding: 15px; border-radius: 14px; font-size: 14px; }
         .detail-card span { display: block; color: rgba(255,255,255,0.6); font-size: 12px; margin-bottom: 4px; }
-        .cta-box { margin-top: 30px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
+        .editorial-section { margin-top: 24px; text-align: left; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 22px; line-height: 1.75; font-size: 14px; color: rgba(255,255,255,0.88); }
+        .editorial-section h2 { font-size: 18px; color: #74c0fc; margin-bottom: 12px; font-weight: 600; }
+        .editorial-section h3 { font-size: 15px; color: #fff; margin: 16px 0 6px; font-weight: 600; }
+        .editorial-section p { margin-bottom: 12px; }
+        .editorial-section ul { margin: 8px 0 14px 20px; }
+        .editorial-section li { margin-bottom: 7px; }
+        .editorial-section p:last-child { margin-bottom: 0; }
+        .cta-box { margin-top: 24px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
         .cta-box p { font-size: 14px; margin-bottom: 12px; color: rgba(255,255,255,0.9); }
         .btn-home { display: inline-block; background: #4dabf7; color: #0b192c; padding: 10px 20px; border-radius: 12px; font-weight: bold; text-decoration: none; font-size: 14px; transition: background 0.2s; }
         .btn-home:hover { background: #74c0fc; }
@@ -39,6 +46,46 @@
         <h1>シドニー外国為替市場</h1>
         <div class="location-sub">📍 シドニー金融センター（AUD リアルタイムレート）</div>
         <div id="exchange-box"><p style="color: rgba(255,255,255,0.7); padding: 20px;">最新為替レートを取得中...</p></div>
+
+        <article class="editorial-section">
+            <h2>シドニー金融センターと豪ドル（AUD）為替市場の概要</h2>
+            <p>
+                <strong>シドニー金融センター</strong>は、オーストラリアおよびオセアニア地域を代表する金融・外国為替取引の中心地であり、銀行、年金・資産運用機関、証券・ディーリング部門が集積しています。シドニーから<strong>豪ドル（AUD）</strong>の為替レートを確認することは、オーストラリアの金融政策や景気・インフレ動向だけでなく、資源・コモディティ市況やアジア太平洋地域の需要・リスク選好のバランスを把握する手がかりになります。
+            </p>
+            <p>
+                表示パネルでは<strong>基準：1.00 AUD</strong>を起点として、参照レートに基づき1豪ドルが各通貨の何単位に相当するかを示しています。国際貿易や海外渡航・ワーキングホリデー・留学、送金、経済動向の比較を行う際の目安として確認できます。
+            </p>
+
+            <h3>表示されている通貨ペアの見方</h3>
+            <p>
+                1豪ドルに対して表示される各通貨のレートは、それぞれ異なる金融政策や経済ファンダメンタルズ、資金需給のバランスを反映しています。
+            </p>
+            <ul>
+                <li><strong>米ドル（AUD/USD）：</strong> 1豪ドルが何米ドルに相当するかを示す、オセアニア通貨の代表的な主要通貨ペアの一つです。オーストラリア準備銀行（RBA）と米連邦準備制度理事会（FRB）の金利差や金融政策見通し、コモディティ価格やアジアの需要、米国債利回りやグローバルなリスク選好・ドル相場の流れに影響されます。</li>
+                <li><strong>ユーロ（AUD/EUR）：</strong> 1豪ドルが何ユーロに相当するかを示し、AUD側の金利・コモディティ・アジア需要要因に加えて、欧州中央銀行（ECB）の金融政策やユーロ圏の景気・インフレ動向、対米ドルでのユーロ相場の動きが反映されます。</li>
+                <li><strong>ブラジルレアル（AUD/BRL）：</strong> 1豪ドルが何ブラジルレアルに相当するかを示し、両通貨とも資源・コモディティ関連の要因が注目されやすい一方、RBAとブラジル中央銀行（Selic）の金利水準・政策見通しやそれぞれの財政・インフレ・国内需給の違いが反映されます。</li>
+                <li><strong>日本円（AUD/JPY）：</strong> 1豪ドルが何日本円に相当するかを示し、豪州と日本の金利差やRBA・日本銀行（BoJ）の金融政策、コモディティやグローバルなリスク選好・リスク回避による円相場の変動などが組み合わさって動きます。</li>
+            </ul>
+
+            <h3>豪ドル（AUD）の為替レートを動かす主な要因</h3>
+            <p>
+                豪ドルの為替レートが日々や中長期で変動する背景には、主に次のような経済・金融要因があります。
+            </p>
+            <ul>
+                <li><strong>オーストラリア準備銀行（RBA）の金融政策と金利見通し：</strong> オフィシャル・キャッシュ・レート（政策金利）の水準や今後の方向性、インフレ率（CPI）や賃金・雇用・家計消費の動向は、豪州の金利魅力度や為替レートに直結します。</li>
+                <li><strong>鉄鉱石・石炭・LNG・金属などのコモディティ市況と貿易収支：</strong> 鉄鉱石や石炭、液化天然ガス（LNG）、金・銅などの国際価格や中国・アジアなどの海外需要、貿易収支の黒字幅は、豪州の交易条件や外貨獲得力に関わります。</li>
+                <li><strong>グローバル金利・リスク選好と相手通貨の事情：</strong> 米国債利回りやFRBの政策見通し、世界的なリスク選好・リスク回避の変化、国際投資家の資金フローに加え、EUR、BRL、JPYそれぞれの国内経済や中央銀行の動向も各クロスレートの水準に影響します。</li>
+            </ul>
+
+            <h3>参考レートと実取引の違い・ご留意事項</h3>
+            <p>
+                本ページに表示されるレートはオープン為替レートAPIおよび市場参照データに基づく情報であり、銀行送金、両替所、カード決済や金融機関で実際に適用されるレートとは異なる場合があります。実際の取引ではスプレッド（売値と買値の差）、手数料、税金、更新タイミングなどが加味されるため、単日の変動だけでなく中長期的な推移もあわせて確認することが役立ちます。
+            </p>
+            <p>
+                本ページの掲載情報は情報提供および学習・参考を目的としたものであり、金融・投資助言、売買の推奨・勧誘、外国為替取引の提供や将来の成果を保証するものではありません。
+            </p>
+        </article>
+
         <div class="cta-box">
             <p>世界の天気予報、金融ハブ、マルチアセット情報もあわせてチェックできます。</p>
             <a href="../../index.html" class="btn-home">Global Metis ポータルを開く 🚀</a>
