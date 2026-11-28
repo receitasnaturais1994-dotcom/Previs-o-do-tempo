@@ -25,7 +25,14 @@
         .detail-card .index-sub { color: rgba(255,255,255,0.6); font-size: 12px; margin-top: 2px; }
         .detail-card .index-value { text-align: right; }
         .detail-card .index-price { font-size: 16px; font-weight: bold; color: #51cf66; display: block; }
-        .cta-box { margin-top: 30px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
+        .editorial-section { margin-top: 24px; text-align: left; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 22px; line-height: 1.75; font-size: 14px; color: rgba(255,255,255,0.88); }
+        .editorial-section h2 { font-size: 18px; color: #74c0fc; margin-bottom: 12px; font-weight: 600; }
+        .editorial-section h3 { font-size: 15px; color: #fff; margin: 16px 0 6px; font-weight: 600; }
+        .editorial-section p { margin-bottom: 12px; }
+        .editorial-section ul { margin: 8px 0 14px 20px; }
+        .editorial-section li { margin-bottom: 7px; }
+        .editorial-section p:last-child { margin-bottom: 0; }
+        .cta-box { margin-top: 24px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
         .cta-box p { font-size: 14px; margin-bottom: 12px; color: rgba(255,255,255,0.9); }
         .btn-home { display: inline-block; background: #4dabf7; color: #0b192c; padding: 10px 20px; border-radius: 12px; font-weight: bold; text-decoration: none; font-size: 14px; transition: background 0.2s; }
         .btn-home:hover { background: #74c0fc; }
@@ -51,6 +58,45 @@
                 <div class="index-value"><span class="index-price" id="topix-val">読み込み中...</span></div>
             </div>
         </div>
+
+        <article class="editorial-section">
+            <h2>東京証券取引所（TSE）と日本株式市場の概要</h2>
+            <p>
+                <strong>東京証券取引所（Tokyo Stock Exchange — TSE）</strong>は、日本を代表する中核的な株式・資本市場であり、アジア太平洋地域における主要なマーケットの一つです。エレクトロニクス・半導体製造装置、自動車・輸送用機器、産業機械・ロボティクス、化学・素材、金融・銀行・保険、小売・サービス、医薬品など多様なセクターの企業が集まり、日本経済やグローバルな製造・サプライチェーンの動向を映し出す場として注目されています。
+            </p>
+            <p>
+                日本市場は輸出や海外事業を展開する製造業・テクノロジー関連銘柄の比重が高い一方、内需・金融・サービス関連銘柄も幅広く存在するため、国内の景気・賃金・金利動向と海外の需要や為替レートが複合的に影響します。
+            </p>
+
+            <h3>日経平均株価（N225）と TOPIX（TPX）の見方</h3>
+            <p>
+                <strong>日経平均株価（N225）</strong>は、東証プライム市場上場銘柄のうち流動性やセクターバランスなどを考慮して選定された代表的な225銘柄を対象とする株価平均型の指数です。株価水準の高い銘柄やテクノロジー・消費・産業関連などの値動きの影響を受けやすく、日本株式市場の動向を伝える指標として広く参照されます。
+            </p>
+            <p>
+                一方、<strong>TOPIX（東証株価指数・TPX）</strong>は、東証市場の主要銘柄を対象とした浮動株調整後の時価総額加重指数です。時価総額の大きい金融や輸送用機器、電機・機械、内需関連など幅広い銘柄群の市場全体における重みを反映するため、日経平均株価と TOPIX をあわせて見ることで、値嵩株・特定セクター中心の動きか、市場全体の幅広い銘柄へも広がりが見られるかを比較しやすくなります。
+            </p>
+
+            <h3>東京市場の指数を動かす主な要因</h3>
+            <p>
+                日経平均株価や TOPIX の日々の変動や中長期的な推移を読み解く際には、次の5つの要素を押さえておくと整理しやすくなります。
+            </p>
+            <ul>
+                <li><strong>日本銀行（BoJ）の金融政策と国内金利：</strong> 政策金利の水準や見通し、国債利回り、イールドカーブや物価・賃金動向への評価は、銀行の利ざやや企業の資金調達コスト、株式バリュエーションに影響を与えます。</li>
+                <li><strong>円相場（USD/JPY・クロス円）の為替レート：</strong> 円安・円高は、輸出企業の円換算売上や価格競争力、輸入原材料コスト、海外投資家から見た円建て資産の評価に影響を及ぼします。</li>
+                <li><strong>日本国内の景気・賃金・消費・設備投資指標：</strong> 春闘などの賃金動向、個人消費、GDP成長率、日銀短観や景気ウォッチャー調査、東証の資本効率・株主還元に関する取り組みへの関心などは、国内の事業環境や企業ガバナンスのテーマに関わります。</li>
+                <li><strong>米国・アジアなど海外の景気・金利・テクノロジー需要：</strong> 米国経済やFRBの金利政策、米国株の動向、中国・アジア地域の需要や半導体・製造業のサイクルは、外需比率の高い日本企業の業績見通しや市場センチメントに大きく影響します。</li>
+                <li><strong>企業決算・業績ガイダンスと株主還元：</strong> 各社の決算発表や通期業績予想、増配・自社株買いなどの資本政策、海外投資家や機関投資家の資金フローも日々の値動きに反映されます。</li>
+            </ul>
+
+            <h3>中長期の文脈での把握と情報提供について</h3>
+            <p>
+                1日の値動きだけでなく、金融政策や金利環境、為替レート、国内外の景気・需要動向、各社の業績や株主還元を合わせて中長期的な流れの中で捉えることで、日々の変動をより落ち着いて理解しやすくなります。
+            </p>
+            <p>
+                本ページの掲載情報は情報提供および学習・参考を目的としたものであり、特定の金融商品の売買を推奨・勧誘するものではなく、投資助言や将来の運用成果を保証するものではありません。
+            </p>
+        </article>
+
         <div class="cta-box">
             <p>世界の天気予報、為替ハブ、マルチアセット情報もあわせてチェックできます。</p>
             <a href="../../index.html" class="btn-home">Global Metis ポータルを開く 🚀</a>
