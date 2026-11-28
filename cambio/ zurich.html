@@ -21,7 +21,14 @@
         .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; text-align: left; }
         .detail-card { background: rgba(255,255,255,0.08); padding: 15px; border-radius: 14px; font-size: 14px; }
         .detail-card span { display: block; color: rgba(255,255,255,0.6); font-size: 12px; margin-bottom: 4px; }
-        .cta-box { margin-top: 30px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
+        .editorial-section { margin-top: 24px; text-align: left; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 22px; line-height: 1.7; font-size: 14px; color: rgba(255,255,255,0.88); }
+        .editorial-section h2 { font-size: 18px; color: #74c0fc; margin-bottom: 12px; font-weight: 600; }
+        .editorial-section h3 { font-size: 15px; color: #fff; margin: 16px 0 6px; font-weight: 600; }
+        .editorial-section p { margin-bottom: 12px; }
+        .editorial-section ul { margin: 8px 0 14px 20px; }
+        .editorial-section li { margin-bottom: 7px; }
+        .editorial-section p:last-child { margin-bottom: 0; }
+        .cta-box { margin-top: 24px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
         .cta-box p { font-size: 14px; margin-bottom: 12px; color: rgba(255,255,255,0.9); }
         .btn-home { display: inline-block; background: #4dabf7; color: #0b192c; padding: 10px 20px; border-radius: 12px; font-weight: bold; text-decoration: none; font-size: 14px; transition: background 0.2s; }
         .btn-home:hover { background: #74c0fc; }
@@ -43,6 +50,45 @@
         <div id="exchange-box">
             <p style="color: rgba(255,255,255,0.7); padding: 20px;">Fetching live currency feed...</p>
         </div>
+
+        <article class="editorial-section">
+            <h2>Paradeplatz, Zurich and the Swiss Franc (CHF) Foreign Exchange Market</h2>
+            <p>
+                <strong>Paradeplatz in Zurich</strong> sits at the heart of Switzerland's banking, private wealth management, institutional asset management, and foreign exchange ecosystem. Following the <strong>Swiss Franc (CHF)</strong> from Zurich provides insight into Swiss monetary policy and low-inflation stability alongside global risk appetite, interest rate differentials, and cross-border capital flows.
+            </p>
+            <p>
+                The live rate module uses <strong>Base: 1.00 CHF</strong> as its reference point, showing how many units of each quoted currency equal one Swiss franc based on reference market data. It serves as a practical benchmark for international trade, travel, remittances, and economic comparisons.
+            </p>
+
+            <h3>How to Read the Displayed Currency Pairs</h3>
+            <p>
+                Each rate relative to 1.00 CHF reflects the combined influence of Swiss fundamentals and the monetary policy, macro backdrop, and market liquidity of the counter-currency:
+            </p>
+            <ul>
+                <li><strong>US Dollar (CHF/USD):</strong> Shows how many U.S. dollars one Swiss franc buys. It is shaped by Swiss National Bank (SNB) policy and Swiss inflation alongside U.S. Federal Reserve rate expectations, U.S. Treasury yields, global risk sentiment, and broader U.S. dollar trends.</li>
+                <li><strong>Euro (CHF/EUR):</strong> Shows how many euros one Swiss franc buys. Because the eurozone is a key trading partner for Switzerland, CHF/EUR closely reflects relative rate and inflation paths between the SNB and the European Central Bank (ECB), cross-border trade and capital flows, and safe-haven demand.</li>
+                <li><strong>British Pound (CHF/GBP):</strong> Shows how many British pounds one Swiss franc buys, reflecting CHF monetary and risk dynamics alongside Bank of England (BoE) rate policy, UK inflation and wage data, and sterling's broader market performance.</li>
+                <li><strong>Brazilian Real (CHF/BRL):</strong> Shows how many Brazilian reais one Swiss franc buys, combining Swiss rate and risk-sentiment factors with Central Bank of Brazil (Selic) policy, domestic inflation and fiscal expectations, commodity prices, and emerging-market capital flows.</li>
+            </ul>
+
+            <h3>Key Drivers Behind Swiss Franc (CHF) Movements</h3>
+            <p>
+                Short-term fluctuations and multi-month trends in the Swiss franc are driven by several recurring economic and financial factors:
+            </p>
+            <ul>
+                <li><strong>Swiss National Bank (SNB) Policy and Inflation:</strong> SNB policy rate decisions, communications on currency valuation and FX intervention readiness, Swiss consumer price inflation (CPI), and Swiss government bond yields directly influence CHF attractiveness and rate differentials.</li>
+                <li><strong>Global Risk Sentiment and Safe-Haven Flows:</strong> Switzerland's current account surplus, fiscal stability, and deep capital markets often lead investors to view the franc as a defensive or safe-haven currency during periods of financial stress, geopolitical tension, or equity volatility.</li>
+                <li><strong>Export Trade, Machinery, Pharmaceuticals, and Tourism:</strong> Swiss export volumes, precision manufacturing, pharmaceuticals and chemicals, services and tourism, and domestic economic growth shape external trade balances and corporate competitiveness.</li>
+            </ul>
+
+            <h3>Reference Rates vs. Actual Transactions and Information Notice</h3>
+            <p>
+                Rates displayed on this page come from an open exchange-rates API and market reference feeds and may differ from rates offered by banks, money transfer providers, currency exchange booths, or card networks. Real-world transactions involve spreads, fees, taxes, and update lags, so reviewing multi-day and multi-week trends alongside single-day moves is helpful.
+            </p>
+            <p>
+                This content is provided for informational and educational purposes only and does not constitute investment advice, financial recommendations, foreign exchange execution services, or an offer or solicitation to buy or sell any currency or financial instrument.
+            </p>
+        </article>
 
         <div class="cta-box">
             <p>Explore global weather tracking, financial weather hubs, and multi-asset intelligence.</p>
