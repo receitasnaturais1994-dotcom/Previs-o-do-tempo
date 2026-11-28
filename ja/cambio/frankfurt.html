@@ -23,7 +23,14 @@
         .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; text-align: left; }
         .detail-card { background: rgba(255,255,255,0.08); padding: 15px; border-radius: 14px; font-size: 14px; }
         .detail-card span { display: block; color: rgba(255,255,255,0.6); font-size: 12px; margin-bottom: 4px; }
-        .cta-box { margin-top: 30px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
+        .editorial-section { margin-top: 24px; text-align: left; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 22px; line-height: 1.75; font-size: 14px; color: rgba(255,255,255,0.88); }
+        .editorial-section h2 { font-size: 18px; color: #74c0fc; margin-bottom: 12px; font-weight: 600; }
+        .editorial-section h3 { font-size: 15px; color: #fff; margin: 16px 0 6px; font-weight: 600; }
+        .editorial-section p { margin-bottom: 12px; }
+        .editorial-section ul { margin: 8px 0 14px 20px; }
+        .editorial-section li { margin-bottom: 7px; }
+        .editorial-section p:last-child { margin-bottom: 0; }
+        .cta-box { margin-top: 24px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
         .cta-box p { font-size: 14px; margin-bottom: 12px; color: rgba(255,255,255,0.9); }
         .btn-home { display: inline-block; background: #4dabf7; color: #0b192c; padding: 10px 20px; border-radius: 12px; font-weight: bold; text-decoration: none; font-size: 14px; transition: background 0.2s; }
         .btn-home:hover { background: #74c0fc; }
@@ -39,6 +46,46 @@
         <h1>フランクフルト外国為替市場</h1>
         <div class="location-sub">📍 フランクフルト金融街（EUR リアルタイムレート）</div>
         <div id="exchange-box"><p style="color: rgba(255,255,255,0.7); padding: 20px;">最新為替レートを取得中...</p></div>
+
+        <article class="editorial-section">
+            <h2>フランクフルト金融街とユーロ（EUR）為替市場の概要</h2>
+            <p>
+                <strong>フランクフルト金融街</strong>は、ドイツおよびユーロ圏における金融・外国為替・資本市場の中心地であり、欧州中央銀行（ECB）の本部をはじめ、商業銀行、投資機関、外国為替ディーリングデスクが集積しています。フランクフルトから<strong>ユーロ（EUR）</strong>の為替動向を見ることは、ユーロ圏の金融政策や景況感だけでなく、国際貿易やグローバルな金利・資本フローのバランスを把握する手がかりになります。
+            </p>
+            <p>
+                表示パネルでは<strong>基準：1.00 EUR</strong>を起点として、参照レートに基づき1ユーロが各通貨の何単位に相当するかを示しています。国際取引や海外渡航、送金、経済動向の比較を行う際の目安として確認できます。
+            </p>
+
+            <h3>表示されている通貨ペアの見方</h3>
+            <p>
+                1ユーロに対して表示される各通貨のレートは、それぞれ異なる金融政策や経済環境、資金需給のバランスを反映しています。
+            </p>
+            <ul>
+                <li><strong>米ドル（EUR/USD）：</strong> 1ユーロが何米ドルに相当するかを示す、世界で最も取引量の多い主要通貨ペアの一つです。ECBと米連邦準備制度理事会（FRB）の金利差や金融政策見通し、米国・ユーロ圏の景気指標、世界的なリスク選好やドル相場の流れに影響されます。</li>
+                <li><strong>英ポンド（EUR/GBP）：</strong> 1ユーロが何英ポンドに相当するかを示し、ユーロ圏と英国の金利差やインフレ・景気動向、イングランド銀行（BoE）の政策スタンスや欧州域内の経済関係を映し出します。</li>
+                <li><strong>ブラジルレアル（EUR/BRL）：</strong> 1ユーロが何ブラジルレアルに相当するかを示し、ユーロ側の要因に加えて、ブラジルの政策金利（Selic）、インフレ率、財政動向、コモディティ市況や新興国市場への資金フローなどの影響を受けます。</li>
+                <li><strong>スイスフラン（EUR/CHF）：</strong> 1ユーロが何スイスフランに相当するかを示し、ECBとスイス国立銀行（SNB）の金利・政策スタンスや物価動向に加え、欧州の金融情勢や市場における安全資産・リスク回避志向の変化も反映されやすいペアです。</li>
+            </ul>
+
+            <h3>ユーロ（EUR）の為替レートを動かす主な要因</h3>
+            <p>
+                ユーロの為替レートが日々や中長期で変動する背景には、主に次のような経済・金融要因があります。
+            </p>
+            <ul>
+                <li><strong>欧州中央銀行（ECB）の金融政策と金利見通し：</strong> 政策金利の水準や今後の方向性、ユーロ圏のインフレ率（HICP）や賃金動向、政策理事会の発言は、ユーロ圏の債券利回りや通貨価値に直結します。</li>
+                <li><strong>ドイツをはじめとするユーロ圏の景気・貿易指標：</strong> ドイツやユーロ圏全体のGDP成長率、製造業・サービス業のPMI、雇用統計、貿易収支や財政・エネルギー環境は、実体経済の強弱を示します。</li>
+                <li><strong>グローバル金利・米ドル動向と相手通貨の事情：</strong> 米国債利回りや世界の金利環境、米ドルの強弱に加え、GBP、BRL、CHFそれぞれの国内経済や中央銀行の動向も各クロスレートの水準に影響します。</li>
+            </ul>
+
+            <h3>参考レートと実取引の違い・ご留意事項</h3>
+            <p>
+                本ページに表示されるレートはオープン為替レートAPIおよび市場参照データに基づく情報であり、銀行送金、両替所、カード決済や金融機関で実際に適用されるレートとは異なる場合があります。実際の取引ではスプレッド（売値と買値の差）、手数料、税金、更新タイミングなどが加味されるため、単日の変動だけでなく中長期的な推移もあわせて確認することが役立ちます。
+            </p>
+            <p>
+                本ページの掲載情報は情報提供および学習・参考を目的としたものであり、金融・投資助言、売買の推奨・勧誘、外国為替取引の提供や将来の成果を保証するものではありません。
+            </p>
+        </article>
+
         <div class="cta-box">
             <p>世界の天気予報、金融ハブ、マルチアセット情報もあわせてチェックできます。</p>
             <a href="../../index.html" class="btn-home">Global Metis ポータルを開く 🚀</a>
