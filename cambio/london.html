@@ -22,7 +22,14 @@
         .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; text-align: left; }
         .detail-card { background: rgba(255,255,255,0.08); padding: 15px; border-radius: 14px; font-size: 14px; }
         .detail-card span { display: block; color: rgba(255,255,255,0.6); font-size: 12px; margin-bottom: 4px; }
-        .cta-box { margin-top: 30px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
+        .editorial-section { margin-top: 24px; text-align: left; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 22px; line-height: 1.7; font-size: 14px; color: rgba(255,255,255,0.88); }
+        .editorial-section h2 { font-size: 18px; color: #74c0fc; margin-bottom: 12px; font-weight: 600; }
+        .editorial-section h3 { font-size: 15px; color: #fff; margin: 16px 0 6px; font-weight: 600; }
+        .editorial-section p { margin-bottom: 12px; }
+        .editorial-section ul { margin: 8px 0 14px 20px; }
+        .editorial-section li { margin-bottom: 7px; }
+        .editorial-section p:last-child { margin-bottom: 0; }
+        .cta-box { margin-top: 24px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
         .cta-box p { font-size: 14px; margin-bottom: 12px; color: rgba(255,255,255,0.9); }
         .btn-home { display: inline-block; background: #4dabf7; color: #0b192c; padding: 10px 20px; border-radius: 12px; font-weight: bold; text-decoration: none; font-size: 14px; transition: background 0.2s; }
         .btn-home:hover { background: #74c0fc; }
@@ -46,6 +53,45 @@
         </div>
 
         <div id="exchange-box"><p style="color: #ff6b6b;">Loading live currency data...</p></div>
+
+        <article class="editorial-section">
+            <h2>The City, London and the British Pound (GBP) Foreign Exchange Market</h2>
+            <p>
+                <strong>The City of London</strong> sits at the center of global foreign exchange trading, banking, insurance, and institutional capital markets, bridging European and North American trading hours. Following the <strong>British Pound (GBP)</strong> from London connects UK monetary policy, inflation, and domestic economic data with international interest rate differentials, cross-border capital flows, and global market liquidity.
+            </p>
+            <p>
+                The live rate module uses <strong>Base: 1.00 GBP</strong> as its starting point, showing how many units of each quoted currency equal one pound sterling based on reference market data. It provides a practical benchmark for trade, travel, remittances, and macro comparisons.
+            </p>
+
+            <h3>How to Read the Displayed Currency Pairs</h3>
+            <p>
+                Each rate relative to 1.00 GBP reflects the interplay between UK conditions and the monetary policy, macro backdrop, and market dynamics of the counter-currency:
+            </p>
+            <ul>
+                <li><strong>US Dollar (GBP/USD):</strong> Known in foreign exchange markets as "cable," this pair shows how many U.S. dollars one pound buys. It is shaped by Bank of England (BoE) and U.S. Federal Reserve rate expectations, UK and U.S. inflation, labor, and growth data, gilt and Treasury yield spreads, and broad U.S. dollar sentiment.</li>
+                <li><strong>Euro (GBP/EUR):</strong> Shows how many euros one pound buys, reflecting UK rate and economic trends alongside European Central Bank (ECB) policy, eurozone inflation and growth, and trade and financial flows between Britain and the euro area.</li>
+                <li><strong>Brazilian Real (GBP/BRL):</strong> Shows how many Brazilian reais one pound buys, combining GBP rate and risk-sentiment factors with Central Bank of Brazil (Selic) policy, domestic inflation and fiscal expectations, commodity prices, and emerging-market capital flows.</li>
+                <li><strong>Japanese Yen (GBP/JPY):</strong> Shows how many Japanese yen one pound buys, reflecting GBP interest rate and risk dynamics alongside Bank of Japan (BoJ) monetary policy, Japanese yields and inflation, and shifts in global risk appetite that often move the yen.</li>
+            </ul>
+
+            <h3>Key Drivers Behind British Pound (GBP) Movements</h3>
+            <p>
+                Daily fluctuations and medium-term trends in sterling are driven by several recurring economic and financial forces:
+            </p>
+            <ul>
+                <li><strong>Bank of England (BoE) Policy, UK Inflation, and Gilt Yields:</strong> Bank Rate decisions, Monetary Policy Committee guidance, UK consumer price inflation (CPI), wage growth, and UK government bond (gilt) yields directly affect GBP rate expectations and currency carry.</li>
+                <li><strong>UK Economic Activity, Labor Data, and Fiscal Policy:</strong> GDP growth, employment and unemployment figures, retail sales, PMI surveys, current account dynamics, and UK budget or fiscal announcements shape domestic sentiment and investor confidence.</li>
+                <li><strong>Global Rate Differentials, U.S. Data, and Risk Sentiment:</strong> Federal Reserve policy, U.S. Treasury yields, global trade conditions, and shifts in risk-on or risk-off positioning frequently drive short-term volatility in GBP pairs.</li>
+            </ul>
+
+            <h3>Reference Rates vs. Actual Transactions and Information Notice</h3>
+            <p>
+                Rates displayed on this page come from an open exchange-rates API and market reference feeds and may differ from rates offered by banks, money transfer providers, currency exchange booths, or card networks. Actual transactions include spreads, fees, taxes, and update timing differences, so checking multi-day and multi-week trends alongside single-day moves is helpful.
+            </p>
+            <p>
+                This content is provided for informational and educational purposes only and does not constitute investment advice, financial recommendations, foreign exchange execution services, or an offer or solicitation to buy or sell any currency or financial instrument.
+            </p>
+        </article>
 
         <div class="cta-box">
             <p>Explore global weather tracking, financial weather hubs, and multi-asset intelligence.</p>
