@@ -22,7 +22,14 @@
         .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; text-align: left; }
         .detail-card { background: rgba(255,255,255,0.08); padding: 15px; border-radius: 14px; font-size: 14px; }
         .detail-card span { display: block; color: rgba(255,255,255,0.6); font-size: 12px; margin-bottom: 4px; }
-        .cta-box { margin-top: 30px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
+        .editorial-section { margin-top: 24px; text-align: left; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 22px; line-height: 1.7; font-size: 14px; color: rgba(255,255,255,0.88); }
+        .editorial-section h2 { font-size: 18px; color: #74c0fc; margin-bottom: 12px; font-weight: 600; }
+        .editorial-section h3 { font-size: 15px; color: #fff; margin: 16px 0 6px; font-weight: 600; }
+        .editorial-section p { margin-bottom: 12px; }
+        .editorial-section ul { margin: 8px 0 14px 20px; }
+        .editorial-section li { margin-bottom: 7px; }
+        .editorial-section p:last-child { margin-bottom: 0; }
+        .cta-box { margin-top: 24px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
         .cta-box p { font-size: 14px; margin-bottom: 12px; color: rgba(255,255,255,0.9); }
         .btn-home { display: inline-block; background: #4dabf7; color: #0b192c; padding: 10px 20px; border-radius: 12px; font-weight: bold; text-decoration: none; font-size: 14px; transition: background 0.2s; }
         .btn-home:hover { background: #74c0fc; }
@@ -46,6 +53,45 @@
         </div>
 
         <div id="exchange-box"><p style="color: #ff6b6b;">Loading live currency data...</p></div>
+
+        <article class="editorial-section">
+            <h2>Kabutocho, Tokyo and the Japanese Yen (JPY) Foreign Exchange Market</h2>
+            <p>
+                <strong>Kabutocho in Tokyo</strong> is a historic center of Japanese financial markets, institutional trading, and Asian foreign exchange activity, opening the daily global FX cycle during Asian trading hours. Following the <strong>Japanese Yen (JPY)</strong> from Tokyo connects Bank of Japan monetary policy, Japanese inflation and bond yields, and domestic trade flows with global interest rate differentials, cross-border carry positioning, and international risk appetite.
+            </p>
+            <p>
+                Because individual yen units have a relatively small nominal value compared with major currencies, the live rate module uses <strong>Base: 100 JPY</strong> as its reference unit—multiplying each per-yen API rate by 100 so conversion figures stay clear and readable for trade, travel, remittances, and cross-currency comparisons.
+            </p>
+
+            <h3>How to Read the Displayed Currency Pairs (Per 100 JPY)</h3>
+            <p>
+                Each quoted amount shows how many units of the counter-currency equal <strong>100 Japanese yen</strong>, reflecting Japanese monetary and market dynamics alongside the policy and economic backdrop of the other currency:
+            </p>
+            <ul>
+                <li><strong>US Dollar (100 JPY in USD):</strong> Shows how many U.S. dollars 100 yen buys (the inverse of USD/JPY scaled by 100). It is heavily influenced by U.S.-Japan interest rate differentials, U.S. Treasury yields and Federal Reserve expectations, Bank of Japan (BoJ) policy and Japanese government bond (JGB) yields, and global risk sentiment.</li>
+                <li><strong>Euro (100 JPY in EUR):</strong> Shows how many euros 100 yen buys, reflecting BoJ policy, Japanese yields, and global risk dynamics alongside European Central Bank (ECB) rate policy, eurozone inflation and growth, and cross-border capital flows.</li>
+                <li><strong>British Pound (100 JPY in GBP):</strong> Shows how many British pounds 100 yen buys, combining JPY rate and risk-sentiment factors with Bank of England (BoE) interest rate decisions, UK inflation and wage trends, and sterling market flows.</li>
+                <li><strong>Brazilian Real (100 JPY in BRL):</strong> Shows how many Brazilian reais 100 yen buys, reflecting JPY rate and risk dynamics alongside Central Bank of Brazil (Selic) policy, domestic inflation and fiscal expectations, commodity cycles, and emerging-market capital flows.</li>
+            </ul>
+
+            <h3>Key Drivers Behind Japanese Yen (JPY) Movements</h3>
+            <p>
+                Short-term fluctuations and medium-term trends in the Japanese yen are driven by several recurring monetary, external, and market forces:
+            </p>
+            <ul>
+                <li><strong>Bank of Japan (BoJ) Policy, JGB Yields, and Domestic Inflation:</strong> BoJ policy rate adjustments, bond market operations and JGB yield movements, Japanese consumer price inflation (CPI), and wage growth trends directly affect domestic rates and yield spreads against major economies.</li>
+                <li><strong>Interest Rate Differentials, Carry Flows, and Risk Sentiment:</strong> Historically low or relatively contained domestic yields have often made JPY a funding or carry currency when global markets are calm, while episodes of equity volatility, geopolitical stress, or rapid rate repricing can trigger sharp yen moves as positions adjust.</li>
+                <li><strong>Trade Balance, Energy/Commodity Imports, and Overseas Investment Flows:</strong> Japan's trade balance, energy and raw-material import costs, export competitiveness, and outbound or inbound cross-border investment flows also shape medium-term JPY dynamics.</li>
+            </ul>
+
+            <h3>Reference Rates vs. Actual Transactions and Information Notice</h3>
+            <p>
+                Rates displayed on this page come from an open exchange-rates API and market reference feeds and may differ from rates offered by banks, money transfer providers, currency exchange counters, or card networks. Actual transactions include spreads, fees, taxes, and update timing differences, so checking multi-day and multi-week trends alongside single-day moves is helpful.
+            </p>
+            <p>
+                This content is provided for informational and educational purposes only and does not constitute investment advice, financial recommendations, foreign exchange execution services, or an offer or solicitation to buy or sell any currency or financial instrument.
+            </p>
+        </article>
 
         <div class="cta-box">
             <p>Explore global weather tracking, financial weather hubs, and multi-asset intelligence.</p>
