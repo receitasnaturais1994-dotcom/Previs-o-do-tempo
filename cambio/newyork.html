@@ -22,7 +22,14 @@
         .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; text-align: left; }
         .detail-card { background: rgba(255,255,255,0.08); padding: 15px; border-radius: 14px; font-size: 14px; }
         .detail-card span { display: block; color: rgba(255,255,255,0.6); font-size: 12px; margin-bottom: 4px; }
-        .cta-box { margin-top: 30px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
+        .editorial-section { margin-top: 24px; text-align: left; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 22px; line-height: 1.7; font-size: 14px; color: rgba(255,255,255,0.88); }
+        .editorial-section h2 { font-size: 18px; color: #74c0fc; margin-bottom: 12px; font-weight: 600; }
+        .editorial-section h3 { font-size: 15px; color: #fff; margin: 16px 0 6px; font-weight: 600; }
+        .editorial-section p { margin-bottom: 12px; }
+        .editorial-section ul { margin: 8px 0 14px 20px; }
+        .editorial-section li { margin-bottom: 7px; }
+        .editorial-section p:last-child { margin-bottom: 0; }
+        .cta-box { margin-top: 24px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
         .cta-box p { font-size: 14px; margin-bottom: 12px; color: rgba(255,255,255,0.9); }
         .btn-home { display: inline-block; background: #4dabf7; color: #0b192c; padding: 10px 20px; border-radius: 12px; font-weight: bold; text-decoration: none; font-size: 14px; transition: background 0.2s; }
         .btn-home:hover { background: #74c0fc; }
@@ -46,6 +53,45 @@
         </div>
 
         <div id="exchange-box"><p style="color: #ff6b6b;">Loading live currency data...</p></div>
+
+        <article class="editorial-section">
+            <h2>Wall Street, New York and the US Dollar (USD) Foreign Exchange Market</h2>
+            <p>
+                <strong>Wall Street in New York</strong> anchors the world's deepest capital markets, banking institutions, fixed-income desks, and global liquidity flows. Following the <strong>United States Dollar (USD)</strong> from New York connects U.S. monetary policy, inflation, and economic data with global interest rate differentials, cross-border trade settlement, and international risk appetite.
+            </p>
+            <p>
+                The live rate module uses <strong>Base: 1.00 USD</strong> as its starting point, showing how many units of each quoted currency equal one U.S. dollar based on reference market data. It provides a practical benchmark for international trade, travel, remittances, and cross-currency comparisons.
+            </p>
+
+            <h3>How to Read the Displayed Currency Pairs</h3>
+            <p>
+                Each rate relative to 1.00 USD reflects the interplay between U.S. macro and rate dynamics and the monetary policy, economic backdrop, and liquidity of the counter-currency:
+            </p>
+            <ul>
+                <li><strong>Euro (USD/EUR):</strong> Shows how many euros one U.S. dollar buys, reflecting U.S. Federal Reserve rate expectations, U.S. Treasury yields, and U.S. growth and inflation data alongside European Central Bank (ECB) policy, eurozone inflation and growth, and global risk sentiment.</li>
+                <li><strong>British Pound (USD/GBP):</strong> Shows how many British pounds one U.S. dollar buys, combining U.S. rate and dollar dynamics with Bank of England (BoE) interest rate decisions, UK inflation, wage, and labor indicators, and gilt market movements.</li>
+                <li><strong>Brazilian Real (USD/BRL):</strong> Shows how many Brazilian reais one U.S. dollar buys, reflecting U.S. interest rates and global risk appetite alongside Central Bank of Brazil (Selic) policy, domestic inflation and fiscal expectations, commodity prices, and foreign capital flows into Brazil.</li>
+                <li><strong>Japanese Yen (USD/JPY):</strong> Shows how many Japanese yen one U.S. dollar buys—a closely watched pair for U.S.-Japan yield spreads, carry dynamics, Bank of Japan (BoJ) monetary policy and Japanese inflation, and global risk-on or risk-off shifts.</li>
+            </ul>
+
+            <h3>Key Drivers Behind US Dollar (USD) Movements</h3>
+            <p>
+                Daily fluctuations and medium-term trends in the U.S. dollar are driven by several recurring economic and financial forces:
+            </p>
+            <ul>
+                <li><strong>Federal Reserve Policy, Inflation, and Treasury Yields:</strong> Federal funds rate decisions, Federal Open Market Committee (FOMC) guidance, U.S. inflation readings (CPI and PCE), and U.S. Treasury yields across maturities strongly influence USD rate differentials and global dollar demand.</li>
+                <li><strong>U.S. Labor, Consumer, and Growth Indicators:</strong> Nonfarm payrolls, unemployment rates, retail sales, ISM manufacturing and services surveys, and GDP releases help shape expectations for U.S. economic resilience and the future path of interest rates.</li>
+                <li><strong>Global Risk Sentiment, Liquidity, and Trade Flows:</strong> Shifts in global equity and credit volatility, geopolitical developments, cross-border funding conditions, and global trade or commodity flows frequently affect USD demand relative to major and emerging currencies.</li>
+            </ul>
+
+            <h3>Reference Rates vs. Actual Transactions and Information Notice</h3>
+            <p>
+                Rates displayed on this page come from an open exchange-rates API and market reference feeds and may differ from rates offered by banks, money transfer providers, currency exchange desks, or card networks. Actual transactions include spreads, fees, taxes, and update timing differences, so checking multi-day and multi-week trends alongside single-day moves is helpful.
+            </p>
+            <p>
+                This content is provided for informational and educational purposes only and does not constitute investment advice, financial recommendations, foreign exchange execution services, or an offer or solicitation to buy or sell any currency or financial instrument.
+            </p>
+        </article>
 
         <div class="cta-box">
             <p>Explore global weather tracking, financial weather hubs, and multi-asset intelligence.</p>
