@@ -22,7 +22,14 @@
         .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; text-align: left; }
         .detail-card { background: rgba(255,255,255,0.08); padding: 15px; border-radius: 14px; font-size: 14px; }
         .detail-card span { display: block; color: rgba(255,255,255,0.6); font-size: 12px; margin-bottom: 4px; }
-        .cta-box { margin-top: 30px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
+        .editorial-section { margin-top: 24px; text-align: left; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 22px; line-height: 1.7; font-size: 14px; color: rgba(255,255,255,0.88); }
+        .editorial-section h2 { font-size: 18px; color: #74c0fc; margin-bottom: 12px; font-weight: 600; }
+        .editorial-section h3 { font-size: 15px; color: #fff; margin: 16px 0 6px; font-weight: 600; }
+        .editorial-section p { margin-bottom: 12px; }
+        .editorial-section ul { margin: 8px 0 14px 20px; }
+        .editorial-section li { margin-bottom: 7px; }
+        .editorial-section p:last-child { margin-bottom: 0; }
+        .cta-box { margin-top: 24px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
         .cta-box p { font-size: 14px; margin-bottom: 12px; color: rgba(255,255,255,0.9); }
         .btn-home { display: inline-block; background: #4dabf7; color: #0b192c; padding: 10px 20px; border-radius: 12px; font-weight: bold; text-decoration: none; font-size: 14px; transition: background 0.2s; }
         .btn-home:hover { background: #74c0fc; }
@@ -46,6 +53,45 @@
         </div>
 
         <div id="exchange-box"><p style="color: #ff6b6b;">Loading live currency data...</p></div>
+
+        <article class="editorial-section">
+            <h2>Raffles Place, Singapore and the Singapore Dollar (SGD) Foreign Exchange Market</h2>
+            <p>
+                <strong>Raffles Place in Singapore</strong> sits at the core of Southeast Asia's banking, foreign exchange, trade finance, commodities, and institutional capital markets. Following the <strong>Singapore Dollar (SGD)</strong> from Singapore connects the Monetary Authority of Singapore's exchange-rate-centered monetary framework and domestic trade/inflation dynamics with regional Asian growth, U.S. interest rates, and global capital flows.
+            </p>
+            <p>
+                The live rate module uses <strong>Base: 1.00 SGD</strong> as its starting point, showing how many units of each quoted currency equal one Singapore dollar based on reference market data. It offers a practical benchmark for cross-border business, travel, remittances, and currency comparisons.
+            </p>
+
+            <h3>How to Read the Displayed Currency Pairs</h3>
+            <p>
+                Each rate relative to 1.00 SGD reflects Singapore's managed-float exchange rate framework alongside the monetary policy, macro backdrop, and market liquidity of the counter-currency:
+            </p>
+            <ul>
+                <li><strong>US Dollar (SGD/USD):</strong> Shows how many U.S. dollars one Singapore dollar buys. It is shaped by Monetary Authority of Singapore (MAS) policy adjustments to the S$NEER band alongside U.S. Federal Reserve rate expectations, U.S. Treasury yields, broad USD cycles, and regional trade and capital flows.</li>
+                <li><strong>Euro (SGD/EUR):</strong> Shows how many euros one Singapore dollar buys, reflecting SGD monetary and regional trade dynamics alongside European Central Bank (ECB) policy, eurozone inflation and growth, and global risk appetite.</li>
+                <li><strong>British Pound (SGD/GBP):</strong> Shows how many British pounds one Singapore dollar buys, combining SGD policy and Asian market factors with Bank of England (BoE) rate decisions, UK inflation and wage trends, and sterling market sentiment.</li>
+                <li><strong>Japanese Yen (SGD/JPY):</strong> Shows how many Japanese yen one Singapore dollar buys, reflecting SGD rate and regional flows alongside Bank of Japan (BoJ) monetary policy, Japanese yields and inflation, and shifts in global risk sentiment that often move the yen.</li>
+            </ul>
+
+            <h3>Key Drivers Behind Singapore Dollar (SGD) Movements</h3>
+            <p>
+                Short-term fluctuations and medium-term trends in the Singapore dollar are driven by several recurring policy, trade, and market forces:
+            </p>
+            <ul>
+                <li><strong>MAS Exchange-Rate Policy (S$NEER) and Domestic Inflation:</strong> Unlike central banks that set an overnight policy rate target directly, MAS manages monetary policy through the slope, width, and center of the Singapore dollar nominal effective exchange rate (S$NEER) basket against a trade-weighted currency group, guided by core inflation and growth outlooks.</li>
+                <li><strong>Trade, Manufacturing, and Regional ASEAN/China Momentum:</strong> Because Singapore is a highly open economy with substantial external trade, electronics and manufacturing cycles, shipping and financial services, and economic activity across ASEAN and Mainland China influence external balances and sentiment.</li>
+                <li><strong>Global Interest Rates, USD Cycles, and Risk Sentiment:</strong> U.S. Federal Reserve policy, Treasury yields, global liquidity conditions, and shifts in risk-on or risk-off positioning affect both the basket currencies and cross-rate volatility.</li>
+            </ul>
+
+            <h3>Reference Rates vs. Actual Transactions and Information Notice</h3>
+            <p>
+                Rates displayed on this page come from an open exchange-rates API and market reference feeds and may differ from rates offered by banks, money transfer providers, currency exchange counters, or card networks. Actual transactions include spreads, fees, taxes, and update timing differences, so checking multi-day and multi-week trends alongside single-day moves is helpful.
+            </p>
+            <p>
+                This content is provided for informational and educational purposes only and does not constitute investment advice, financial recommendations, foreign exchange execution services, or an offer or solicitation to buy or sell any currency or financial instrument.
+            </p>
+        </article>
 
         <div class="cta-box">
             <p>Explore global weather tracking, financial weather hubs, and multi-asset intelligence.</p>
