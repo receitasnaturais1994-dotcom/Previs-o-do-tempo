@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" id="htmlRoot" class="notranslate" translate="no">
+<html lang="en" id="htmlRoot">
 <head>
     <!-- Google AdSense Snippet Oficial & Metatag de Verificação -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2255373492874341" crossorigin="anonymous"></script>
     <meta name="google-adsense-account" content="ca-pub-2255373492874341">
-    <meta name="google" content="notranslate">
 
     <link rel="canonical" href="https://globalmetis.com/">
     <link rel="alternate" hreflang="en" href="https://globalmetis.com/">
@@ -237,7 +236,7 @@
         <div class="hero-section">
             <div class="location-header">
                 <div class="location-name" id="locationName">📍 Local Region</div>
-                <div class="live-clock notranslate" id="liveClock" translate="no">🕒 --:--:-- --</div>
+                <div class="live-clock" id="liveClock">🕒 --:--:-- --</div>
             </div>
             <div class="temp-main" id="tempMain">20°</div>
             <div class="condition-text" id="conditionText">Clear Sky</div>
@@ -251,7 +250,7 @@
         
         <div class="card-section">
             <div class="section-title" id="titleHourly">Hourly Forecast</div>
-            <div class="hourly-scroll notranslate" id="hourlyScroll" translate="no"></div>
+            <div class="hourly-scroll" id="hourlyScroll"></div>
         </div>
         <div class="card-section">
             <div class="section-title" id="titleDaily">Next Days</div>
@@ -478,18 +477,12 @@
             return textEn;
         }
 
-        function obterFusoRegiaoUsuario() {
-            try {
-                const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-                if (tz && typeof tz === 'string') return tz;
-            } catch (e) {}
-            return 'UTC';
-        }
+        const fusoDaPessoa = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+        let fusoAtivo = fusoDaPessoa;
 
-        function extrairPartesHoraEmFuso(dateObj, timeZone) {
-            const safeTz = timeZone || obterFusoRegiaoUsuario();
+        function extrairHora24EmFuso(dateObj, timeZone) {
             const formatter = new Intl.DateTimeFormat('en-US', {
-                timeZone: safeTz,
+                timeZone: timeZone || fusoDaPessoa,
                 hour: '2-digit',
                 minute: '2-digit',
                 second: '2-digit',
@@ -500,17 +493,16 @@
             if (hour24 === 24) hour24 = 0;
             const minute = parts.find(p => p.type === 'minute')?.value || '00';
             const second = parts.find(p => p.type === 'second')?.value || '00';
-            const ampm = hour24 >= 12 ? 'PM' : 'AM';
-            const hour12Num = hour24 % 12 || 12;
-            const hour12Str = String(hour12Num).padStart(2, '0');
-            return { hour24, hour12Str, minute, second, ampm };
+            return { hour24, minute, second };
         }
 
-        function formatarHoraLocal(dateObj, timeZone, includeSeconds = false) {
-            const { hour12Str, minute, second, ampm } = extrairPartesHoraEmFuso(dateObj, timeZone);
+        function obterHoraCorreta(dateObj, timeZone, includeSeconds = false) {
+            const { hour24, minute, second } = extrairHora24EmFuso(dateObj, timeZone);
+            const periodo = hour24 >= 12 ? 'PM' : 'AM';
+            const hour12 = String(hour24 % 12 || 12).padStart(2, '0');
             return includeSeconds
-                ? `${hour12Str}:${minute}:${second} ${ampm}`
-                : `${hour12Str}:${minute} ${ampm}`;
+                ? `${hour12}:${minute}:${second} ${periodo}`
+                : `${hour12}:${minute} ${periodo}`;
         }
 
         const UI_TEXTS = {
@@ -822,39 +814,17 @@
             }
         }
 
-        const fusoRegiaoUsuario = obterFusoRegiaoUsuario();
-        let fusoHorarioAtual = fusoRegiaoUsuario;
-        let ultimoTextoRelogio = '';
-
         function atualizarRelogio() {
             const clockEl = document.getElementById('liveClock');
             if (!clockEl) return;
-            try {
-                const agora = formatarHoraLocal(new Date(), fusoHorarioAtual, true);
-                const novoTexto = `🕒 ${agora}`;
-                if (novoTexto !== ultimoTextoRelogio || clockEl.textContent !== novoTexto) {
-                    ultimoTextoRelogio = novoTexto;
-                    clockEl.textContent = novoTexto;
-                }
-            } catch (e) {
-                const fallback = `🕒 ${formatarHoraLocal(new Date(), fusoRegiaoUsuario, true)}`;
-                if (fallback !== ultimoTextoRelogio || clockEl.textContent !== fallback) {
-                    ultimoTextoRelogio = fallback;
-                    clockEl.textContent = fallback;
-                }
-            }
+            clockEl.innerText = `🕒 ${obterHoraCorreta(new Date(), fusoAtivo, true)}`;
         }
         atualizarRelogio();
         setInterval(atualizarRelogio, 1000);
 
         function verificarSeEhDiaNoLocal() {
-            try {
-                const { hour24 } = extrairPartesHoraEmFuso(new Date(), fusoHorarioAtual);
-                return hour24 >= 6 && hour24 < 18;
-            } catch (e) {
-                const horaSistema = new Date().getHours();
-                return horaSistema >= 6 && horaSistema < 18;
-            }
+            const { hour24 } = extrairHora24EmFuso(new Date(), fusoAtivo);
+            return hour24 >= 6 && hour24 < 18;
         }
 
         function atualizarRadarBolsas() {
@@ -1135,8 +1105,8 @@
                 for (let i = 0; i < 12 && i < timeseries.length; i++) {
                     const step = timeseries[i];
                     const stepDate = new Date(step.time);
-                    const horaStr = formatarHoraLocal(stepDate, fusoHorarioAtual, false);
-                    const { hour24: horaNum } = extrairPartesHoraEmFuso(stepDate, fusoHorarioAtual);
+                    const horaStr = obterHoraCorreta(stepDate, fusoAtivo, false);
+                    const { hour24: horaNum } = extrairHora24EmFuso(stepDate, fusoAtivo);
                     const stepIsDay = horaNum >= 6 && horaNum < 18;
 
                     const stepTemp = Math.round(step.data.instant.details.air_temperature);
@@ -1146,7 +1116,7 @@
 
                     horaScroll.innerHTML += `
                         <div class="hour-item">
-                            <span class="notranslate" translate="no">${horaStr}</span>
+                            <span>${horaStr}</span>
                             <span style="font-size:20px;">${stepInfo.icone}</span>
                             <span>${stepTemp}°</span>
                             <span style="font-size:11px; color:#a5d8ff;">💧${Math.round(pop)}%</span>
@@ -1167,7 +1137,7 @@
 
                     dailyContainer.innerHTML += `
                         <div class="daily-row">
-                            <span translate="no" style="text-transform:capitalize;">${diaNome}</span>
+                            <span style="text-transform:capitalize;">${diaNome}</span>
                             <span>${dInfo.icone}</span>
                             <span>↑ ${dMax}° / ↓ ${dMin}°</span>
                         </div>`;
@@ -1188,7 +1158,7 @@
                 if (data.results && data.results.length > 0) {
                     const c = data.results[0];
                     if (c.timezone) {
-                        fusoHorarioAtual = c.timezone;
+                        fusoAtivo = c.timezone;
                         atualizarRelogio();
                     }
                     carregarClima(c.latitude, c.longitude, `${c.name}, ${c.admin1 || c.country}`);
@@ -1202,7 +1172,7 @@
 
         async function obterNomePorCoordenadas(lat, lon) {
             try {
-                fusoHorarioAtual = fusoRegiaoUsuario;
+                fusoAtivo = fusoDaPessoa;
                 atualizarRelogio();
                 const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&accept-language=${idiomaUsuario}`);
                 const data = await res.json();
@@ -1234,27 +1204,23 @@
 
         async function detectarLocalizacaoPorIP() {
             try {
+                fusoAtivo = fusoDaPessoa;
+                atualizarRelogio();
                 const ipRes = await fetch('https://get.geojs.io/v1/ip/geo.json');
                 const ipData = await ipRes.json();
                 if (ipData && ipData.latitude && ipData.longitude) {
-                    fusoHorarioAtual = fusoRegiaoUsuario || ipData.timezone;
-                    atualizarRelogio();
                     const localIp = ipData.region ? `${ipData.city}, ${ipData.region}` : `${ipData.city}, ${ipData.country}`;
                     carregarClima(parseFloat(ipData.latitude), parseFloat(ipData.longitude), localIp);
                 } else {
-                    fusoHorarioAtual = fusoRegiaoUsuario;
-                    atualizarRelogio();
                     carregarClima(40.7128, -74.0060, "Local Region");
                 }
             } catch (e) {
-                fusoHorarioAtual = fusoRegiaoUsuario;
-                atualizarRelogio();
                 carregarClima(40.7128, -74.0060, "Local Region");
             }
         }
 
         async function detectarLocalizacaoAutomatica() {
-            fusoHorarioAtual = fusoRegiaoUsuario;
+            fusoAtivo = fusoDaPessoa;
             atualizarRelogio();
             await detectarLocalizacaoPorIP();
 
