@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" id="htmlRoot">
+<html lang="en" id="htmlRoot" class="notranslate" translate="no">
 <head>
     <!-- Google AdSense Snippet Oficial & Metatag de Verificação -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2255373492874341" crossorigin="anonymous"></script>
     <meta name="google-adsense-account" content="ca-pub-2255373492874341">
+    <meta name="google" content="notranslate">
 
     <link rel="canonical" href="https://globalmetis.com/">
     <link rel="alternate" hreflang="en" href="https://globalmetis.com/">
@@ -115,7 +116,7 @@
 
         .hourly-scroll { display: flex; overflow-x: auto; gap: 15px; padding-bottom: 5px; scrollbar-width: none; }
         .hourly-scroll::-webkit-scrollbar { display: none; }
-        .hour-item { display: flex; flex-direction: column; align-items: center; min-width: 66px; font-size: 14px; gap: 6px; }
+        .hour-item { display: flex; flex-direction: column; align-items: center; min-width: 72px; font-size: 14px; gap: 6px; }
         
         .daily-row { display: flex; justify-content: space-between; align-items: center; font-size: 15px; padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
         .daily-row:last-child { border-bottom: none; }
@@ -235,8 +236,8 @@
         </div>
         <div class="hero-section">
             <div class="location-header">
-                <div class="location-name" id="locationName">📍 New York, NY</div>
-                <div class="live-clock" id="liveClock">🕒 --:--:-- --</div>
+                <div class="location-name" id="locationName">📍 Local Region</div>
+                <div class="live-clock notranslate" id="liveClock" translate="no">🕒 --:--:-- --</div>
             </div>
             <div class="temp-main" id="tempMain">20°</div>
             <div class="condition-text" id="conditionText">Clear Sky</div>
@@ -250,7 +251,7 @@
         
         <div class="card-section">
             <div class="section-title" id="titleHourly">Hourly Forecast</div>
-            <div class="hourly-scroll" id="hourlyScroll"></div>
+            <div class="hourly-scroll notranslate" id="hourlyScroll" translate="no"></div>
         </div>
         <div class="card-section">
             <div class="section-title" id="titleDaily">Next Days</div>
@@ -477,17 +478,39 @@
             return textEn;
         }
 
-        function formatarHoraLocal(dateObj, timeZone, includeSeconds = false) {
-            const opts = {
-                timeZone: timeZone || 'America/New_York',
+        function obterFusoRegiaoUsuario() {
+            try {
+                const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+                if (tz && typeof tz === 'string') return tz;
+            } catch (e) {}
+            return 'UTC';
+        }
+
+        function extrairPartesHoraEmFuso(dateObj, timeZone) {
+            const safeTz = timeZone || obterFusoRegiaoUsuario();
+            const formatter = new Intl.DateTimeFormat('en-US', {
+                timeZone: safeTz,
                 hour: '2-digit',
                 minute: '2-digit',
-                hour12: true
-            };
-            if (includeSeconds) {
-                opts.second = '2-digit';
-            }
-            return new Intl.DateTimeFormat('en-US', opts).format(dateObj);
+                second: '2-digit',
+                hour12: false
+            });
+            const parts = formatter.formatToParts(dateObj);
+            let hour24 = parseInt(parts.find(p => p.type === 'hour')?.value || '0', 10);
+            if (hour24 === 24) hour24 = 0;
+            const minute = parts.find(p => p.type === 'minute')?.value || '00';
+            const second = parts.find(p => p.type === 'second')?.value || '00';
+            const ampm = hour24 >= 12 ? 'PM' : 'AM';
+            const hour12Num = hour24 % 12 || 12;
+            const hour12Str = String(hour12Num).padStart(2, '0');
+            return { hour24, hour12Str, minute, second, ampm };
+        }
+
+        function formatarHoraLocal(dateObj, timeZone, includeSeconds = false) {
+            const { hour12Str, minute, second, ampm } = extrairPartesHoraEmFuso(dateObj, timeZone);
+            return includeSeconds
+                ? `${hour12Str}:${minute}:${second} ${ampm}`
+                : `${hour12Str}:${minute} ${ampm}`;
         }
 
         const UI_TEXTS = {
@@ -570,7 +593,7 @@
                         <h3>Practical Ways to Use Each Tool</h3>
                         <ul>
                             <li><strong>Search, GPS & Favorite Cities:</strong> Look up any city from the search bar, use GPS for your current location, or pin up to four favorite cities with the star button to switch between home, work, or travel destinations.</li>
-                            <li><strong>Local Time & Layered Forecasts:</strong> Track the clock synced to the selected city's time zone while comparing current temperature against daily highs, lows, and feels-like readings across hourly and multi-day views.</li>
+                            <li><strong>Local Time & Layered Forecasts:</strong> Track the clock synced to your region's time zone while comparing current temperature against daily highs, lows, and feels-like readings across hourly and multi-day views.</li>
                             <li><strong>Currency Converter & Calculators:</strong> Check quick conversions across USD, EUR, BRL, and BTC before payments, model compound growth with monthly contributions, or compare fixed payments (Price) against decreasing payments (SAC).</li>
                         </ul>
                         <div class="guide-highlight">
@@ -799,13 +822,26 @@
             }
         }
 
-        let fusoHorarioAtual = Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/New_York';
+        const fusoRegiaoUsuario = obterFusoRegiaoUsuario();
+        let fusoHorarioAtual = fusoRegiaoUsuario;
+        let ultimoTextoRelogio = '';
+
         function atualizarRelogio() {
+            const clockEl = document.getElementById('liveClock');
+            if (!clockEl) return;
             try {
                 const agora = formatarHoraLocal(new Date(), fusoHorarioAtual, true);
-                document.getElementById('liveClock').innerText = `🕒 ${agora}`;
+                const novoTexto = `🕒 ${agora}`;
+                if (novoTexto !== ultimoTextoRelogio || clockEl.textContent !== novoTexto) {
+                    ultimoTextoRelogio = novoTexto;
+                    clockEl.textContent = novoTexto;
+                }
             } catch (e) {
-                document.getElementById('liveClock').innerText = `🕒 ${formatarHoraLocal(new Date(), 'UTC', true)}`;
+                const fallback = `🕒 ${formatarHoraLocal(new Date(), fusoRegiaoUsuario, true)}`;
+                if (fallback !== ultimoTextoRelogio || clockEl.textContent !== fallback) {
+                    ultimoTextoRelogio = fallback;
+                    clockEl.textContent = fallback;
+                }
             }
         }
         atualizarRelogio();
@@ -813,9 +849,8 @@
 
         function verificarSeEhDiaNoLocal() {
             try {
-                const horaStr = new Date().toLocaleTimeString('en-US', { timeZone: fusoHorarioAtual, hour12: false, hour: '2-digit' });
-                const horaLocal = parseInt(horaStr, 10);
-                return horaLocal >= 6 && horaLocal < 18;
+                const { hour24 } = extrairPartesHoraEmFuso(new Date(), fusoHorarioAtual);
+                return hour24 >= 6 && hour24 < 18;
             } catch (e) {
                 const horaSistema = new Date().getHours();
                 return horaSistema >= 6 && horaSistema < 18;
@@ -962,7 +997,7 @@
         carregarMercados();
         setInterval(carregarMercados, 60000);
 
-        let cidadeAtualInfo = { name: "New York, NY", lat: 40.7128, lon: -74.0060 };
+        let cidadeAtualInfo = { name: "Local Region", lat: 40.7128, lon: -74.0060 };
 
         function salvarCidadeAtual() {
             let favs = JSON.parse(localStorage.getItem('savedFavs') || '[]');
@@ -1101,7 +1136,7 @@
                     const step = timeseries[i];
                     const stepDate = new Date(step.time);
                     const horaStr = formatarHoraLocal(stepDate, fusoHorarioAtual, false);
-                    const horaNum = parseInt(stepDate.toLocaleTimeString('en-US', { timeZone: fusoHorarioAtual, hour12: false, hour: '2-digit' }), 10);
+                    const { hour24: horaNum } = extrairPartesHoraEmFuso(stepDate, fusoHorarioAtual);
                     const stepIsDay = horaNum >= 6 && horaNum < 18;
 
                     const stepTemp = Math.round(step.data.instant.details.air_temperature);
@@ -1111,7 +1146,7 @@
 
                     horaScroll.innerHTML += `
                         <div class="hour-item">
-                            <span>${horaStr}</span>
+                            <span class="notranslate" translate="no">${horaStr}</span>
                             <span style="font-size:20px;">${stepInfo.icone}</span>
                             <span>${stepTemp}°</span>
                             <span style="font-size:11px; color:#a5d8ff;">💧${Math.round(pop)}%</span>
@@ -1167,7 +1202,7 @@
 
         async function obterNomePorCoordenadas(lat, lon) {
             try {
-                fusoHorarioAtual = Intl.DateTimeFormat().resolvedOptions().timeZone || fusoHorarioAtual;
+                fusoHorarioAtual = fusoRegiaoUsuario;
                 atualizarRelogio();
                 const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&accept-language=${idiomaUsuario}`);
                 const data = await res.json();
@@ -1202,21 +1237,25 @@
                 const ipRes = await fetch('https://get.geojs.io/v1/ip/geo.json');
                 const ipData = await ipRes.json();
                 if (ipData && ipData.latitude && ipData.longitude) {
-                    if (ipData.timezone) {
-                        fusoHorarioAtual = ipData.timezone;
-                        atualizarRelogio();
-                    }
+                    fusoHorarioAtual = fusoRegiaoUsuario || ipData.timezone;
+                    atualizarRelogio();
                     const localIp = ipData.region ? `${ipData.city}, ${ipData.region}` : `${ipData.city}, ${ipData.country}`;
                     carregarClima(parseFloat(ipData.latitude), parseFloat(ipData.longitude), localIp);
                 } else {
-                    carregarClima(40.7128, -74.0060, "New York, NY");
+                    fusoHorarioAtual = fusoRegiaoUsuario;
+                    atualizarRelogio();
+                    carregarClima(40.7128, -74.0060, "Local Region");
                 }
             } catch (e) {
-                carregarClima(40.7128, -74.0060, "New York, NY");
+                fusoHorarioAtual = fusoRegiaoUsuario;
+                atualizarRelogio();
+                carregarClima(40.7128, -74.0060, "Local Region");
             }
         }
 
         async function detectarLocalizacaoAutomatica() {
+            fusoHorarioAtual = fusoRegiaoUsuario;
+            atualizarRelogio();
             await detectarLocalizacaoPorIP();
 
             if ("geolocation" in navigator) {
