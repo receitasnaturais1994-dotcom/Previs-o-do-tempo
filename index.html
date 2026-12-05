@@ -35,8 +35,8 @@
         .site-logo { font-size: 16px; font-weight: bold; color: #74c0fc; text-decoration: none; }
         .nav-right { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
         .nav-links { display: flex; gap: 15px; font-size: 13px; }
-        .nav-links a, .nav-links button.nav-link-btn { color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500; cursor: pointer; transition: color 0.2s; background: none; border: none; font-size: 13px; font-family: inherit; padding: 0; }
-        .nav-links a:hover, .nav-links button.nav-link-btn:hover { color: #74c0fc; }
+        .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500; cursor: pointer; transition: color 0.2s; }
+        .nav-links a:hover { color: #74c0fc; }
         .lang-select { padding: 5px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(11, 25, 44, 0.75); color: #fff; font-size: 12px; cursor: pointer; outline: none; }
 
         /* Ticker Financeiro Dinâmico Global */
@@ -144,14 +144,14 @@
         /* Rodapé Profissional */
         footer { padding: 22px 20px; text-align: center; font-size: 12px; color: rgba(255, 255, 255, 0.7); border-top: 1px solid rgba(255, 255, 255, 0.12); margin-top: 20px; width: 100%; max-width: 480px; }
         footer .footer-links { display: flex; justify-content: center; align-items: center; gap: 15px; margin-bottom: 12px; flex-wrap: wrap; }
-        footer .footer-links a, footer .footer-links button.footer-link-btn { color: rgba(255, 255, 255, 0.9); text-decoration: none; cursor: pointer; font-weight: 500; background: none; border: none; font-size: 12px; font-family: inherit; padding: 0; }
-        footer .footer-links a:hover, footer .footer-links button.footer-link-btn:hover { text-decoration: underline; color: #74c0fc; }
+        footer .footer-links a { color: rgba(255, 255, 255, 0.9); text-decoration: none; cursor: pointer; font-weight: 500; }
+        footer .footer-links a:hover { text-decoration: underline; color: #74c0fc; }
         
         .btn-footer-install { display: none; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25); color: #fff; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; transition: background 0.2s ease; }
         .btn-footer-install:hover { background: rgba(116, 192, 252, 0.25); border-color: #74c0fc; color: #74c0fc; }
 
         .footer-cookie-notice { background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; font-size: 11.5px; color: rgba(255, 255, 255, 0.78); line-height: 1.5; }
-        .footer-cookie-notice a, .footer-cookie-notice button.inline-action-btn { color: #74c0fc; text-decoration: underline; cursor: pointer; font-weight: 600; background: none; border: none; font-size: inherit; font-family: inherit; padding: 0; }
+        .footer-cookie-notice a { color: #74c0fc; text-decoration: underline; cursor: pointer; font-weight: 600; }
         .footer-credits { font-size: 11px; color: rgba(255, 255, 255, 0.45); margin-top: 6px; }
 
         /* Janela Modal Profissional */
@@ -206,8 +206,8 @@
         <div class="nav-right">
             <div class="nav-links">
                 <a href="#guidesWrapper" id="navGuides">Guides & Articles</a>
-                <button type="button" class="nav-link-btn" onclick="abrirModal('about')" id="navAbout">About</button>
-                <button type="button" class="nav-link-btn" onclick="abrirModal('privacy')" id="navPrivacy">Privacy Policy</button>
+                <a onclick="abrirModal('about')" id="navAbout">About</a>
+                <a onclick="abrirModal('privacy')" id="navPrivacy">Privacy Policy</a>
             </div>
             <select id="langSelector" class="lang-select" aria-label="Language" onchange="definirIdiomaManual(this.value)">
                 <option value="en">🇺🇸 EN</option>
@@ -229,13 +229,13 @@
     <div class="app-container">
         <div class="search-box">
             <input type="text" id="searchInput" placeholder="Enter city, country or region..." onkeypress="if(event.key==='Enter') buscarCidade()">
-            <button type="button" onclick="buscarCidade()" title="Search" aria-label="Search city">🔍</button>
-            <button type="button" class="btn-gps" onclick="usarLocalizacaoGPS()" title="Use My Exact Location 🎯" aria-label="Use my exact location">🎯</button>
-            <button type="button" class="btn-fav" onclick="salvarCidadeAtual()" title="Save City ⭐" aria-label="Save current city">⭐</button>
+            <button onclick="buscarCidade()" title="Search">🔍</button>
+            <button class="btn-gps" onclick="usarLocalizacaoGPS()" title="Use My Exact Location 🎯">🎯</button>
+            <button class="btn-fav" onclick="salvarCidadeAtual()" title="Save City ⭐">⭐</button>
         </div>
         <div class="hero-section">
             <div class="location-header">
-                <div class="location-name" id="locationName">📍 Local Region</div>
+                <div class="location-name" id="locationName">📍 New York, NY</div>
                 <div class="live-clock" id="liveClock">🕒 --:--:-- --</div>
             </div>
             <div class="temp-main" id="tempMain">20°</div>
@@ -411,15 +411,15 @@
 
     <footer>
         <div class="footer-links">
-            <button type="button" class="footer-link-btn" id="linkAbout" onclick="abrirModal('about')">About</button>
-            <button type="button" class="footer-link-btn" id="linkPrivacy" onclick="abrirModal('privacy')">Privacy Policy</button>
-            <button type="button" class="footer-link-btn" id="linkCookies" onclick="abrirModal('cookies')">Cookie Policy</button>
-            <button type="button" class="footer-link-btn" id="linkTerms" onclick="abrirModal('terms')">Terms of Use</button>
-            <button type="button" class="footer-link-btn" id="linkDisclaimer" onclick="abrirModal('disclaimer')">Disclaimer</button>
-            <button type="button" id="btnFooterInstall" class="btn-footer-install" onclick="instalarAppPWA()">📱 Install App</button>
+            <a id="linkAbout" onclick="abrirModal('about')">About</a>
+            <a id="linkPrivacy" onclick="abrirModal('privacy')">Privacy Policy</a>
+            <a id="linkCookies" onclick="abrirModal('cookies')">Cookie Policy</a>
+            <a id="linkTerms" onclick="abrirModal('terms')">Terms of Use</a>
+            <a id="linkDisclaimer" onclick="abrirModal('disclaimer')">Disclaimer</a>
+            <button id="btnFooterInstall" class="btn-footer-install" onclick="instalarAppPWA()">📱 Install App</button>
         </div>
         <div class="footer-cookie-notice" id="footerCookieNotice">
-            🍪 <b>Cookie Notice:</b> This portal uses cookies and analytics to personalize weather forecasts, timezones, and ads in compliance with GDPR & LGPD. View our <button type="button" class="inline-action-btn" onclick="abrirModal('cookies')">Cookie Policy</button> or <button type="button" class="inline-action-btn" onclick="reabrirBannerCookies()">Manage Preferences</button>.
+            🍪 <b>Cookie Notice:</b> This portal uses cookies and analytics to personalize weather forecasts, timezones, and ads in compliance with GDPR & LGPD. View our <a onclick="abrirModal('cookies')">Cookie Policy</a> or <a onclick="reabrirBannerCookies()">Manage Preferences</a>.
         </div>
         <p>&copy; 2026 Global Weather & Markets. All rights reserved.</p>
         <p class="footer-credits" id="footerCredits">Weather data provided by the <a href="https://www.met.no/" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">Norwegian Meteorological Institute (MET Norway)</a> under CC BY 4.0</p>
@@ -430,7 +430,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h3 id="modalTitle">Information</h3>
-                <button type="button" class="modal-close" onclick="fecharModal()" aria-label="Close modal">&times;</button>
+                <button class="modal-close" onclick="fecharModal()">&times;</button>
             </div>
             <div class="modal-body" id="modalBody"></div>
         </div>
@@ -440,11 +440,11 @@
     <div id="cookieBanner">
         <div class="cookie-text-group">
             <div class="cookie-header-title" id="cookieTitle">🍪 We Value Your Privacy & Transparency</div>
-            <p id="cookieText">We use cookies and geolocation data to personalize forecasts, adjust local timezones, and serve relevant ads in compliance with GDPR & LGPD. Read our <button type="button" class="inline-action-btn" onclick="abrirModal('cookies')">Cookie Policy</button>.</p>
+            <p id="cookieText">We use cookies and geolocation data to personalize forecasts, adjust local timezones, and serve relevant ads in compliance with GDPR & LGPD. Read our <a onclick="abrirModal('cookies')">Cookie Policy</a>.</p>
         </div>
         <div class="cookie-actions">
-            <button type="button" class="btn-reject" id="btnReject" onclick="salvarPreferenciaCookies('essential')">Essential Only</button>
-            <button type="button" class="btn-accept" id="btnAccept" onclick="salvarPreferenciaCookies('all')">Accept All</button>
+            <button class="btn-reject" id="btnReject" onclick="salvarPreferenciaCookies('essential')">Essential Only</button>
+            <button class="btn-accept" id="btnAccept" onclick="salvarPreferenciaCookies('all')">Accept All</button>
         </div>
     </div>
 
@@ -477,34 +477,6 @@
             return textEn;
         }
 
-        const fusoDaPessoa = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
-        let fusoAtivo = fusoDaPessoa;
-
-        function extrairHora24EmFuso(dateObj, timeZone) {
-            const tz = timeZone || fusoDaPessoa;
-            const formatter = new Intl.DateTimeFormat('en-US', {
-                timeZone: tz,
-                hour: '2-digit',
-                minute: '2-digit',
-                second: '2-digit',
-                hourCycle: 'h23'
-            });
-            const parts = formatter.formatToParts(dateObj);
-            const hour24 = Number(parts.find(p => p.type === 'hour')?.value ?? '0');
-            const minute = String(Number(parts.find(p => p.type === 'minute')?.value ?? '0')).padStart(2, '0');
-            const second = String(Number(parts.find(p => p.type === 'second')?.value ?? '0')).padStart(2, '0');
-            return { hour24, minute, second };
-        }
-
-        function obterHoraCorreta(dateObj, timeZone, includeSeconds = false) {
-            const { hour24, minute, second } = extrairHora24EmFuso(dateObj, timeZone);
-            const periodo = hour24 < 12 ? 'AM' : 'PM';
-            const hour12 = String(hour24 % 12 === 0 ? 12 : hour24 % 12).padStart(2, '0');
-            return includeSeconds
-                ? `${hour12}:${minute}:${second} ${periodo}`
-                : `${hour12}:${minute} ${periodo}`;
-        }
-
         const UI_TEXTS = {
             en: {
                 locale: "en-US",
@@ -517,8 +489,8 @@
                 iosInstallTitle: "Install on iPhone / iPad",
                 iosInstallHtml: "<p>In Safari, tap the <b>Share</b> button (square with arrow), scroll down, and tap <b>Add to Home Screen</b>.</p>",
                 cookieTitle: "🍪 We Value Your Privacy & Transparency",
-                cookieMsg: "We use cookies and geolocation data to personalize forecasts, adjust local timezones, and serve relevant ads in compliance with GDPR & LGPD. Read our <button type=\"button\" class=\"inline-action-btn\" onclick=\"abrirModal('cookies')\">Cookie Policy</button>.",
-                footerCookieHtml: "🍪 <b>Cookie Notice:</b> This portal uses cookies to personalize forecasts and ads in compliance with GDPR & LGPD. View our <button type=\"button\" class=\"inline-action-btn\" onclick=\"abrirModal('cookies')\">Cookie Policy</button> or <button type=\"button\" class=\"inline-action-btn\" onclick=\"reabrirBannerCookies()\">Manage Preferences</button>.",
+                cookieMsg: "We use cookies and geolocation data to personalize forecasts, adjust local timezones, and serve relevant ads in compliance with GDPR & LGPD. Read our <a onclick=\"abrirModal('cookies')\">Cookie Policy</a>.",
+                footerCookieHtml: "🍪 <b>Cookie Notice:</b> This portal uses cookies to personalize forecasts and ads in compliance with GDPR & LGPD. View our <a onclick=\"abrirModal('cookies')\">Cookie Policy</a> or <a onclick=\"reabrirBannerCookies()\">Manage Preferences</a>.",
                 reject: "Essential Only", accept: "Accept All",
                 loadingMarkets: "📈 Global Financial Markets Live",
                 feelsLike: "Feels like",
@@ -646,7 +618,7 @@
                     },
                     cookies: { 
                         title: "Cookie Policy & Tracking Technologies", 
-                        content: `<p>This Cookie Policy explains how <b>globalmetis.com</b> ("we", "us", or "our") uses cookies and similar tracking technologies when you visit our web portal and Progressive Web Application (PWA).</p><h4>1. What Are Cookies?</h4><p>Cookies are small text files stored on your device by your web browser. They are widely used to make websites work efficiently, enhance user experience, and provide reporting data to site operators.</p><h4>2. Categories of Cookies We Use</h4><ul><li><b>Essential Cookies:</b> Required for core functionality such as session management, security, and storing user cookie consent preferences.</li><li><b>Functionality Cookies:</b> Used to remember your saved favorite cities (via LocalStorage) and preferred regional settings.</li><li><b>Third-Party Advertising & Analytics Cookies:</b> We partner with trusted advertising networks, including Google AdSense, which utilize cookies (such as the DART cookie) to serve ads based on your visits to this and other websites on the Internet.</li></ul><h4>3. Managing Your Preferences</h4><p>You can control and manage cookies through your browser settings. You may also update your consent status at any time using our preference manager below.</p><button type="button" class="btn-reopen-cookie" onclick="fecharModal(); reabrirBannerCookies();">⚙️ Manage Cookie Preferences</button>` 
+                        content: `<p>This Cookie Policy explains how <b>globalmetis.com</b> ("we", "us", or "our") uses cookies and similar tracking technologies when you visit our web portal and Progressive Web Application (PWA).</p><h4>1. What Are Cookies?</h4><p>Cookies are small text files stored on your device by your web browser. They are widely used to make websites work efficiently, enhance user experience, and provide reporting data to site operators.</p><h4>2. Categories of Cookies We Use</h4><ul><li><b>Essential Cookies:</b> Required for core functionality such as session management, security, and storing user cookie consent preferences.</li><li><b>Functionality Cookies:</b> Used to remember your saved favorite cities (via LocalStorage) and preferred regional settings.</li><li><b>Third-Party Advertising & Analytics Cookies:</b> We partner with trusted advertising networks, including Google AdSense, which utilize cookies (such as the DART cookie) to serve ads based on your visits to this and other websites on the Internet.</li></ul><h4>3. Managing Your Preferences</h4><p>You can control and manage cookies through your browser settings. You may also update your consent status at any time using our preference manager below.</p><button class="btn-reopen-cookie" onclick="fecharModal(); reabrirBannerCookies();">⚙️ Manage Cookie Preferences</button>` 
                     },
                     privacy: { 
                         title: "Privacy Policy (GDPR, LGPD & AdSense Compliance)", 
@@ -740,7 +712,6 @@
                 document.getElementById('guidesWrapper').innerHTML = t.guidesHtml;
             }
 
-            atualizarRelogio();
             atualizarRadarBolsas();
             converterMoedas();
             calcularJurosCompostos();
@@ -814,17 +785,53 @@
             }
         }
 
+        let fusoHorarioAtual = Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/New_York';
+
+        function obterHora24Local(dateObj, timeZone) {
+            const tz = timeZone || fusoHorarioAtual || 'UTC';
+            const formatter = new Intl.DateTimeFormat('en-US', {
+                timeZone: tz,
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hourCycle: 'h23'
+            });
+            const parts = formatter.formatToParts(dateObj);
+            const hour24 = Number(parts.find(p => p.type === 'hour')?.value ?? '0');
+            const minute = String(Number(parts.find(p => p.type === 'minute')?.value ?? '0')).padStart(2, '0');
+            const second = String(Number(parts.find(p => p.type === 'second')?.value ?? '0')).padStart(2, '0');
+            return { hour24, minute, second };
+        }
+
+        function formatarHora12h(dateObj, timeZone, incluirSegundos = false) {
+            const { hour24, minute, second } = obterHora24Local(dateObj, timeZone);
+            const periodo = hour24 < 12 ? 'AM' : 'PM';
+            const hour12 = String(hour24 % 12 === 0 ? 12 : hour24 % 12).padStart(2, '0');
+            return incluirSegundos
+                ? `${hour12}:${minute}:${second} ${periodo}`
+                : `${hour12}:${minute} ${periodo}`;
+        }
+
         function atualizarRelogio() {
-            const clockEl = document.getElementById('liveClock');
-            if (!clockEl) return;
-            clockEl.textContent = `🕒 ${obterHoraCorreta(new Date(), fusoAtivo, true)}`;
+            try {
+                const clockEl = document.getElementById('liveClock');
+                if (!clockEl) return;
+                clockEl.innerText = `🕒 ${formatarHora12h(new Date(), fusoHorarioAtual, true)}`;
+            } catch (e) {
+                document.getElementById('liveClock').innerText = `🕒 ${formatarHora12h(new Date(), 'UTC', true)}`;
+            }
         }
         atualizarRelogio();
         setInterval(atualizarRelogio, 1000);
 
         function verificarSeEhDiaNoLocal() {
-            const { hour24 } = extrairHora24EmFuso(new Date(), fusoAtivo);
-            return hour24 >= 6 && hour24 < 18;
+            try {
+                const { hour24 } = obterHora24Local(new Date(), fusoHorarioAtual);
+                return hour24 >= 6 && hour24 < 18;
+            } catch (e) {
+                const horaSistema = new Date().getHours();
+                return horaSistema >= 6 && horaSistema < 18;
+            }
         }
 
         function atualizarRadarBolsas() {
@@ -967,7 +974,7 @@
         carregarMercados();
         setInterval(carregarMercados, 60000);
 
-        let cidadeAtualInfo = { name: "Local Region", lat: 40.7128, lon: -74.0060 };
+        let cidadeAtualInfo = { name: "New York, NY", lat: 40.7128, lon: -74.0060 };
 
         function salvarCidadeAtual() {
             let favs = JSON.parse(localStorage.getItem('savedFavs') || '[]');
@@ -1105,8 +1112,8 @@
                 for (let i = 0; i < 12 && i < timeseries.length; i++) {
                     const step = timeseries[i];
                     const stepDate = new Date(step.time);
-                    const horaStr = obterHoraCorreta(stepDate, fusoAtivo, false);
-                    const { hour24: horaNum } = extrairHora24EmFuso(stepDate, fusoAtivo);
+                    const horaStr = formatarHora12h(stepDate, fusoHorarioAtual, false);
+                    const { hour24: horaNum } = obterHora24Local(stepDate, fusoHorarioAtual);
                     const stepIsDay = horaNum >= 6 && horaNum < 18;
 
                     const stepTemp = Math.round(step.data.instant.details.air_temperature);
@@ -1137,7 +1144,7 @@
 
                     dailyContainer.innerHTML += `
                         <div class="daily-row">
-                            <span style="text-transform:capitalize;">${diaNome}</span>
+                            <span translate="no" style="text-transform:capitalize;">${diaNome}</span>
                             <span>${dInfo.icone}</span>
                             <span>↑ ${dMax}° / ↓ ${dMin}°</span>
                         </div>`;
@@ -1158,7 +1165,7 @@
                 if (data.results && data.results.length > 0) {
                     const c = data.results[0];
                     if (c.timezone) {
-                        fusoAtivo = c.timezone;
+                        fusoHorarioAtual = c.timezone;
                         atualizarRelogio();
                     }
                     carregarClima(c.latitude, c.longitude, `${c.name}, ${c.admin1 || c.country}`);
@@ -1172,7 +1179,7 @@
 
         async function obterNomePorCoordenadas(lat, lon) {
             try {
-                fusoAtivo = fusoDaPessoa;
+                fusoHorarioAtual = Intl.DateTimeFormat().resolvedOptions().timeZone || fusoHorarioAtual;
                 atualizarRelogio();
                 const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&accept-language=${idiomaUsuario}`);
                 const data = await res.json();
@@ -1204,24 +1211,24 @@
 
         async function detectarLocalizacaoPorIP() {
             try {
-                fusoAtivo = fusoDaPessoa;
-                atualizarRelogio();
                 const ipRes = await fetch('https://get.geojs.io/v1/ip/geo.json');
                 const ipData = await ipRes.json();
                 if (ipData && ipData.latitude && ipData.longitude) {
+                    if (ipData.timezone) {
+                        fusoHorarioAtual = ipData.timezone;
+                        atualizarRelogio();
+                    }
                     const localIp = ipData.region ? `${ipData.city}, ${ipData.region}` : `${ipData.city}, ${ipData.country}`;
                     carregarClima(parseFloat(ipData.latitude), parseFloat(ipData.longitude), localIp);
                 } else {
-                    carregarClima(40.7128, -74.0060, "Local Region");
+                    carregarClima(40.7128, -74.0060, "New York, NY");
                 }
             } catch (e) {
-                carregarClima(40.7128, -74.0060, "Local Region");
+                carregarClima(40.7128, -74.0060, "New York, NY");
             }
         }
 
         async function detectarLocalizacaoAutomatica() {
-            fusoAtivo = fusoDaPessoa;
-            atualizarRelogio();
             await detectarLocalizacaoPorIP();
 
             if ("geolocation" in navigator) {
