@@ -481,25 +481,25 @@
         let fusoAtivo = fusoDaPessoa;
 
         function extrairHora24EmFuso(dateObj, timeZone) {
+            const tz = timeZone || fusoDaPessoa;
             const formatter = new Intl.DateTimeFormat('en-US', {
-                timeZone: timeZone || fusoDaPessoa,
+                timeZone: tz,
                 hour: '2-digit',
                 minute: '2-digit',
                 second: '2-digit',
-                hour12: false
+                hourCycle: 'h23'
             });
             const parts = formatter.formatToParts(dateObj);
-            let hour24 = parseInt(parts.find(p => p.type === 'hour')?.value || '0', 10);
-            if (hour24 === 24) hour24 = 0;
-            const minute = parts.find(p => p.type === 'minute')?.value || '00';
-            const second = parts.find(p => p.type === 'second')?.value || '00';
+            const hour24 = Number(parts.find(p => p.type === 'hour')?.value ?? '0');
+            const minute = String(Number(parts.find(p => p.type === 'minute')?.value ?? '0')).padStart(2, '0');
+            const second = String(Number(parts.find(p => p.type === 'second')?.value ?? '0')).padStart(2, '0');
             return { hour24, minute, second };
         }
 
         function obterHoraCorreta(dateObj, timeZone, includeSeconds = false) {
             const { hour24, minute, second } = extrairHora24EmFuso(dateObj, timeZone);
-            const periodo = hour24 >= 12 ? 'PM' : 'AM';
-            const hour12 = String(hour24 % 12 || 12).padStart(2, '0');
+            const periodo = hour24 < 12 ? 'AM' : 'PM';
+            const hour12 = String(hour24 % 12 === 0 ? 12 : hour24 % 12).padStart(2, '0');
             return includeSeconds
                 ? `${hour12}:${minute}:${second} ${periodo}`
                 : `${hour12}:${minute} ${periodo}`;
@@ -817,7 +817,7 @@
         function atualizarRelogio() {
             const clockEl = document.getElementById('liveClock');
             if (!clockEl) return;
-            clockEl.innerText = `🕒 ${obterHoraCorreta(new Date(), fusoAtivo, true)}`;
+            clockEl.textContent = `🕒 ${obterHoraCorreta(new Date(), fusoAtivo, true)}`;
         }
         atualizarRelogio();
         setInterval(atualizarRelogio, 1000);
