@@ -24,6 +24,18 @@
     <meta name="description" content="Plataforma Global de Inteligência Climática e de Mercados em Tempo Real. Previsões ao vivo, taxas de câmbio, calculadoras de juros compostos e financiamentos, sessões de bolsas e guias de saúde financeira.">
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#0b192c">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Global Metis",
+      "url": "https://globalmetis.com/pt/",
+      "inLanguage": "pt",
+      "description": "Plataforma Global de Inteligência Climática e de Mercados em Tempo Real com previsões ao vivo, conversor de moedas, radar de bolsas e calculadoras financeiras."
+    }
+    </script>
+
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body { background: linear-gradient(135deg, #0b192c, #1e3e62); color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 15px 15px 90px 15px; transition: background 0.8s ease; overflow-x: hidden; }
@@ -206,8 +218,8 @@
         <div class="nav-right">
             <div class="nav-links">
                 <a href="#guidesWrapper" id="navGuides">Guias e Artigos</a>
-                <a onclick="abrirModal('about')" id="navAbout">Sobre</a>
-                <a onclick="abrirModal('privacy')" id="navPrivacy">Política de Privacidade</a>
+                <a href="#infoModal" onclick="event.preventDefault(); abrirModal('about')" id="navAbout">Sobre</a>
+                <a href="#infoModal" onclick="event.preventDefault(); abrirModal('privacy')" id="navPrivacy">Política de Privacidade</a>
             </div>
             <select id="langSelector" class="lang-select" aria-label="Idioma" onchange="definirIdiomaManual(this.value)">
                 <option value="en">🇺🇸 EN</option>
@@ -370,58 +382,129 @@
         </div>
 
         <!-- 5. Hubs Globais SEO (apontando para /pt/cambio/ e /pt/bolsas/) -->
-        <nav class="hubs-section" aria-label="Hubs Financeiros Globais">
-            <h3 id="hubsMainTitle">🌍 Hubs Globais de Câmbio e Mercados</h3>
+        <nav class="hubs-section" aria-label="Hubs Financeiros e de Câmbio Globais">
+            <h3 id="hubsMainTitle">🌍 Hubs Globais Financeiros e de Câmbio</h3>
             <div class="hubs-grid">
                 <div class="hub-group">
                     <h4 id="hubsCurrencyTitle">💱 Hubs de Câmbio de Moedas</h4>
                     <div class="hub-links">
-                        <a href="/pt/cambio/newyork.html">Nova York</a>
-                        <a href="/pt/cambio/london.html">Londres</a>
-                        <a href="/pt/cambio/tokyo.html">Tóquio</a>
-                        <a href="/pt/cambio/saopaulo.html">São Paulo</a>
-                        <a href="/pt/cambio/frankfurt.html">Frankfurt</a>
-                        <a href="/pt/cambio/hongkong.html">Hong Kong</a>
-                        <a href="/pt/cambio/singapore.html">Singapura</a>
-                        <a href="/pt/cambio/paris.html">Paris</a>
-                        <a href="/pt/cambio/sydney.html">Sydney</a>
+                        <a href="/pt/cambio/newyork.html">Câmbio USD - Nova York</a>
+                        <a href="/pt/cambio/london.html">Câmbio GBP - Londres</a>
+                        <a href="/pt/cambio/tokyo.html">Câmbio JPY - Tóquio</a>
+                        <a href="/pt/cambio/saopaulo.html">Câmbio BRL - São Paulo</a>
+                        <a href="/pt/cambio/frankfurt.html">Câmbio EUR - Frankfurt</a>
+                        <a href="/pt/cambio/hongkong.html">Câmbio HKD - Hong Kong</a>
+                        <a href="/pt/cambio/singapore.html">Câmbio SGD - Singapura</a>
+                        <a href="/pt/cambio/paris.html">Câmbio EUR - Paris</a>
+                        <a href="/pt/cambio/sydney.html">Câmbio AUD - Sydney</a>
                     </div>
                 </div>
                 <div class="hub-group">
                     <h4 id="hubsStocksTitle">📈 Hubs de Bolsas de Valores</h4>
                     <div class="hub-links">
-                        <a href="/pt/bolsas/newyork.html">Nova York</a>
-                        <a href="/pt/bolsas/london.html">Londres</a>
-                        <a href="/pt/bolsas/tokyo.html">Tóquio</a>
-                        <a href="/pt/bolsas/saopaulo.html">São Paulo</a>
-                        <a href="/pt/bolsas/frankfurt.html">Frankfurt</a>
-                        <a href="/pt/bolsas/hongkong.html">Hong Kong</a>
-                        <a href="/pt/bolsas/singapore.html">Singapura</a>
-                        <a href="/pt/bolsas/paris.html">Paris</a>
-                        <a href="/pt/bolsas/sydney.html">Sydney</a>
-                        <a href="/pt/bolsas/zurich.html">Zurique</a>
+                        <a href="/pt/bolsas/newyork.html">Bolsa NYSE - Nova York</a>
+                        <a href="/pt/bolsas/london.html">Bolsa LSE - Londres</a>
+                        <a href="/pt/bolsas/tokyo.html">Bolsa TSE - Tóquio</a>
+                        <a href="/pt/bolsas/saopaulo.html">Bolsa B3 - São Paulo</a>
+                        <a href="/pt/bolsas/frankfurt.html">Bolsa Xetra - Frankfurt</a>
+                        <a href="/pt/bolsas/hongkong.html">Bolsa HKEX - Hong Kong</a>
+                        <a href="/pt/bolsas/singapore.html">Bolsa SGX - Singapura</a>
+                        <a href="/pt/bolsas/paris.html">Bolsa Euronext - Paris</a>
+                        <a href="/pt/bolsas/sydney.html">Bolsa ASX - Sydney</a>
+                        <a href="/pt/bolsas/zurich.html">Bolsa SIX - Zurique</a>
                     </div>
                 </div>
             </div>
         </nav>
 
-        <!-- 6. Guias Completos & Inteligência Editorial -->
-        <main class="guides-wrapper" id="guidesWrapper"></main>
+        <!-- 6. Guias Completos & Inteligência Editorial (Renderizados já no HTML para SEO & AdSense) -->
+        <main class="guides-wrapper" id="guidesWrapper">
+            <article class="guide-article">
+                <h2>🧭 Como Usar o Global Metis no Dia a Dia</h2>
+                <p>O portal reúne previsão do tempo, relógio ajustado ao fuso horário da cidade consultada, cotações de referência, status de bolsas globais e simuladores financeiros em um único lugar. A ideia é facilitar decisões rápidas sem precisar alternar entre vários sites ou planilhas.</p>
+                <h3>Combinação Prática Entre Clima, Horário e Mercados</h3>
+                <ul>
+                    <li><strong>Rotina local e deslocamentos:</strong> Use a previsão hora a hora e a probabilidade de chuva para planejar trajetos urbanos, atividades ao ar livre, entregas e compromissos ao longo do dia.</li>
+                    <li><strong>Operações e negócios internacionais:</strong> Compare o horário local da cidade pesquisada com o Radar de Sessões das Bolsas para saber quando praças como Nova York, Londres, Tóquio e São Paulo estão em funcionamento.</li>
+                    <li><strong>Planejamento financeiro rápido:</strong> Teste cenários de poupança ou financiamento nas calculadoras interativas para ter uma noção clara de prazos, aportes e custo total antes de tomar qualquer decisão.</li>
+                    <li><strong>Acesso por hubs regionais:</strong> Navegue pelos hubs de câmbio e bolsas para consultar detalhes específicos de cada praça financeira e moeda.</li>
+                </ul>
+                <div class="guide-highlight">
+                    <strong>Dica de uso:</strong> Salve até quatro cidades favoritas com o botão <strong>⭐</strong> para acompanhar rapidamente regiões de interesse, viagens ou centros de negócios.
+                </div>
+            </article>
+            <article class="guide-article">
+                <h2>📈 Guia Completo das Bolsas de Valores Globais e Sessões de Mercado</h2>
+                <p>Entender como as bolsas internacionais operam em diferentes fusos horários é essencial para investidores, operadores e empresas que acompanham os fluxos globais de capital. Os mercados financeiros seguem um ciclo contínuo durante os dias úteis, transferindo liquidez da Ásia-Pacífico para a Europa e, em seguida, para as Américas.</p>
+                <h3>Principais Centros Financeiros Globais</h3>
+                <ul>
+                    <li><strong>Bolsa de Nova York (NYSE) e NASDAQ:</strong> Os maiores mercados acionários do mundo por capitalização de mercado, servindo de referência global para tecnologia, indústria e ações de grande liquidez.</li>
+                    <li><strong>Bolsa de Londres (LSE):</strong> O principal hub de liquidez da Europa, conectando o encerramento asiático à manhã norte-americana e gerando picos relevantes de volume.</li>
+                    <li><strong>Bolsa de Tóquio (TSE):</strong> O centro das ações asiáticas, fortemente influenciado por exportadoras, política monetária do Banco do Japão e movimentações do par USD/JPY.</li>
+                    <li><strong>B3 (Brasil, Bolsa, Balcão — São Paulo):</strong> A principal bolsa da América Latina, refletindo ciclos de commodities, fluxo de capital para mercados emergentes e diferenciais de juros.</li>
+                </ul>
+                <h3>O Que Observar Além da Cotação Diária</h3>
+                <p>Movimentos de um único dia podem refletir divulgação de dados econômicos, balanços corporativos, ajustes de liquidez ou notícias pontuais. Ao analisar um mercado ou região, costuma ser mais útil observar a tendência de médio prazo, os níveis de juros básicos e o ambiente macroeconômico mais amplo.</p>
+                <div class="guide-highlight">
+                    <strong>Sobreposição de Mercados:</strong> A maior liquidez e volatilidade diária costumam ocorrer na sobreposição entre Londres e Nova York (13h30 às 16h30 UTC), quando mesas institucionais de ambos os lados do Atlântico realizam ajustes importantes de posição.
+                </div>
+            </article>
+            <article class="guide-article">
+                <h2>💱 Mercado de Câmbio (Forex) e Dinâmica Internacional das Moedas</h2>
+                <p>O mercado cambial é o maior e mais líquido mercado financeiro do mundo, com volume diário que supera trilhões de dólares. Diferentemente das bolsas centralizadas, a negociação de moedas ocorre em mercado de balcão (OTC) por meio de redes bancárias globais.</p>
+                <h3>Principais Vetores das Taxas de Câmbio</h3>
+                <ul>
+                    <li><strong>Taxas de Juros dos Bancos Centrais:</strong> Decisões do Federal Reserve (Fed), Banco Central Europeu (BCE), Banco do Japão (BoJ) e Banco Central do Brasil (BCB) influenciam diretamente o diferencial de juros e a atração de capitais.</li>
+                    <li><strong>Inflação e Poder de Compra:</strong> Dados de inflação ao consumidor determinam os juros reais; moedas com inflação controlada tendem a preservar melhor o poder de compra no longo prazo.</li>
+                    <li><strong>Balança Comercial e Commodities:</strong> Países exportadores de commodities (como Brasil e Austrália) costumam ver valorização cambial quando cresce a demanda global por matérias-primas, energia e produtos agrícolas.</li>
+                </ul>
+                <h3>Cotações de Referência vs. Operações Reais</h3>
+                <p>As cotações exibidas em conversores e painéis servem como referência de mercado. Em operações reais — como compras internacionais no cartão, remessas ou troca de moeda em espécie — o valor final pode incluir spread cambial, tarifas operacionais, impostos locais e diferença de horário de atualização.</p>
+                <p>Utilizar ferramentas de conversão em tempo real ajuda viajantes, profissionais remotos, importadores e investidores a acompanhar variações de cotação e planejar transferências internacionais com mais precisão.</p>
+            </article>
+            <article class="guide-article">
+                <h2>💰 Saúde Financeira Pessoal e Resiliência Macroeconômica</h2>
+                <p>Construir saúde financeira sólida exige proteger o orçamento pessoal contra inflação, oscilações cambiais e desacelerações econômicas. Seja em um grande centro financeiro ou em uma economia emergente, hábitos estruturados criam estabilidade de longo prazo.</p>
+                <h3>4 Pilares de uma Saúde Financeira Forte</h3>
+                <ul>
+                    <li><strong>1. Reserva de Emergência e Diversificação Cambial:</strong> Mantenha de 6 a 12 meses de despesas essenciais em instrumentos de alta liquidez e baixo risco. Diversificar parte em moedas fortes (como USD, EUR ou CHF) ajuda a reduzir o impacto de desvalorizações locais.</li>
+                    <li><strong>2. Alocação Inteligente do Orçamento:</strong> Adote uma referência estruturada, como 50% para necessidades essenciais, 30% para estilo de vida e desenvolvimento pessoal, e pelo menos 20% voltados à quitação de dívidas e formação de patrimônio.</li>
+                    <li><strong>3. Proteção Contra a Inflação:</strong> Deixar recursos parados sem rendimento corrói o poder de compra ao longo do tempo. Priorize títulos indexados à inflação, ações pagadoras de dividendos ou fundos diversificados alinhados ao seu perfil de risco.</li>
+                    <li><strong>4. Gestão Contínua de Risco:</strong> Evite dívidas de consumo com juros elevados e nunca aloque a reserva de emergência de curto prazo em ativos de alta volatilidade, como criptomoedas ou derivativos alavancados.</li>
+                </ul>
+                <h3>Como Ler Simulações de Juros Compostos e Financiamentos</h3>
+                <p>Nos juros compostos, o prazo e a consistência dos aportes mensais costumam ter impacto decisivo no resultado final. Já nos financiamentos, comparar parcelas fixas (Price) e decrescentes (SAC) ajuda a enxergar como o saldo devedor cai ao longo do tempo e quanto se paga de juros no acumulado do contrato.</p>
+            </article>
+            <article class="guide-article">
+                <h2>🌦️ Meteorologia de Alta Resolução e Impacto Econômico</h2>
+                <p>O Global Metis integra modelos numéricos atmosféricos fornecidos pelo <strong>Instituto Meteorológico da Noruega (MET Norway)</strong>. Além da utilidade no dia a dia, previsões meteorológicas precisas exercem papel relevante nas cadeias de suprimentos, no consumo de energia, na logística aérea e nos preços de commodities agrícolas.</p>
+                <h3>Do Clima Local à Cadeia Produtiva</h3>
+                <ul>
+                    <li><strong>Energia e climatização:</strong> Ondas de calor ou frio intenso elevam o consumo de energia elétrica, gás natural e combustíveis, pressionando custos industriais e domésticos.</li>
+                    <li><strong>Agronegócio e abastecimento:</strong> Regimes de chuva, seca e temperatura em regiões produtoras influenciam produtividade agrícola, frete e formação de preços de alimentos e matérias-primas.</li>
+                    <li><strong>Mobilidade e logística:</strong> Chuvas fortes, tempestades, neblina ou neve alteram prazos de transporte terrestre, marítimo e aéreo.</li>
+                </ul>
+                <p>Anomalias térmicas afetam diretamente a demanda por gás natural e energia elétrica na América do Norte e na Europa, enquanto regimes de chuva na América do Sul influenciam safras globais de soja, café e açúcar — conectando a meteorologia em tempo real aos mercados financeiros.</p>
+                <div class="guide-highlight">
+                    <strong>Aviso informativo:</strong> Todos os guias, cotações, previsões e simulações deste portal têm caráter exclusivamente informativo e educativo, não substituindo orientação financeira, contábil, jurídica ou meteorológica especializada para decisões críticas.
+                </div>
+            </article>
+        </main>
     </div>
 
     <footer>
         <div class="footer-links">
-            <a id="linkAbout" onclick="abrirModal('about')">Sobre</a>
-            <a id="linkPrivacy" onclick="abrirModal('privacy')">Política de Privacidade</a>
-            <a id="linkCookies" onclick="abrirModal('cookies')">Política de Cookies</a>
-            <a id="linkTerms" onclick="abrirModal('terms')">Termos de Uso</a>
-            <a id="linkDisclaimer" onclick="abrirModal('disclaimer')">Aviso Legal</a>
+            <a id="linkAbout" href="#infoModal" onclick="event.preventDefault(); abrirModal('about')">Sobre</a>
+            <a id="linkPrivacy" href="#infoModal" onclick="event.preventDefault(); abrirModal('privacy')">Política de Privacidade</a>
+            <a id="linkCookies" href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">Política de Cookies</a>
+            <a id="linkTerms" href="#infoModal" onclick="event.preventDefault(); abrirModal('terms')">Termos de Uso</a>
+            <a id="linkDisclaimer" href="#infoModal" onclick="event.preventDefault(); abrirModal('disclaimer')">Aviso Legal</a>
             <button id="btnFooterInstall" class="btn-footer-install" onclick="instalarAppPWA()">📱 Instalar App</button>
         </div>
         <div class="footer-cookie-notice" id="footerCookieNotice">
-            🍪 <b>Aviso de Cookies:</b> Este portal utiliza cookies e análises para personalizar previsões meteorológicas, fusos horários e anúncios em conformidade com GDPR e LGPD. Veja nossa <a onclick="abrirModal('cookies')">Política de Cookies</a> ou <a onclick="reabrirBannerCookies()">Gerenciar Preferências</a>.
+            🍪 <b>Aviso de Cookies:</b> Este portal utiliza cookies e análises para personalizar previsões meteorológicas, fusos horários e anúncios em conformidade com GDPR e LGPD. Veja nossa <a href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">Política de Cookies</a> ou <a href="#cookieBanner" onclick="event.preventDefault(); reabrirBannerCookies()">Gerenciar Preferências</a>.
         </div>
-        <p>&copy; 2026 Global Weather & Markets. Todos os direitos reservados.</p>
+        <p>&copy; 2026 Global Weather &amp; Markets. Todos os direitos reservados.</p>
         <p class="footer-credits" id="footerCredits">Dados meteorológicos fornecidos pelo <a href="https://www.met.no/" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">Instituto Meteorológico da Noruega (MET Norway)</a> sob licença CC BY 4.0</p>
     </footer>
 
@@ -440,7 +523,7 @@
     <div id="cookieBanner">
         <div class="cookie-text-group">
             <div class="cookie-header-title" id="cookieTitle">🍪 Valorizamos a Sua Privacidade e Transparência</div>
-            <p id="cookieText">Utilizamos cookies e dados de geolocalização para personalizar previsões, ajustar fusos horários locais e exibir anúncios relevantes em conformidade com GDPR e LGPD. Leia nossa <a onclick="abrirModal('cookies')">Política de Cookies</a>.</p>
+            <p id="cookieText">Utilizamos cookies e dados de geolocalização para personalizar previsões, ajustar fusos horários locais e exibir anúncios relevantes em conformidade com GDPR e LGPD. Leia nossa <a href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">Política de Cookies</a>.</p>
         </div>
         <div class="cookie-actions">
             <button class="btn-reject" id="btnReject" onclick="salvarPreferenciaCookies('essential')">Apenas Essenciais</button>
@@ -489,8 +572,8 @@
                 iosInstallTitle: "Instalar no iPhone / iPad",
                 iosInstallHtml: "<p>No Safari, toque no botão <b>Compartilhar</b> (quadrado com seta para cima), role para baixo e toque em <b>Adicionar à Tela de Início</b>.</p>",
                 cookieTitle: "🍪 Valorizamos a Sua Privacidade e Transparência",
-                cookieMsg: "Utilizamos cookies e dados de geolocalização para personalizar previsões, ajustar fusos horários locais e exibir anúncios relevantes em conformidade com GDPR e LGPD. Leia nossa <a onclick=\"abrirModal('cookies')\">Política de Cookies</a>.",
-                footerCookieHtml: "🍪 <b>Aviso de Cookies:</b> Este portal utiliza cookies para personalizar previsões e anúncios em conformidade com GDPR e LGPD. Veja nossa <a onclick=\"abrirModal('cookies')\">Política de Cookies</a> ou <a onclick=\"reabrirBannerCookies()\">Gerenciar Preferências</a>.",
+                cookieMsg: "Utilizamos cookies e dados de geolocalização para personalizar previsões, ajustar fusos horários locais e exibir anúncios relevantes em conformidade com GDPR e LGPD. Leia nossa <a href=\"#infoModal\" onclick=\"event.preventDefault(); abrirModal('cookies')\">Política de Cookies</a>.",
+                footerCookieHtml: "🍪 <b>Aviso de Cookies:</b> Este portal utiliza cookies para personalizar previsões e anúncios em conformidade com GDPR e LGPD. Veja nossa <a href=\"#infoModal\" onclick=\"event.preventDefault(); abrirModal('cookies')\">Política de Cookies</a> ou <a href=\"#cookieBanner\" onclick=\"event.preventDefault(); reabrirBannerCookies()\">Gerenciar Preferências</a>.",
                 reject: "Apenas Essenciais", accept: "Aceitar Todos",
                 loadingMarkets: "📈 Mercados Financeiros Globais ao Vivo",
                 feelsLike: "Sensação térmica",
@@ -544,7 +627,7 @@
                     <p><strong>Como usar:</strong> Preencha o valor financiado, a taxa de juros, o número de parcelas mensais e escolha entre parcelas fixas (Price) ou decrescentes (SAC).</p>
                     <p><strong>O que entrega:</strong> Estimativa do valor das parcelas, montante total pago e custo total de juros. Propostas bancárias reais podem incluir tarifas, seguros ou tributos.</p>
                 `,
-                hubsMainTitle: "🌍 Hubs Globais de Câmbio e Mercados",
+                hubsMainTitle: "🌍 Hubs Globais Financeiros e de Câmbio",
                 hubsCurrencyTitle: "💱 Hubs de Câmbio de Moedas",
                 hubsStocksTitle: "📈 Hubs de Bolsas de Valores",
                 locatingText: "📍 Localizando GPS...",
@@ -1096,9 +1179,17 @@
                 for (let i = 0; i < 12 && i < timeseries.length; i++) {
                     const step = timeseries[i];
                     const stepDate = new Date(step.time);
-                    const horaStr = stepDate.toLocaleTimeString(t.locale || userLang, { timeZone: fusoHorarioAtual, hour: '2-digit', minute: '2-digit' });
-                    const horaNum = parseInt(stepDate.toLocaleTimeString('en-US', { timeZone: fusoHorarioAtual, hour12: false, hour: '2-digit' }), 10);
-                    const stepIsDay = horaNum >= 6 && horaNum < 18;
+                    let horaStr = '';
+                    let stepIsDay = true;
+                    try {
+                        horaStr = stepDate.toLocaleTimeString(t.locale || userLang, { timeZone: fusoHorarioAtual, hour: '2-digit', minute: '2-digit' });
+                        const horaNum = parseInt(stepDate.toLocaleTimeString('en-US', { timeZone: fusoHorarioAtual, hour12: false, hour: '2-digit' }), 10);
+                        stepIsDay = horaNum >= 6 && horaNum < 18;
+                    } catch (errTime) {
+                        horaStr = stepDate.toLocaleTimeString(t.locale || userLang, { hour: '2-digit', minute: '2-digit' });
+                        const horaFallback = stepDate.getHours();
+                        stepIsDay = horaFallback >= 6 && horaFallback < 18;
+                    }
 
                     const stepTemp = Math.round(step.data.instant.details.air_temperature);
                     const stepSym = step.data.next_1_hours?.summary?.symbol_code || 'clearsky_day';
