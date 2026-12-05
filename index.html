@@ -20,10 +20,22 @@
     <meta name="apple-mobile-web-app-title" content="Global Metis">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="pageTitle">Global Weather & Market Intelligence</title>
-    <meta name="description" content="Global Weather & Market Intelligence Platform in Real Time. Live forecasts, currency exchange rates, compound interest & loan calculators, stock market sessions, and financial health guides.">
+    <title id="pageTitle">Global Weather &amp; Market Intelligence</title>
+    <meta name="description" content="Global Weather &amp; Market Intelligence Platform in Real Time. Live forecasts, currency exchange rates, compound interest &amp; loan calculators, stock market sessions, and financial health guides.">
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#0b192c">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Global Metis",
+      "url": "https://globalmetis.com/",
+      "inLanguage": "en",
+      "description": "Global Weather & Market Intelligence Platform with live forecasts, currency conversion, stock market session radar, and financial calculators."
+    }
+    </script>
+
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body { background: linear-gradient(135deg, #0b192c, #1e3e62); color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 15px 15px 90px 15px; transition: background 0.8s ease; overflow-x: hidden; }
@@ -205,9 +217,9 @@
         <a href="https://globalmetis.com/" class="site-logo">🌍 Global Metis</a>
         <div class="nav-right">
             <div class="nav-links">
-                <a href="#guidesWrapper" id="navGuides">Guides & Articles</a>
-                <a onclick="abrirModal('about')" id="navAbout">About</a>
-                <a onclick="abrirModal('privacy')" id="navPrivacy">Privacy Policy</a>
+                <a href="#guidesWrapper" id="navGuides">Guides &amp; Articles</a>
+                <a href="#infoModal" onclick="event.preventDefault(); abrirModal('about')" id="navAbout">About</a>
+                <a href="#infoModal" onclick="event.preventDefault(); abrirModal('privacy')" id="navPrivacy">Privacy Policy</a>
             </div>
             <select id="langSelector" class="lang-select" aria-label="Language" onchange="definirIdiomaManual(this.value)">
                 <option value="en">🇺🇸 EN</option>
@@ -331,7 +343,7 @@
 
         <!-- 4. Calculadora de Financiamento / Empréstimos + Texto Informativo -->
         <div class="card-section">
-            <div class="section-title" id="titleLoan">🏦 Loan & Financing Calculator</div>
+            <div class="section-title" id="titleLoan">🏦 Loan &amp; Financing Calculator</div>
             <div class="calc-grid">
                 <div class="calc-field">
                     <label id="lblLoanAmount" for="loanAmount">Loan / Financed Amount</label>
@@ -371,7 +383,7 @@
 
         <!-- 5. Hubs Globais SEO -->
         <nav class="hubs-section" aria-label="Global Financial Hubs">
-            <h3 id="hubsMainTitle">🌍 Global Financial & Currency Hubs</h3>
+            <h3 id="hubsMainTitle">🌍 Global Financial &amp; Currency Hubs</h3>
             <div class="hubs-grid">
                 <div class="hub-group">
                     <h4 id="hubsCurrencyTitle">💱 Currency Exchange Hubs</h4>
@@ -405,23 +417,84 @@
             </div>
         </nav>
 
-        <!-- 6. Guias Completos & Inteligência Editorial -->
-        <main class="guides-wrapper" id="guidesWrapper"></main>
+        <!-- 6. Guias Completos & Inteligência Editorial (Renderizados já no HTML para SEO & AdSense) -->
+        <main class="guides-wrapper" id="guidesWrapper">
+            <article class="guide-article">
+                <h2>🧭 Why Global Metis Brings Weather, FX, and Equity Markets Together</h2>
+                <p>Everyday decisions—such as planning travel, managing household cash flow, paying abroad, or checking market activity—rarely happen in isolation. The English <strong>Global Metis</strong> home view brings local weather forecasts, reference exchange rates, stock market session statuses, and financial calculators into a single workflow.</p>
+                <p>Weather patterns shape mobility, logistics, energy demand, and crop conditions, while exchange rates and interest rates affect purchasing power, import costs, and cross-border asset moves. Keeping these signals in one place reduces tab-switching and helps you read the broader context quickly.</p>
+                <h3>Practical Ways to Use Each Tool</h3>
+                <ul>
+                    <li><strong>Search, GPS &amp; Favorite Cities:</strong> Look up any city from the search bar, use GPS for your current location, or pin up to four favorite cities with the star button to switch between home, work, or travel destinations.</li>
+                    <li><strong>Local Time &amp; Layered Forecasts:</strong> Track the clock synced to your region's time zone while comparing current temperature against daily highs, lows, and feels-like readings across hourly and multi-day views.</li>
+                    <li><strong>Currency Converter &amp; Calculators:</strong> Check quick conversions across USD, EUR, BRL, and BTC before payments, model compound growth with monthly contributions, or compare fixed payments (Price) against decreasing payments (SAC).</li>
+                </ul>
+                <div class="guide-highlight">
+                    <strong>How to Pair Tools &amp; Hubs:</strong> Use the live home tools to check immediate day-to-day figures, then explore the dedicated FX and stock market hub pages for deeper context on each financial center.
+                </div>
+            </article>
+            <article class="guide-article">
+                <h2>📈 Complete Guide to Global Stock Exchanges &amp; Market Sessions</h2>
+                <p>Understanding how international stock exchanges operate across different time zones is essential for investors, traders, and businesses tracking global capital flows. Financial markets follow a continuous cycle during weekdays, transitioning liquidity from Asia-Pacific to Europe and finally to the Americas.</p>
+                <h3>Major Global Financial Centers</h3>
+                <ul>
+                    <li><strong>New York Stock Exchange (NYSE) &amp; NASDAQ:</strong> The largest equity markets in the world by market capitalization, setting the benchmark for global technology, industrial, and blue-chip valuations.</li>
+                    <li><strong>London Stock Exchange (LSE):</strong> Europe's primary liquidity hub, bridging Asian closing hours with the North American morning session, creating peak daily trading volume.</li>
+                    <li><strong>Tokyo Stock Exchange (TSE):</strong> The powerhouse of Asian equities, heavily influenced by export-driven conglomerates, monetary policy from the Bank of Japan, and USD/JPY movements.</li>
+                    <li><strong>B3 (Brasil, Bolsa, Balcão - São Paulo):</strong> Latin America's leading financial exchange, reflecting commodity cycles, emerging market capital inflows, and interest rate differentials.</li>
+                </ul>
+                <div class="guide-highlight">
+                    <strong>Market Overlap Insight:</strong> The highest daily liquidity and volatility typically occur during the London–New York session overlap (13:30 to 16:30 UTC), when institutional desks on both sides of the Atlantic execute major portfolio rebalancing.
+                </div>
+            </article>
+            <article class="guide-article">
+                <h2>💱 Foreign Exchange (Forex) &amp; International Currency Dynamics</h2>
+                <p>The foreign exchange market is the largest and most liquid financial market globally, with daily trading volumes exceeding trillions of dollars. Unlike centralized stock exchanges, currency trading occurs over-the-counter (OTC) across global banking networks.</p>
+                <h3>Key Drivers of Exchange Rates</h3>
+                <ul>
+                    <li><strong>Central Bank Interest Rates:</strong> Decisions by the Federal Reserve (Fed), European Central Bank (ECB), Bank of Japan (BoJ), and Central Bank of Brazil (BCB) directly affect yield differentials and capital attraction.</li>
+                    <li><strong>Inflation &amp; Purchasing Power:</strong> Consumer Price Index (CPI) releases determine real yields; currencies with controlled inflation tend to preserve long-term purchasing power.</li>
+                    <li><strong>Trade Balances &amp; Commodities:</strong> Commodity-exporting nations (such as Brazil and Australia) experience currency appreciation when global demand for raw materials, energy, and agriculture rises.</li>
+                </ul>
+                <p>Using real-time currency conversion tools helps travelers, remote professionals, importers, and investors monitor spread variations and time their international transfers efficiently.</p>
+            </article>
+            <article class="guide-article">
+                <h2>💰 Personal Financial Health &amp; Macroeconomic Resilience</h2>
+                <p>Building solid financial health requires protecting your personal budget against inflation, currency fluctuations, and unexpected economic downturns. Whether you live in a major financial hub or an emerging economy, structured financial habits create long-term stability.</p>
+                <h3>4 Pillars of Strong Financial Health</h3>
+                <ul>
+                    <li><strong>1. Multi-Currency Emergency Reserve:</strong> Maintain 6 to 12 months of essential living expenses in highly liquid, low-risk instruments. Diversifying a portion into strong reserve currencies (such as USD, EUR, or CHF) adds protection against local currency devaluation.</li>
+                    <li><strong>2. Intelligent Budget Allocation:</strong> Follow a structured rule such as 50% for essential needs, 30% for lifestyle and personal growth, and no less than 20% dedicated strictly to debt elimination and wealth accumulation.</li>
+                    <li><strong>3. Protection Against Inflation:</strong> Leaving cash idle in non-yielding accounts erodes purchasing power every year. Prioritize inflation-indexed bonds, dividend-paying equities, or diversified global index funds aligned with your risk profile.</li>
+                    <li><strong>4. Continuous Risk Management:</strong> Avoid high-interest consumer debt and never allocate short-term emergency funds into high-volatility assets like cryptocurrencies or leveraged derivatives.</li>
+                </ul>
+            </article>
+            <article class="guide-article">
+                <h2>🌦️ High-Resolution Meteorology &amp; Economic Impact</h2>
+                <p>Global Metis integrates state-of-the-art atmospheric numerical models provided by the <strong>Norwegian Meteorological Institute (MET Norway)</strong>. Beyond daily convenience, accurate weather forecasting plays a decisive role in global supply chains, energy consumption, aviation logistics, and agricultural commodity pricing.</p>
+                <p>Temperature anomalies directly impact natural gas and electricity demand across North America and Europe, while precipitation patterns in South America influence global harvests of soybeans, coffee, and sugar—connecting real-time meteorology directly to financial markets.</p>
+                <h3>Important Notes on Data &amp; Simulations</h3>
+                <ul>
+                    <li><strong>Reference Rates vs. Actual Execution:</strong> Displayed exchange rates are informational reference figures. Actual currency exchange, card payments, or international transfers may involve bank spreads, local taxes, transfer fees, and trading-hour differences.</li>
+                    <li><strong>Simulation Assumptions:</strong> Compound interest and loan calculations are illustrative estimates based on your inputs. Small differences in effective interest rates, loan terms, or ancillary fees can change real-world outcomes, so always review official provider terms before committing funds.</li>
+                </ul>
+            </article>
+        </main>
     </div>
 
     <footer>
         <div class="footer-links">
-            <a id="linkAbout" onclick="abrirModal('about')">About</a>
-            <a id="linkPrivacy" onclick="abrirModal('privacy')">Privacy Policy</a>
-            <a id="linkCookies" onclick="abrirModal('cookies')">Cookie Policy</a>
-            <a id="linkTerms" onclick="abrirModal('terms')">Terms of Use</a>
-            <a id="linkDisclaimer" onclick="abrirModal('disclaimer')">Disclaimer</a>
+            <a id="linkAbout" href="#infoModal" onclick="event.preventDefault(); abrirModal('about')">About</a>
+            <a id="linkPrivacy" href="#infoModal" onclick="event.preventDefault(); abrirModal('privacy')">Privacy Policy</a>
+            <a id="linkCookies" href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">Cookie Policy</a>
+            <a id="linkTerms" href="#infoModal" onclick="event.preventDefault(); abrirModal('terms')">Terms of Use</a>
+            <a id="linkDisclaimer" href="#infoModal" onclick="event.preventDefault(); abrirModal('disclaimer')">Disclaimer</a>
             <button id="btnFooterInstall" class="btn-footer-install" onclick="instalarAppPWA()">📱 Install App</button>
         </div>
         <div class="footer-cookie-notice" id="footerCookieNotice">
-            🍪 <b>Cookie Notice:</b> This portal uses cookies and analytics to personalize weather forecasts, timezones, and ads in compliance with GDPR & LGPD. View our <a onclick="abrirModal('cookies')">Cookie Policy</a> or <a onclick="reabrirBannerCookies()">Manage Preferences</a>.
+            🍪 <b>Cookie Notice:</b> This portal uses cookies and analytics to personalize weather forecasts, timezones, and ads in compliance with GDPR &amp; LGPD. View our <a href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">Cookie Policy</a> or <a href="#cookieBanner" onclick="event.preventDefault(); reabrirBannerCookies()">Manage Preferences</a>.
         </div>
-        <p>&copy; 2026 Global Weather & Markets. All rights reserved.</p>
+        <p>&copy; 2026 Global Weather &amp; Markets. All rights reserved.</p>
         <p class="footer-credits" id="footerCredits">Weather data provided by the <a href="https://www.met.no/" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">Norwegian Meteorological Institute (MET Norway)</a> under CC BY 4.0</p>
     </footer>
 
@@ -439,8 +512,8 @@
     <!-- Banner de Cookies -->
     <div id="cookieBanner">
         <div class="cookie-text-group">
-            <div class="cookie-header-title" id="cookieTitle">🍪 We Value Your Privacy & Transparency</div>
-            <p id="cookieText">We use cookies and geolocation data to personalize forecasts, adjust local timezones, and serve relevant ads in compliance with GDPR & LGPD. Read our <a onclick="abrirModal('cookies')">Cookie Policy</a>.</p>
+            <div class="cookie-header-title" id="cookieTitle">🍪 We Value Your Privacy &amp; Transparency</div>
+            <p id="cookieText">We use cookies and geolocation data to personalize forecasts, adjust local timezones, and serve relevant ads in compliance with GDPR &amp; LGPD. Read our <a href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">Cookie Policy</a>.</p>
         </div>
         <div class="cookie-actions">
             <button class="btn-reject" id="btnReject" onclick="salvarPreferenciaCookies('essential')">Essential Only</button>
@@ -489,8 +562,8 @@
                 iosInstallTitle: "Install on iPhone / iPad",
                 iosInstallHtml: "<p>In Safari, tap the <b>Share</b> button (square with arrow), scroll down, and tap <b>Add to Home Screen</b>.</p>",
                 cookieTitle: "🍪 We Value Your Privacy & Transparency",
-                cookieMsg: "We use cookies and geolocation data to personalize forecasts, adjust local timezones, and serve relevant ads in compliance with GDPR & LGPD. Read our <a onclick=\"abrirModal('cookies')\">Cookie Policy</a>.",
-                footerCookieHtml: "🍪 <b>Cookie Notice:</b> This portal uses cookies to personalize forecasts and ads in compliance with GDPR & LGPD. View our <a onclick=\"abrirModal('cookies')\">Cookie Policy</a> or <a onclick=\"reabrirBannerCookies()\">Manage Preferences</a>.",
+                cookieMsg: "We use cookies and geolocation data to personalize forecasts, adjust local timezones, and serve relevant ads in compliance with GDPR & LGPD. Read our <a href=\"#infoModal\" onclick=\"event.preventDefault(); abrirModal('cookies')\">Cookie Policy</a>.",
+                footerCookieHtml: "🍪 <b>Cookie Notice:</b> This portal uses cookies to personalize forecasts and ads in compliance with GDPR & LGPD. View our <a href=\"#infoModal\" onclick=\"event.preventDefault(); abrirModal('cookies')\">Cookie Policy</a> or <a href=\"#cookieBanner\" onclick=\"event.preventDefault(); reabrirBannerCookies()\">Manage Preferences</a>.",
                 reject: "Essential Only", accept: "Accept All",
                 loadingMarkets: "📈 Global Financial Markets Live",
                 feelsLike: "Feels like",
@@ -549,68 +622,6 @@
                 hubsStocksTitle: "📈 Stock Market Hubs",
                 locatingText: "📍 Locating GPS...",
                 gpsDenied: "Please allow location access in your browser settings or search your city manually.",
-                guidesHtml: `
-                    <article class="guide-article">
-                        <h2>🧭 Why Global Metis Brings Weather, FX, and Equity Markets Together</h2>
-                        <p>Everyday decisions—such as planning travel, managing household cash flow, paying abroad, or checking market activity—rarely happen in isolation. The English <strong>Global Metis</strong> home view brings local weather forecasts, reference exchange rates, stock market session statuses, and financial calculators into a single workflow.</p>
-                        <p>Weather patterns shape mobility, logistics, energy demand, and crop conditions, while exchange rates and interest rates affect purchasing power, import costs, and cross-border asset moves. Keeping these signals in one place reduces tab-switching and helps you read the broader context quickly.</p>
-                        <h3>Practical Ways to Use Each Tool</h3>
-                        <ul>
-                            <li><strong>Search, GPS & Favorite Cities:</strong> Look up any city from the search bar, use GPS for your current location, or pin up to four favorite cities with the star button to switch between home, work, or travel destinations.</li>
-                            <li><strong>Local Time & Layered Forecasts:</strong> Track the clock synced to your region's time zone while comparing current temperature against daily highs, lows, and feels-like readings across hourly and multi-day views.</li>
-                            <li><strong>Currency Converter & Calculators:</strong> Check quick conversions across USD, EUR, BRL, and BTC before payments, model compound growth with monthly contributions, or compare fixed payments (Price) against decreasing payments (SAC).</li>
-                        </ul>
-                        <div class="guide-highlight">
-                            <strong>How to Pair Tools & Hubs:</strong> Use the live home tools to check immediate day-to-day figures, then explore the dedicated FX and stock market hub pages for deeper context on each financial center.
-                        </div>
-                    </article>
-                    <article class="guide-article">
-                        <h2>📈 Complete Guide to Global Stock Exchanges & Market Sessions</h2>
-                        <p>Understanding how international stock exchanges operate across different time zones is essential for investors, traders, and businesses tracking global capital flows. Financial markets follow a continuous cycle during weekdays, transitioning liquidity from Asia-Pacific to Europe and finally to the Americas.</p>
-                        <h3>Major Global Financial Centers</h3>
-                        <ul>
-                            <li><strong>New York Stock Exchange (NYSE) & NASDAQ:</strong> The largest equity markets in the world by market capitalization, setting the benchmark for global technology, industrial, and blue-chip valuations.</li>
-                            <li><strong>London Stock Exchange (LSE):</strong> Europe's primary liquidity hub, bridging Asian closing hours with the North American morning session, creating peak daily trading volume.</li>
-                            <li><strong>Tokyo Stock Exchange (TSE):</strong> The powerhouse of Asian equities, heavily influenced by export-driven conglomerates, monetary policy from the Bank of Japan, and USD/JPY movements.</li>
-                            <li><strong>B3 (Brasil, Bolsa, Balcão - São Paulo):</strong> Latin America's leading financial exchange, reflecting commodity cycles, emerging market capital inflows, and interest rate differentials.</li>
-                        </ul>
-                        <div class="guide-highlight">
-                            <strong>Market Overlap Insight:</strong> The highest daily liquidity and volatility typically occur during the London–New York session overlap (13:30 to 16:30 UTC), when institutional desks on both sides of the Atlantic execute major portfolio rebalancing.
-                        </div>
-                    </article>
-                    <article class="guide-article">
-                        <h2>💱 Foreign Exchange (Forex) & International Currency Dynamics</h2>
-                        <p>The foreign exchange market is the largest and most liquid financial market globally, with daily trading volumes exceeding trillions of dollars. Unlike centralized stock exchanges, currency trading occurs over-the-counter (OTC) across global banking networks.</p>
-                        <h3>Key Drivers of Exchange Rates</h3>
-                        <ul>
-                            <li><strong>Central Bank Interest Rates:</strong> Decisions by the Federal Reserve (Fed), European Central Bank (ECB), Bank of Japan (BoJ), and Central Bank of Brazil (BCB) directly affect yield differentials and capital attraction.</li>
-                            <li><strong>Inflation & Purchasing Power:</strong> Consumer Price Index (CPI) releases determine real yields; currencies with controlled inflation tend to preserve long-term purchasing power.</li>
-                            <li><strong>Trade Balances & Commodities:</strong> Commodity-exporting nations (such as Brazil and Australia) experience currency appreciation when global demand for raw materials, energy, and agriculture rises.</li>
-                        </ul>
-                        <p>Using real-time currency conversion tools helps travelers, remote professionals, importers, and investors monitor spread variations and time their international transfers efficiently.</p>
-                    </article>
-                    <article class="guide-article">
-                        <h2>💰 Personal Financial Health & Macroeconomic Resilience</h2>
-                        <p>Building solid financial health requires protecting your personal budget against inflation, currency fluctuations, and unexpected economic downturns. Whether you live in a major financial hub or an emerging economy, structured financial habits create long-term stability.</p>
-                        <h3>4 Pillars of Strong Financial Health</h3>
-                        <ul>
-                            <li><strong>1. Multi-Currency Emergency Reserve:</strong> Maintain 6 to 12 months of essential living expenses in highly liquid, low-risk instruments. Diversifying a portion into strong reserve currencies (such as USD, EUR, or CHF) adds protection against local currency devaluation.</li>
-                            <li><strong>2. Intelligent Budget Allocation:</strong> Follow a structured rule such as 50% for essential needs, 30% for lifestyle and personal growth, and no less than 20% dedicated strictly to debt elimination and wealth accumulation.</li>
-                            <li><strong>3. Protection Against Inflation:</strong> Leaving cash idle in non-yielding accounts erodes purchasing power every year. Prioritize inflation-indexed bonds, dividend-paying equities, or diversified global index funds aligned with your risk profile.</li>
-                            <li><strong>4. Continuous Risk Management:</strong> Avoid high-interest consumer debt and never allocate short-term emergency funds into high-volatility assets like cryptocurrencies or leveraged derivatives.</li>
-                        </ul>
-                    </article>
-                    <article class="guide-article">
-                        <h2>🌦️ High-Resolution Meteorology & Economic Impact</h2>
-                        <p>Global Metis integrates state-of-the-art atmospheric numerical models provided by the <strong>Norwegian Meteorological Institute (MET Norway)</strong>. Beyond daily convenience, accurate weather forecasting plays a decisive role in global supply chains, energy consumption, aviation logistics, and agricultural commodity pricing.</p>
-                        <p>Temperature anomalies directly impact natural gas and electricity demand across North America and Europe, while precipitation patterns in South America influence global harvests of soybeans, coffee, and sugar—connecting real-time meteorology directly to financial markets.</p>
-                        <h3>Important Notes on Data & Simulations</h3>
-                        <ul>
-                            <li><strong>Reference Rates vs. Actual Execution:</strong> Displayed exchange rates are informational reference figures. Actual currency exchange, card payments, or international transfers may involve bank spreads, local taxes, transfer fees, and trading-hour differences.</li>
-                            <li><strong>Simulation Assumptions:</strong> Compound interest and loan calculations are illustrative estimates based on your inputs. Small differences in effective interest rates, loan terms, or ancillary fees can change real-world outcomes, so always review official provider terms before committing funds.</li>
-                        </ul>
-                    </article>
-                `,
                 modals: {
                     about: { 
                         title: "About Global Weather & Markets Intelligence", 
@@ -708,9 +719,6 @@
             document.getElementById('btnAccept').innerText = t.accept;
             document.getElementById('txtLoadingMarkets').innerText = t.loadingMarkets;
             document.getElementById('footerCredits').innerHTML = t.credits;
-            if (t.guidesHtml) {
-                document.getElementById('guidesWrapper').innerHTML = t.guidesHtml;
-            }
 
             atualizarRadarBolsas();
             converterMoedas();
