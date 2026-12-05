@@ -24,6 +24,18 @@
     <meta name="description" content="リアルタイムのグローバル気象・金融マーケット情報プラットフォーム。最新の天気予報、為替レート、複利・ローン計算機、世界の取引所セッション、家計・金融ガイドを提供します。">
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#0b192c">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Global Metis",
+      "url": "https://globalmetis.com/ja/",
+      "inLanguage": "ja",
+      "description": "リアルタイムのグローバル気象・金融マーケット情報プラットフォーム。最新の天気予報、通貨換算ツール、世界の市場セッションレーダー、各種金融シミュレーションを提供します。"
+    }
+    </script>
+
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body { background: linear-gradient(135deg, #0b192c, #1e3e62); color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 15px 15px 90px 15px; transition: background 0.8s ease; overflow-x: hidden; }
@@ -206,8 +218,8 @@
         <div class="nav-right">
             <div class="nav-links">
                 <a href="#guidesWrapper" id="navGuides">ガイド・記事</a>
-                <a onclick="abrirModal('about')" id="navAbout">運営情報</a>
-                <a onclick="abrirModal('privacy')" id="navPrivacy">プライバシーポリシー</a>
+                <a href="#infoModal" onclick="event.preventDefault(); abrirModal('about')" id="navAbout">運営情報</a>
+                <a href="#infoModal" onclick="event.preventDefault(); abrirModal('privacy')" id="navPrivacy">プライバシーポリシー</a>
             </div>
             <select id="langSelector" class="lang-select" aria-label="言語" onchange="definirIdiomaManual(this.value)">
                 <option value="en">🇺🇸 EN</option>
@@ -376,52 +388,113 @@
                 <div class="hub-group">
                     <h4 id="hubsCurrencyTitle">💱 為替マーケットハブ</h4>
                     <div class="hub-links">
-                        <a href="/ja/cambio/newyork.html">ニューヨーク</a>
-                        <a href="/ja/cambio/london.html">ロンドン</a>
-                        <a href="/ja/cambio/tokyo.html">東京</a>
-                        <a href="/ja/cambio/saopaulo.html">サンパウロ</a>
-                        <a href="/ja/cambio/frankfurt.html">フランクフルト</a>
-                        <a href="/ja/cambio/hongkong.html">香港</a>
-                        <a href="/ja/cambio/singapore.html">シンガポール</a>
-                        <a href="/ja/cambio/paris.html">パリ</a>
-                        <a href="/ja/cambio/sydney.html">シドニー</a>
+                        <a href="/ja/cambio/newyork.html">為替レート USD - ニューヨーク</a>
+                        <a href="/ja/cambio/london.html">為替レート GBP - ロンドン</a>
+                        <a href="/ja/cambio/tokyo.html">為替レート JPY - 東京</a>
+                        <a href="/ja/cambio/saopaulo.html">為替レート BRL - サンパウロ</a>
+                        <a href="/ja/cambio/frankfurt.html">為替レート EUR - フランクフルト</a>
+                        <a href="/ja/cambio/hongkong.html">為替レート HKD - 香港</a>
+                        <a href="/ja/cambio/singapore.html">為替レート SGD - シンガポール</a>
+                        <a href="/ja/cambio/paris.html">為替レート EUR - パリ</a>
+                        <a href="/ja/cambio/sydney.html">為替レート AUD - シドニー</a>
                     </div>
                 </div>
                 <div class="hub-group">
                     <h4 id="hubsStocksTitle">📈 株式市場ハブ</h4>
                     <div class="hub-links">
-                        <a href="/ja/bolsas/newyork.html">ニューヨーク</a>
-                        <a href="/ja/bolsas/london.html">ロンドン</a>
-                        <a href="/ja/bolsas/tokyo.html">東京</a>
-                        <a href="/ja/bolsas/saopaulo.html">サンパウロ</a>
-                        <a href="/ja/bolsas/frankfurt.html">フランクフルト</a>
-                        <a href="/ja/bolsas/hongkong.html">香港</a>
-                        <a href="/ja/bolsas/singapore.html">シンガポール</a>
-                        <a href="/ja/bolsas/paris.html">パリ</a>
-                        <a href="/ja/bolsas/sydney.html">シドニー</a>
-                        <a href="/ja/bolsas/zurich.html">チューリッヒ</a>
+                        <a href="/ja/bolsas/newyork.html">NYSE 株式市場 - ニューヨーク</a>
+                        <a href="/ja/bolsas/london.html">LSE 株式市場 - ロンドン</a>
+                        <a href="/ja/bolsas/tokyo.html">TSE 株式市場 - 東京</a>
+                        <a href="/ja/bolsas/saopaulo.html">B3 株式市場 - サンパウロ</a>
+                        <a href="/ja/bolsas/frankfurt.html">Xetra 株式市場 - フランクフルト</a>
+                        <a href="/ja/bolsas/hongkong.html">HKEX 株式市場 - 香港</a>
+                        <a href="/ja/bolsas/singapore.html">SGX 株式市場 - シンガポール</a>
+                        <a href="/ja/bolsas/paris.html">Euronext 株式市場 - パリ</a>
+                        <a href="/ja/bolsas/sydney.html">ASX 株式市場 - シドニー</a>
+                        <a href="/ja/bolsas/zurich.html">SIX 株式市場 - チューリッヒ</a>
                     </div>
                 </div>
             </div>
         </nav>
 
-        <!-- 6. Guias Completos & Inteligência Editorial -->
-        <main class="guides-wrapper" id="guidesWrapper"></main>
+        <!-- 6. Guias Completos & Inteligência Editorial (Renderizados já no HTML para SEO & AdSense) -->
+        <main class="guides-wrapper" id="guidesWrapper">
+            <article class="guide-article">
+                <h2>🧭 Global Metis が気象・為替・株式市場を一つにまとめる理由</h2>
+                <p>旅行の計画、家計管理、海外での支払い、マーケット動向の確認など、日常の判断では複数の要素が交差します。日本語版の <strong>Global Metis</strong> トップページでは、地域ごとの天気予報、参考為替レート、主要取引所のセッション状況、各種金融シミュレーションを1つの流れで確認できます。</p>
+                <p>気象条件は移動や物流、エネルギー需要、農産物の生育に影響を与え、為替レートや金利は購買力や輸入コスト、グローバル資産の動きに反映されます。関連する情報をまとめて把握することで、いくつものタブを行き来する手間を減らし、素早く状況を整理できます。</p>
+                <h3>各ツールの実践的な使い方</h3>
+                <ul>
+                    <li><strong>検索・GPS・お気に入り都市:</strong> 検索バーから任意の都市を調べられるほか、GPSボタンで現在地を取得したり、星アイコンでお気に入り都市を最大4件まで保存して、自宅・職場・出張先などをワンタップで切り替えられます。</li>
+                    <li><strong>現地時刻と階層的な天気予報:</strong> 選択した都市のタイムゾーンに同期した時計を確認しながら、現在の気温と最高・最低気温や体感温度を比較し、時間ごとの推移と数日間の予報を合わせてチェックできます。</li>
+                    <li><strong>通貨換算ツールと各種計算機:</strong> ドル・ユーロ・レアルなどの支払い前に換算目安を確認したり、毎月の積立を加味した複利推移や、元利均等返済（定額）・元金均等返済（逓減）の違いを比較したりできます。</li>
+                </ul>
+                <div class="guide-highlight">
+                    <strong>組み合わせて見るポイント:</strong> 画面上の数値で「今日・今週どう動くか」という直近の目安をつかみ、為替・株式の各ハブページでその金融拠点のより広い背景を確認するのが効果的です。
+                </div>
+            </article>
+            <article class="guide-article">
+                <h2>📈 世界の株式市場と取引セッション完全ガイド</h2>
+                <p>異なるタイムゾーンで稼働する世界の株式市場の仕組みを理解することは、国際的な資金フローを追う投資家や企業にとって重要です。金融市場は平日に連続的なサイクルを描き、アジア太平洋から欧州、そして米州へと流動性が移り変わります。</p>
+                <h3>主要なグローバル金融センター</h3>
+                <ul>
+                    <li><strong>ニューヨーク証券取引所（NYSE）とNASDAQ:</strong> 時価総額で世界最大級の株式市場であり、テクノロジー、産業、大型株の評価基準となります。</li>
+                    <li><strong>ロンドン証券取引所（LSE）:</strong> 欧州の主要な流動性ハブであり、アジア市場の引けと米国市場の寄り付きをつなぎ、活発な取引量を生み出します。</li>
+                    <li><strong>東京証券取引所（TSE）:</strong> アジアを代表する株式市場の一つであり、輸出関連企業、日本銀行の金融政策、USD/JPYの為替動向の影響を大きく受けます。</li>
+                    <li><strong>B3（サンパウロ証券取引所）:</strong> 中南米を代表する取引所であり、コモディティサイクル、新興国への資金流入、金利差などを反映します。</li>
+                </ul>
+                <div class="guide-highlight">
+                    <strong>取引時間の重複（オーバーラップ）:</strong> 1日のうち流動性や値動きが高まりやすいのは、ロンドンとニューヨークの取引時間が重なる時間帯（13:30〜16:30 UTC）で、両地域の機関投資家によるポートフォリオ調整が活発化します。
+                </div>
+            </article>
+            <article class="guide-article">
+                <h2>💱 外国為替市場（FX）と国際通貨の動向</h2>
+                <p>外国為替市場は1日の取引高が数兆ドル規模に達する世界最大かつ最も流動性の高い金融市場です。中央集権的な取引所だけでなく、世界中の銀行ネットワークを通じた相対取引（OTC）を中心に行われます。</p>
+                <h3>為替レートを動かす主な要因</h3>
+                <ul>
+                    <li><strong>中央銀行の金利政策:</strong> 米連邦準備制度理事会（FRB）、欧州中央銀行（ECB）、日本銀行（BoJ）、ブラジル中央銀行（BCB）などの政策金利は、金利差や資金移動に直接影響します。</li>
+                    <li><strong>インフレ率と購買力:</strong> 消費者物価指数（CPI）は実質利回りを左右し、物価の安定が保たれる通貨は長期的な購買力を維持しやすくなります。</li>
+                    <li><strong>貿易収支とコモディティ:</strong> 資源や農産物を輸出する国（ブラジルやオーストラリアなど）では、原材料やエネルギー、食料への世界的な需要が高まる際に通貨高要因となり得ます。</li>
+                </ul>
+                <p>リアルタイムの通貨換算ツールを活用することで、旅行者、リモートワーカー、輸入業者、投資家がレート変動を把握し、外貨両替や国際送金のタイミングを検討しやすくなります。</p>
+            </article>
+            <article class="guide-article">
+                <h2>💰 個人の金融健全性とマクロ経済への備え</h2>
+                <p>健全な家計と資産形成を維持するには、インフレや為替変動、景気後退局面への備えが欠かせません。主要金融都市であっても新興国であっても、計画的な習慣が長期的な安定につながります。</p>
+                <h3>金融健全性を支える4つの柱</h3>
+                <ul>
+                    <li><strong>1. 生活防衛資金と通貨分散:</strong> 流動性が高くリスクを抑えた形で、生活費の6〜12か月分を目安に備えることが重要です。一部を主要通貨（USD、EUR、CHFなど）に分散することで、自国通貨の下落リスクを緩和できます。</li>
+                    <li><strong>2. 計画的な予算配分:</strong> 基礎的な生活費に50%、自己投資やライフスタイルに30%、借入返済や資産形成に20%以上を充てるなど、無理のない枠組みを持つことが役立ちます。</li>
+                    <li><strong>3. インフレへの対策:</strong> 利息やリターンを生まない現金のまま放置すると、物価上昇によって実質的な購買力が目減りします。リスク許容度に合わせ、インフレ連動債や配当株、分散型インデックスファンドなどを検討します。</li>
+                    <li><strong>4. 継続的なリスク管理:</strong> 高金利の消費者ローンを避け、短期の生活防衛資金を暗号資産やレバレッジ取引など価格変動の大きい資産に投じないことが基本です。</li>
+                </ul>
+            </article>
+            <article class="guide-article">
+                <h2>🌦️ 高精度気象モデルと経済への影響</h2>
+                <p>Global Metis は、<strong>ノルウェー気象研究所（MET Norway）</strong>が提供する数値気象予報モデルを組み込んでいます。日々の外出や予定だけでなく、気象情報はサプライチェーン、エネルギー需要、航空物流、農産物価格などとも深く関わっています。</p>
+                <p>北米や欧州における気温変動は天然ガスや電力の需要に影響し、南米の降水パターンは大豆・コーヒー・砂糖などの収穫見通しに影響を与えるため、リアルタイムの気象情報がマーケット分析の参考にもなります。</p>
+                <h3>データ・シミュレーション利用時の留意点</h3>
+                <ul>
+                    <li><strong>参考レートと実際の取引条件の違い:</strong> 表示される為替レートは情報提供用の参考値です。実際の両替や海外決済では、金融機関のスプレッド、現地の税金・手数料、送金コスト、市場の営業時間をご確認ください。</li>
+                    <li><strong>シミュレーションの前提条件:</strong> 複利計算やローン返済の試算では、実質金利や返済期間、付帯費用のわずかな違いが最終結果に影響します。契約や投資を行う際は、必ず公式な条件や専門家への確認を行ってください。</li>
+                </ul>
+            </article>
+        </main>
     </div>
 
     <footer>
         <div class="footer-links">
-            <a id="linkAbout" onclick="abrirModal('about')">運営情報</a>
-            <a id="linkPrivacy" onclick="abrirModal('privacy')">プライバシーポリシー</a>
-            <a id="linkCookies" onclick="abrirModal('cookies')">クッキーポリシー</a>
-            <a id="linkTerms" onclick="abrirModal('terms')">利用規約</a>
-            <a id="linkDisclaimer" onclick="abrirModal('disclaimer')">免責事項</a>
+            <a id="linkAbout" href="#infoModal" onclick="event.preventDefault(); abrirModal('about')">運営情報</a>
+            <a id="linkPrivacy" href="#infoModal" onclick="event.preventDefault(); abrirModal('privacy')">プライバシーポリシー</a>
+            <a id="linkCookies" href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">クッキーポリシー</a>
+            <a id="linkTerms" href="#infoModal" onclick="event.preventDefault(); abrirModal('terms')">利用規約</a>
+            <a id="linkDisclaimer" href="#infoModal" onclick="event.preventDefault(); abrirModal('disclaimer')">免責事項</a>
             <button id="btnFooterInstall" class="btn-footer-install" onclick="instalarAppPWA()">📱 アプリをインストール</button>
         </div>
         <div class="footer-cookie-notice" id="footerCookieNotice">
-            🍪 <b>クッキーに関するお知らせ:</b> 当サイトはGDPRおよびLGPDに準拠し、天気予報や時間帯の最適化、広告配信のためにクッキーとアクセス解析を利用しています。<a onclick="abrirModal('cookies')">クッキーポリシー</a>または<a onclick="reabrirBannerCookies()">設定管理</a>をご確認ください。
+            🍪 <b>クッキーに関するお知らせ:</b> 当サイトはGDPRおよびLGPDに準拠し、天気予報や時間帯の最適化、広告配信のためにクッキーとアクセス解析を利用しています。<a href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">クッキーポリシー</a>または<a href="#cookieBanner" onclick="event.preventDefault(); reabrirBannerCookies()">設定管理</a>をご確認ください。
         </div>
-        <p>&copy; 2026 Global Weather & Markets. All rights reserved.</p>
+        <p>&copy; 2026 Global Weather &amp; Markets. All rights reserved.</p>
         <p class="footer-credits" id="footerCredits">気象データは <a href="https://www.met.no/" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">ノルウェー気象研究所（MET Norway）</a> より CC BY 4.0 ライセンスで提供されています</p>
     </footer>
 
@@ -440,7 +513,7 @@
     <div id="cookieBanner">
         <div class="cookie-text-group">
             <div class="cookie-header-title" id="cookieTitle">🍪 プライバシーと透明性への取り組み</div>
-            <p id="cookieText">GDPRおよびLGPDに準拠し、天気予報の個別最適化、現地タイムゾーンの調整、関連性の高い広告表示のためにクッキーと位置情報を利用します。詳細は<a onclick="abrirModal('cookies')">クッキーポリシー</a>をご覧ください。</p>
+            <p id="cookieText">GDPRおよびLGPDに準拠し、天気予報の個別最適化、現地タイムゾーンの調整、関連性の高い広告表示のためにクッキーと位置情報を利用します。詳細は<a href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">クッキーポリシー</a>をご覧ください。</p>
         </div>
         <div class="cookie-actions">
             <button class="btn-reject" id="btnReject" onclick="salvarPreferenciaCookies('essential')">必須のみ</button>
@@ -489,8 +562,8 @@
                 iosInstallTitle: "iPhone / iPad へのインストール方法",
                 iosInstallHtml: "<p>Safariで<b>共有</b>ボタン（上矢印の四角いアイコン）をタップし、下にスクロールして<b>ホーム画面に追加</b>をタップしてください。</p>",
                 cookieTitle: "🍪 プライバシーと透明性への取り組み",
-                cookieMsg: "GDPRおよびLGPDに準拠し、天気予報の個別最適化、現地タイムゾーンの調整、関連性の高い広告表示のためにクッキーと位置情報を利用します。詳細は<a onclick=\"abrirModal('cookies')\">クッキーポリシー</a>をご覧ください。",
-                footerCookieHtml: "🍪 <b>クッキーに関するお知らせ:</b> 当サイトはGDPRおよびLGPDに準拠し、予報や広告の最適化のためにクッキーを利用しています。<a onclick=\"abrirModal('cookies')\">クッキーポリシー</a>または<a onclick=\"reabrirBannerCookies()\">設定管理</a>をご確認ください。",
+                cookieMsg: "GDPRおよびLGPDに準拠し、天気予報の個別最適化、現地タイムゾーンの調整、関連性の高い広告表示のためにクッキーと位置情報を利用します。詳細は<a href=\"#infoModal\" onclick=\"event.preventDefault(); abrirModal('cookies')\">クッキーポリシー</a>をご覧ください。",
+                footerCookieHtml: "🍪 <b>クッキーに関するお知らせ:</b> 当サイトはGDPRおよびLGPDに準拠し、予報や広告の最適化のためにクッキーを利用しています。<a href=\"#infoModal\" onclick=\"event.preventDefault(); abrirModal('cookies')\">クッキーポリシー</a>または<a href=\"#cookieBanner\" onclick=\"event.preventDefault(); reabrirBannerCookies()\">設定管理</a>をご確認ください。",
                 reject: "必須のみ", accept: "すべて同意",
                 loadingMarkets: "📈 世界の金融マーケット情報（ライブ）",
                 feelsLike: "体感温度",
@@ -1086,9 +1159,17 @@
                 for (let i = 0; i < 12 && i < timeseries.length; i++) {
                     const step = timeseries[i];
                     const stepDate = new Date(step.time);
-                    const horaStr = stepDate.toLocaleTimeString(t.locale || userLang, { timeZone: fusoHorarioAtual, hour: '2-digit', minute: '2-digit' });
-                    const horaNum = parseInt(stepDate.toLocaleTimeString('en-US', { timeZone: fusoHorarioAtual, hour12: false, hour: '2-digit' }), 10);
-                    const stepIsDay = horaNum >= 6 && horaNum < 18;
+                    let horaStr = '';
+                    let stepIsDay = true;
+                    try {
+                        horaStr = stepDate.toLocaleTimeString(t.locale || userLang, { timeZone: fusoHorarioAtual, hour: '2-digit', minute: '2-digit' });
+                        const horaNum = parseInt(stepDate.toLocaleTimeString('en-US', { timeZone: fusoHorarioAtual, hour12: false, hour: '2-digit' }), 10);
+                        stepIsDay = horaNum >= 6 && horaNum < 18;
+                    } catch (errTime) {
+                        horaStr = stepDate.toLocaleTimeString(t.locale || userLang, { hour: '2-digit', minute: '2-digit' });
+                        const horaFallback = stepDate.getHours();
+                        stepIsDay = horaFallback >= 6 && horaFallback < 18;
+                    }
 
                     const stepTemp = Math.round(step.data.instant.details.air_temperature);
                     const stepSym = step.data.next_1_hours?.summary?.symbol_code || 'clearsky_day';
