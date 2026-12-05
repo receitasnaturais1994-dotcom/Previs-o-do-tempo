@@ -11,9 +11,9 @@
     <link rel="icon" type="image/png" href="../../favicon.png">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { background: linear-gradient(135deg, #0b192c, #1e3e62); color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        body { background: linear-gradient(135deg, #0b192c, #1e3e62); color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px 20px 95px 20px; }
         .container { width: 100%; max-width: 600px; background: rgba(11, 25, 44, 0.6); backdrop-filter: blur(15px); border-radius: 24px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); margin-top: 20px; text-align: center; }
-        .header-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 14px; }
+        .header-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 14px; gap: 10px; flex-wrap: wrap; }
         .header-nav a { color: #74c0fc; text-decoration: none; font-weight: 600; }
         .header-nav a:hover { text-decoration: underline; }
         h1 { font-size: 24px; font-weight: 600; margin-bottom: 5px; }
@@ -32,18 +32,54 @@
         .editorial-section ul { margin: 8px 0 14px 20px; }
         .editorial-section li { margin-bottom: 7px; }
         .editorial-section p:last-child { margin-bottom: 0; }
+        .guide-highlight { background: rgba(77, 171, 247, 0.12); border-left: 3px solid #4dabf7; padding: 12px 15px; border-radius: 0 12px 12px 0; margin: 14px 0 0 0; font-size: 13.5px; color: #e7f5ff; }
         .cta-box { margin-top: 24px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
         .cta-box p { font-size: 14px; margin-bottom: 12px; color: rgba(255,255,255,0.9); }
         .btn-home { display: inline-block; background: #4dabf7; color: #0b192c; padding: 10px 20px; border-radius: 12px; font-weight: bold; text-decoration: none; font-size: 14px; transition: background 0.2s; }
         .btn-home:hover { background: #74c0fc; }
-        footer { margin-top: 40px; font-size: 11px; color: rgba(255,255,255,0.5); text-align: center; line-height: 1.5; max-width: 600px; }
-        footer a { color: inherit; text-decoration: underline; }
+
+        /* Pie de página profesional estándar Global Weather & Markets */
+        footer { padding: 22px 20px; text-align: center; font-size: 12px; color: rgba(255, 255, 255, 0.7); border-top: 1px solid rgba(255, 255, 255, 0.12); margin-top: 28px; width: 100%; max-width: 600px; }
+        footer .footer-links { display: flex; justify-content: center; align-items: center; gap: 15px; margin-bottom: 12px; flex-wrap: wrap; }
+        footer .footer-links a { color: rgba(255, 255, 255, 0.9); text-decoration: none; cursor: pointer; font-weight: 500; }
+        footer .footer-links a:hover { text-decoration: underline; color: #74c0fc; }
+        .footer-cookie-notice { background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; font-size: 11.5px; color: rgba(255, 255, 255, 0.78); line-height: 1.5; }
+        .footer-cookie-notice a { color: #74c0fc; text-decoration: underline; cursor: pointer; font-weight: 600; }
+
+        /* Ventana modal profesional */
+        #infoModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); z-index: 10000; justify-content: center; align-items: center; padding: 15px; }
+        .modal-content { background: #0f172a; border: 1px solid rgba(255,255,255,0.18); width: 100%; max-width: 760px; border-radius: 24px; padding: 32px; box-shadow: 0 25px 50px rgba(0,0,0,0.8); max-height: 85vh; overflow-y: auto; text-align: left; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 15px; position: sticky; top: -32px; background: #0f172a; z-index: 2; }
+        .modal-header h3 { font-size: 22px; color: #4dabf7; font-weight: 700; }
+        .modal-close { background: rgba(255,255,255,0.1); border: none; color: #fff; font-size: 24px; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+        .modal-close:hover { background: rgba(255,255,255,0.25); }
+        .modal-body h4 { font-size: 16px; color: #74c0fc; margin-top: 20px; margin-bottom: 8px; font-weight: 600; }
+        .modal-body p { font-size: 14px; color: rgba(255,255,255,0.88); line-height: 1.7; margin-bottom: 14px; }
+        .modal-body ul { margin-left: 20px; margin-bottom: 16px; font-size: 14px; color: rgba(255,255,255,0.88); line-height: 1.7; }
+        .modal-body li { margin-bottom: 8px; }
+        .modal-body a { color: #4dabf7; text-decoration: underline; }
+        .btn-reopen-cookie { margin-top: 15px; padding: 12px 20px; border-radius: 12px; border: none; background: #4dabf7; color: #0b192c; font-weight: bold; font-size: 14px; cursor: pointer; }
+
+        /* Banner de cookies */
+        #cookieBanner { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); width: calc(100% - 30px); max-width: 1080px; background: rgba(15, 23, 42, 0.98); backdrop-filter: blur(14px); color: #fff; padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; z-index: 9999; border-radius: 20px; border: 1px solid rgba(116, 192, 252, 0.35); box-shadow: 0 15px 40px rgba(0,0,0,0.75); }
+        .cookie-header-title { font-size: 15px; font-weight: 700; color: #74c0fc; display: flex; align-items: center; gap: 8px; }
+        #cookieBanner p { font-size: 13px; color: rgba(255,255,255,0.88); line-height: 1.5; }
+        #cookieBanner a { color: #74c0fc; text-decoration: underline; cursor: pointer; font-weight: 600; }
+        .cookie-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+        #cookieBanner button { padding: 10px 18px; border-radius: 12px; font-size: 13px; font-weight: bold; cursor: pointer; border: none; }
+        .btn-accept { background: #4dabf7; color: #0b192c; }
+        .btn-reject { background: rgba(255,255,255,0.14); color: #fff; }
+
+        @media (min-width: 900px) {
+            #cookieBanner { flex-direction: row; align-items: center; justify-content: space-between; }
+            .cookie-text-group { max-width: 72%; }
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header-nav">
-            <a href="../../index.html">← Volver al Inicio de Global Metis</a>
+            <a href="../index.html">← Volver al Inicio de Global Metis</a>
             <span>🇭🇰 Hong Kong</span>
         </div>
         <h1>Bolsa de Hong Kong</h1>
@@ -93,18 +129,108 @@
             <p>
                 Analizar el Hang Seng y el Hang Seng TECH en horizontes más amplios —considerando tasas de interés, ciclos económicos regionales y fundamentos de negocio— ayuda a contextualizar las oscilaciones puntuales de una sola jornada.
             </p>
-            <p>
-                Todo el contenido de esta página tiene fines estrictamente informativos y educativos. Los datos, descripciones y comentarios mostrados no constituyen asesoramiento financiero, recomendación de inversión, oferta de compra o venta de valores ni garantía de rendimientos futuros.
-            </p>
+            <div class="guide-highlight">
+                <strong>Aviso informativo:</strong> Todas las guías, cotizaciones, pronósticos y simulaciones de este portal tienen fines estrictamente informativos y educativos, y no sustituyen el asesoramiento financiero, contable, legal o meteorológico especializado para decisiones críticas.
+            </div>
         </article>
 
         <div class="cta-box">
             <p>Explora el pronóstico climático global, centros de divisas e inteligencia multiactivo.</p>
-            <a href="../../index.html" class="btn-home">Abrir Portal Global Metis 🚀</a>
+            <a href="../index.html" class="btn-home">Abrir Portal Global Metis 🚀</a>
         </div>
     </div>
-    <footer><p>&copy; 2026 Global Metis. Resumen de índices financieros e inteligencia de mercado.</p></footer>
+
+    <footer>
+        <div class="footer-links">
+            <a onclick="abrirModal('about')">Acerca de</a>
+            <a onclick="abrirModal('privacy')">Política de Privacidad</a>
+            <a onclick="abrirModal('cookies')">Política de Cookies</a>
+            <a onclick="abrirModal('terms')">Términos de Uso</a>
+            <a onclick="abrirModal('disclaimer')">Aviso Legal</a>
+        </div>
+        <div class="footer-cookie-notice">
+            🍪 <b>Aviso de Cookies:</b> Este portal utiliza cookies para personalizar pronósticos y anuncios en cumplimiento del RGPD y la LGPD. Consulta nuestra <a onclick="abrirModal('cookies')">Política de Cookies</a> o <a onclick="reabrirBannerCookies()">Administrar Preferencias</a>.
+        </div>
+        <p>&copy; 2026 Global Weather &amp; Markets. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Ventana Modal Dinámica -->
+    <div id="infoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Información</h3>
+                <button class="modal-close" onclick="fecharModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Banner de Cookies -->
+    <div id="cookieBanner">
+        <div class="cookie-text-group">
+            <div class="cookie-header-title">🍪 Valoramos tu Privacidad y Transparencia</div>
+            <p>Utilizamos cookies y datos de geolocalización para personalizar pronósticos, ajustar zonas horarias locales y mostrar anuncios relevantes en cumplimiento del RGPD y la LGPD. Lee nuestra <a onclick="abrirModal('cookies')">Política de Cookies</a>.</p>
+        </div>
+        <div class="cookie-actions">
+            <button class="btn-reject" onclick="salvarPreferenciaCookies('essential')">Solo Esenciales</button>
+            <button class="btn-accept" onclick="salvarPreferenciaCookies('all')">Aceptar Todos</button>
+        </div>
+    </div>
+
     <script>
+        const MODALS_ES = {
+            about: {
+                title: "Acerca de Global Weather & Markets Intelligence",
+                content: `<p><b>Global Weather & Market Intelligence (globalmetis.com)</b> es una plataforma digital independiente dedicada a ofrecer pronósticos meteorológicos en tiempo real e inteligencia de mercados financieros a escala global.</p><h4>Nuestra Misión Técnica</h4><p>Utilizamos procesamiento de datos para mostrar métricas ambientales y económicas de forma rápida y clara. Nuestra arquitectura prioriza el acceso móvil, con rendimiento fluido, baja latencia y navegación limpia en distintos dispositivos.</p><h4>Fuentes Oficiales de Datos y Estándares Abiertos</h4><ul><li><b>Modelos Meteorológicos:</b> Integración directa con pronósticos numéricos atmosféricos proporcionados por el <i>Instituto Meteorológico de Noruega (MET Norway)</i> bajo la licencia Creative Commons Attribution 4.0 International (CC BY 4.0).</li><li><b>Cotizaciones y Mercados Financieros:</b> Fuentes de tipos de cambio e indicadores de mercado monitoreados durante las sesiones globales.</li></ul><h4>Accesibilidad Global y Cumplimiento</h4><p>Diseñado para una audiencia internacional, Global Metis adapta zonas horarias, coordenadas e idiomas mientras sigue directrices internacionales de privacidad y transparencia.</p>`
+            },
+            cookies: {
+                title: "Política de Cookies y Tecnologías de Seguimiento",
+                content: `<p>Esta Política de Cookies explica cómo <b>globalmetis.com</b> ("nosotros" o "nuestro") utiliza cookies y tecnologías similares cuando visitas nuestro sitio web y Progressive Web Application (PWA).</p><h4>1. ¿Qué son las Cookies?</h4><p>Las cookies son pequeños archivos de texto almacenados en tu dispositivo por el navegador. Ayudan a que el sitio funcione de forma eficiente, mejorar la experiencia de uso y generar informes de funcionamiento.</p><h4>2. Categorías de Cookies que Utilizamos</h4><ul><li><b>Cookies Esenciales:</b> Necesarias para funciones básicas, seguridad, mantenimiento de sesión y registro de tus preferencias de consentimiento.</li><li><b>Cookies de Funcionalidad:</b> Utilizadas para recordar tus ciudades favoritas guardadas (mediante LocalStorage) y ajustes regionales.</li><li><b>Cookies de Publicidad y Análisis de Terceros:</b> Trabajamos con redes publicitarias, incluido Google AdSense, que utilizan cookies (como la cookie DART) para mostrar anuncios basados en tus visitas a este y otros sitios en internet.</li></ul><h4>3. Cómo Administrar tus Preferencias</h4><p>Puedes administrar o bloquear las cookies en la configuración de tu navegador. También puedes cambiar tu consentimiento en cualquier momento desde el botón inferior.</p><button class="btn-reopen-cookie" onclick="fecharModal(); reabrirBannerCookies();">⚙️ Administrar Preferencias de Cookies</button>`
+            },
+            privacy: {
+                title: "Política de Privacidad (Cumplimiento RGPD, LGPD y AdSense)",
+                content: `<p><b>Fecha de Vigencia:</b> Noviembre de 2026<br><b>Plataforma:</b> globalmetis.com<br><b>Correo de Contacto:</b> globalmetis.contato@gmail.com</p><h4>1. Compromiso con la Privacidad</h4><p>Global Metis respeta tu privacidad y busca proteger los datos personales de acuerdo con el Reglamento General de Protección de Datos (RGPD), la Ley General de Protección de Datos (LGPD) y los requisitos para editores de Google AdSense.</p><h4>2. Información que Recopilamos</h4><ul><li><b>Geolocalización en Tiempo Real:</b> Procesamos coordenadas del navegador o estimaciones por IP solo en tiempo real para mostrar el pronóstico local. No conservamos registros permanentes de tu ubicación física exacta en una base de datos.</li><li><b>Datos en Almacenamiento Local:</b> Las ciudades favoritas elegidas por ti y tus decisiones de consentimiento se guardan localmente en el navegador mediante LocalStorage.</li><li><b>Datos de Registro y Rendimiento:</b> Los registros estándar de acceso, tipo de navegador y horarios pueden procesarse por seguridad y estabilidad del servicio.</li></ul><h4>3. Publicidad de Terceros (Google AdSense)</h4><p>Utilizamos socios publicitarios, incluido Google, para mostrar anuncios en el sitio. Google utiliza cookies para publicar anuncios basados en visitas anteriores. Puedes administrar tus preferencias de anuncios en la Configuración de Anuncios de Google.</p><h4>4. Contacto</h4><p>Para consultas sobre privacidad, solicitudes de datos o cumplimiento, escríbenos a: <b>globalmetis.contato@gmail.com</b>.</p>`
+            },
+            terms: {
+                title: "Términos de Uso y Acuerdo de la Plataforma",
+                content: `<p><b>Fecha de Vigencia:</b> Noviembre de 2026<br><b>Plataforma:</b> globalmetis.com</p><h4>1. Aceptación de los Términos</h4><p>Al acceder y utilizar <b>globalmetis.com</b>, aceptas cumplir estos Términos de Uso. Si no estás de acuerdo con algún punto, te pedimos que no utilices la plataforma.</p><h4>2. Propiedad Intelectual y Licenciamiento de Datos</h4><p>Los datos meteorológicos se integran bajo la licencia Creative Commons Attribution 4.0 International (CC BY 4.0) proporcionada por el Instituto Meteorológico de Noruega (MET Norway). Los feeds financieros y elementos de interfaz pertenecen a Global Metis.</p><h4>3. Limitación de Responsabilidad</h4><p>Global Metis ofrece información en tiempo real únicamente con fines informativos y educativos. No garantizamos disponibilidad ininterrumpida de datos externos ni nos responsabilizamos por decisiones financieras tomadas a partir de las simulaciones o cotizaciones mostradas.</p>`
+            },
+            disclaimer: {
+                title: "Aviso Legal y Exención de Responsabilidad Financiera",
+                content: `<p><b>Última actualización:</b> Noviembre de 2026<br><b>Plataforma:</b> globalmetis.com</p><h4>1. Finalidad Exclusivamente Informativa y Educativa</h4><p>Todos los indicadores de mercados financieros, tipos de cambio, estados de sesiones bursátiles, calculadoras financieras (interés compuesto y préstamos), guías editoriales y pronósticos meteorológicos mostrados en <b>globalmetis.com</b> se proporcionan únicamente con fines informativos y educativos.</p><h4>2. Ausencia de Asesoramiento Financiero, de Inversión, Legal o Fiscal</h4><p>Nada de lo publicado en este portal constituye —ni debe interpretarse como— asesoramiento financiero, recomendación de inversión, oferta, solicitud o consultoría legal o fiscal. Las calculadoras y conversores generan simulaciones ilustrativas según los parámetros ingresados y fuentes de referencia, y pueden diferir de diferenciales bancarios reales, comisiones, impuestos o precios de ejecución.</p><h4>3. Sin Garantía de Precisión en Tiempo Real</h4><p>Aunque procuramos mantener la información clara y actualizada, las fuentes financieras de terceros y los modelos meteorológicos pueden presentar retrasos, diferencias de redondeo o interrupciones temporales. Recomendamos verificar los datos de forma independiente y consultar a un profesional debidamente habilitado antes de tomar decisiones financieras, de inversión o de negocios.</p><h4>4. Responsabilidad del Usuario y Fuentes de Terceros</h4><p>Cualquier decisión financiera, operativa o de inversión tomada a partir del contenido de este sitio es responsabilidad exclusiva del usuario. Los datos meteorológicos son proporcionados por el <i>Instituto Meteorológico de Noruega (MET Norway)</i> bajo licencia CC BY 4.0, y las cotizaciones provienen de proveedores externos sin garantía de disponibilidad continua.</p>`
+            }
+        };
+
+        function abrirModal(tipo) {
+            const modalData = MODALS_ES[tipo];
+            if (!modalData) return;
+            document.getElementById('modalTitle').innerText = modalData.title;
+            document.getElementById('modalBody').innerHTML = modalData.content;
+            document.getElementById('infoModal').style.display = 'flex';
+        }
+
+        function fecharModal() {
+            document.getElementById('infoModal').style.display = 'none';
+        }
+
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('infoModal');
+            if (event.target === modal) modal.style.display = 'none';
+        });
+
+        function salvarPreferenciaCookies(nivel) {
+            document.getElementById('cookieBanner').style.display = 'none';
+            localStorage.setItem('cookieConsent', nivel);
+        }
+
+        function reabrirBannerCookies() {
+            document.getElementById('cookieBanner').style.display = 'flex';
+        }
+
+        if (localStorage.getItem('cookieConsent')) {
+            document.getElementById('cookieBanner').style.display = 'none';
+        }
+
         setTimeout(() => {
             document.getElementById('hsi-val').innerText = '19,620.80 (+0.48%)';
             document.getElementById('hstech-val').innerText = '4,385.15 (+0.92%)';
