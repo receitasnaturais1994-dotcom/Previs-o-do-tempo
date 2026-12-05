@@ -35,8 +35,8 @@
         .site-logo { font-size: 16px; font-weight: bold; color: #74c0fc; text-decoration: none; }
         .nav-right { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
         .nav-links { display: flex; gap: 15px; font-size: 13px; }
-        .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500; cursor: pointer; transition: color 0.2s; }
-        .nav-links a:hover { color: #74c0fc; }
+        .nav-links a, .nav-links button.nav-link-btn { color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500; cursor: pointer; transition: color 0.2s; background: none; border: none; font-size: 13px; font-family: inherit; padding: 0; }
+        .nav-links a:hover, .nav-links button.nav-link-btn:hover { color: #74c0fc; }
         .lang-select { padding: 5px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(11, 25, 44, 0.75); color: #fff; font-size: 12px; cursor: pointer; outline: none; }
 
         /* Ticker Financeiro Dinâmico Global */
@@ -115,7 +115,7 @@
 
         .hourly-scroll { display: flex; overflow-x: auto; gap: 15px; padding-bottom: 5px; scrollbar-width: none; }
         .hourly-scroll::-webkit-scrollbar { display: none; }
-        .hour-item { display: flex; flex-direction: column; align-items: center; min-width: 52px; font-size: 14px; gap: 6px; }
+        .hour-item { display: flex; flex-direction: column; align-items: center; min-width: 66px; font-size: 14px; gap: 6px; }
         
         .daily-row { display: flex; justify-content: space-between; align-items: center; font-size: 15px; padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
         .daily-row:last-child { border-bottom: none; }
@@ -144,14 +144,14 @@
         /* Rodapé Profissional */
         footer { padding: 22px 20px; text-align: center; font-size: 12px; color: rgba(255, 255, 255, 0.7); border-top: 1px solid rgba(255, 255, 255, 0.12); margin-top: 20px; width: 100%; max-width: 480px; }
         footer .footer-links { display: flex; justify-content: center; align-items: center; gap: 15px; margin-bottom: 12px; flex-wrap: wrap; }
-        footer .footer-links a { color: rgba(255, 255, 255, 0.9); text-decoration: none; cursor: pointer; font-weight: 500; }
-        footer .footer-links a:hover { text-decoration: underline; color: #74c0fc; }
+        footer .footer-links a, footer .footer-links button.footer-link-btn { color: rgba(255, 255, 255, 0.9); text-decoration: none; cursor: pointer; font-weight: 500; background: none; border: none; font-size: 12px; font-family: inherit; padding: 0; }
+        footer .footer-links a:hover, footer .footer-links button.footer-link-btn:hover { text-decoration: underline; color: #74c0fc; }
         
         .btn-footer-install { display: none; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25); color: #fff; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; transition: background 0.2s ease; }
         .btn-footer-install:hover { background: rgba(116, 192, 252, 0.25); border-color: #74c0fc; color: #74c0fc; }
 
         .footer-cookie-notice { background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; font-size: 11.5px; color: rgba(255, 255, 255, 0.78); line-height: 1.5; }
-        .footer-cookie-notice a { color: #74c0fc; text-decoration: underline; cursor: pointer; font-weight: 600; }
+        .footer-cookie-notice a, .footer-cookie-notice button.inline-action-btn { color: #74c0fc; text-decoration: underline; cursor: pointer; font-weight: 600; background: none; border: none; font-size: inherit; font-family: inherit; padding: 0; }
         .footer-credits { font-size: 11px; color: rgba(255, 255, 255, 0.45); margin-top: 6px; }
 
         /* Janela Modal Profissional */
@@ -206,8 +206,8 @@
         <div class="nav-right">
             <div class="nav-links">
                 <a href="#guidesWrapper" id="navGuides">Guides & Articles</a>
-                <a onclick="abrirModal('about')" id="navAbout">About</a>
-                <a onclick="abrirModal('privacy')" id="navPrivacy">Privacy Policy</a>
+                <button type="button" class="nav-link-btn" onclick="abrirModal('about')" id="navAbout">About</button>
+                <button type="button" class="nav-link-btn" onclick="abrirModal('privacy')" id="navPrivacy">Privacy Policy</button>
             </div>
             <select id="langSelector" class="lang-select" aria-label="Language" onchange="definirIdiomaManual(this.value)">
                 <option value="en">🇺🇸 EN</option>
@@ -229,14 +229,14 @@
     <div class="app-container">
         <div class="search-box">
             <input type="text" id="searchInput" placeholder="Enter city, country or region..." onkeypress="if(event.key==='Enter') buscarCidade()">
-            <button onclick="buscarCidade()" title="Search">🔍</button>
-            <button class="btn-gps" onclick="usarLocalizacaoGPS()" title="Use My Exact Location 🎯">🎯</button>
-            <button class="btn-fav" onclick="salvarCidadeAtual()" title="Save City ⭐">⭐</button>
+            <button type="button" onclick="buscarCidade()" title="Search" aria-label="Search city">🔍</button>
+            <button type="button" class="btn-gps" onclick="usarLocalizacaoGPS()" title="Use My Exact Location 🎯" aria-label="Use my exact location">🎯</button>
+            <button type="button" class="btn-fav" onclick="salvarCidadeAtual()" title="Save City ⭐" aria-label="Save current city">⭐</button>
         </div>
         <div class="hero-section">
             <div class="location-header">
                 <div class="location-name" id="locationName">📍 New York, NY</div>
-                <div class="live-clock" id="liveClock">🕒 --:--:--</div>
+                <div class="live-clock" id="liveClock">🕒 --:--:-- --</div>
             </div>
             <div class="temp-main" id="tempMain">20°</div>
             <div class="condition-text" id="conditionText">Clear Sky</div>
@@ -376,30 +376,30 @@
                 <div class="hub-group">
                     <h4 id="hubsCurrencyTitle">💱 Currency Exchange Hubs</h4>
                     <div class="hub-links">
-                        <a href="/cambio/newyork.html">New York</a>
-                        <a href="/cambio/london.html">London</a>
-                        <a href="/cambio/tokyo.html">Tokyo</a>
-                        <a href="/cambio/saopaulo.html">São Paulo</a>
-                        <a href="/cambio/frankfurt.html">Frankfurt</a>
-                        <a href="/cambio/hongkong.html">Hong Kong</a>
-                        <a href="/cambio/singapore.html">Singapore</a>
-                        <a href="/cambio/paris.html">Paris</a>
-                        <a href="/cambio/sydney.html">Sydney</a>
+                        <a href="/cambio/newyork.html">USD Exchange Rates - New York</a>
+                        <a href="/cambio/london.html">GBP Exchange Rates - London</a>
+                        <a href="/cambio/tokyo.html">JPY Exchange Rates - Tokyo</a>
+                        <a href="/cambio/saopaulo.html">BRL Exchange Rates - São Paulo</a>
+                        <a href="/cambio/frankfurt.html">EUR Exchange Rates - Frankfurt</a>
+                        <a href="/cambio/hongkong.html">HKD Exchange Rates - Hong Kong</a>
+                        <a href="/cambio/singapore.html">SGD Exchange Rates - Singapore</a>
+                        <a href="/cambio/paris.html">EUR Exchange Rates - Paris</a>
+                        <a href="/cambio/sydney.html">AUD Exchange Rates - Sydney</a>
                     </div>
                 </div>
                 <div class="hub-group">
                     <h4 id="hubsStocksTitle">📈 Stock Market Hubs</h4>
                     <div class="hub-links">
-                        <a href="/bolsas/newyork.html">New York</a>
-                        <a href="/bolsas/london.html">London</a>
-                        <a href="/bolsas/tokyo.html">Tokyo</a>
-                        <a href="/bolsas/saopaulo.html">São Paulo</a>
-                        <a href="/bolsas/frankfurt.html">Frankfurt</a>
-                        <a href="/bolsas/hongkong.html">Hong Kong</a>
-                        <a href="/bolsas/singapore.html">Singapore</a>
-                        <a href="/bolsas/paris.html">Paris</a>
-                        <a href="/bolsas/sydney.html">Sydney</a>
-                        <a href="/bolsas/zurich.html">Zurich</a>
+                        <a href="/bolsas/newyork.html">NYSE Stock Market - New York</a>
+                        <a href="/bolsas/london.html">LSE Stock Market - London</a>
+                        <a href="/bolsas/tokyo.html">TSE Stock Market - Tokyo</a>
+                        <a href="/bolsas/saopaulo.html">B3 Stock Market - São Paulo</a>
+                        <a href="/bolsas/frankfurt.html">Xetra Stock Market - Frankfurt</a>
+                        <a href="/bolsas/hongkong.html">HKEX Stock Market - Hong Kong</a>
+                        <a href="/bolsas/singapore.html">SGX Stock Market - Singapore</a>
+                        <a href="/bolsas/paris.html">Euronext Stock Market - Paris</a>
+                        <a href="/bolsas/sydney.html">ASX Stock Market - Sydney</a>
+                        <a href="/bolsas/zurich.html">SIX Stock Market - Zurich</a>
                     </div>
                 </div>
             </div>
@@ -411,15 +411,15 @@
 
     <footer>
         <div class="footer-links">
-            <a id="linkAbout" onclick="abrirModal('about')">About</a>
-            <a id="linkPrivacy" onclick="abrirModal('privacy')">Privacy Policy</a>
-            <a id="linkCookies" onclick="abrirModal('cookies')">Cookie Policy</a>
-            <a id="linkTerms" onclick="abrirModal('terms')">Terms of Use</a>
-            <a id="linkDisclaimer" onclick="abrirModal('disclaimer')">Disclaimer</a>
-            <button id="btnFooterInstall" class="btn-footer-install" onclick="instalarAppPWA()">📱 Install App</button>
+            <button type="button" class="footer-link-btn" id="linkAbout" onclick="abrirModal('about')">About</button>
+            <button type="button" class="footer-link-btn" id="linkPrivacy" onclick="abrirModal('privacy')">Privacy Policy</button>
+            <button type="button" class="footer-link-btn" id="linkCookies" onclick="abrirModal('cookies')">Cookie Policy</button>
+            <button type="button" class="footer-link-btn" id="linkTerms" onclick="abrirModal('terms')">Terms of Use</button>
+            <button type="button" class="footer-link-btn" id="linkDisclaimer" onclick="abrirModal('disclaimer')">Disclaimer</button>
+            <button type="button" id="btnFooterInstall" class="btn-footer-install" onclick="instalarAppPWA()">📱 Install App</button>
         </div>
         <div class="footer-cookie-notice" id="footerCookieNotice">
-            🍪 <b>Cookie Notice:</b> This portal uses cookies and analytics to personalize weather forecasts, timezones, and ads in compliance with GDPR & LGPD. View our <a onclick="abrirModal('cookies')">Cookie Policy</a> or <a onclick="reabrirBannerCookies()">Manage Preferences</a>.
+            🍪 <b>Cookie Notice:</b> This portal uses cookies and analytics to personalize weather forecasts, timezones, and ads in compliance with GDPR & LGPD. View our <button type="button" class="inline-action-btn" onclick="abrirModal('cookies')">Cookie Policy</button> or <button type="button" class="inline-action-btn" onclick="reabrirBannerCookies()">Manage Preferences</button>.
         </div>
         <p>&copy; 2026 Global Weather & Markets. All rights reserved.</p>
         <p class="footer-credits" id="footerCredits">Weather data provided by the <a href="https://www.met.no/" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">Norwegian Meteorological Institute (MET Norway)</a> under CC BY 4.0</p>
@@ -430,7 +430,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h3 id="modalTitle">Information</h3>
-                <button class="modal-close" onclick="fecharModal()">&times;</button>
+                <button type="button" class="modal-close" onclick="fecharModal()" aria-label="Close modal">&times;</button>
             </div>
             <div class="modal-body" id="modalBody"></div>
         </div>
@@ -440,11 +440,11 @@
     <div id="cookieBanner">
         <div class="cookie-text-group">
             <div class="cookie-header-title" id="cookieTitle">🍪 We Value Your Privacy & Transparency</div>
-            <p id="cookieText">We use cookies and geolocation data to personalize forecasts, adjust local timezones, and serve relevant ads in compliance with GDPR & LGPD. Read our <a onclick="abrirModal('cookies')">Cookie Policy</a>.</p>
+            <p id="cookieText">We use cookies and geolocation data to personalize forecasts, adjust local timezones, and serve relevant ads in compliance with GDPR & LGPD. Read our <button type="button" class="inline-action-btn" onclick="abrirModal('cookies')">Cookie Policy</button>.</p>
         </div>
         <div class="cookie-actions">
-            <button class="btn-reject" id="btnReject" onclick="salvarPreferenciaCookies('essential')">Essential Only</button>
-            <button class="btn-accept" id="btnAccept" onclick="salvarPreferenciaCookies('all')">Accept All</button>
+            <button type="button" class="btn-reject" id="btnReject" onclick="salvarPreferenciaCookies('essential')">Essential Only</button>
+            <button type="button" class="btn-accept" id="btnAccept" onclick="salvarPreferenciaCookies('all')">Accept All</button>
         </div>
     </div>
 
@@ -477,6 +477,19 @@
             return textEn;
         }
 
+        function formatarHoraLocal(dateObj, timeZone, includeSeconds = false) {
+            const opts = {
+                timeZone: timeZone || 'America/New_York',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            };
+            if (includeSeconds) {
+                opts.second = '2-digit';
+            }
+            return new Intl.DateTimeFormat('en-US', opts).format(dateObj);
+        }
+
         const UI_TEXTS = {
             en: {
                 locale: "en-US",
@@ -489,8 +502,8 @@
                 iosInstallTitle: "Install on iPhone / iPad",
                 iosInstallHtml: "<p>In Safari, tap the <b>Share</b> button (square with arrow), scroll down, and tap <b>Add to Home Screen</b>.</p>",
                 cookieTitle: "🍪 We Value Your Privacy & Transparency",
-                cookieMsg: "We use cookies and geolocation data to personalize forecasts, adjust local timezones, and serve relevant ads in compliance with GDPR & LGPD. Read our <a onclick=\"abrirModal('cookies')\">Cookie Policy</a>.",
-                footerCookieHtml: "🍪 <b>Cookie Notice:</b> This portal uses cookies to personalize forecasts and ads in compliance with GDPR & LGPD. View our <a onclick=\"abrirModal('cookies')\">Cookie Policy</a> or <a onclick=\"reabrirBannerCookies()\">Manage Preferences</a>.",
+                cookieMsg: "We use cookies and geolocation data to personalize forecasts, adjust local timezones, and serve relevant ads in compliance with GDPR & LGPD. Read our <button type=\"button\" class=\"inline-action-btn\" onclick=\"abrirModal('cookies')\">Cookie Policy</button>.",
+                footerCookieHtml: "🍪 <b>Cookie Notice:</b> This portal uses cookies to personalize forecasts and ads in compliance with GDPR & LGPD. View our <button type=\"button\" class=\"inline-action-btn\" onclick=\"abrirModal('cookies')\">Cookie Policy</button> or <button type=\"button\" class=\"inline-action-btn\" onclick=\"reabrirBannerCookies()\">Manage Preferences</button>.",
                 reject: "Essential Only", accept: "Accept All",
                 loadingMarkets: "📈 Global Financial Markets Live",
                 feelsLike: "Feels like",
@@ -618,7 +631,7 @@
                     },
                     cookies: { 
                         title: "Cookie Policy & Tracking Technologies", 
-                        content: `<p>This Cookie Policy explains how <b>globalmetis.com</b> ("we", "us", or "our") uses cookies and similar tracking technologies when you visit our web portal and Progressive Web Application (PWA).</p><h4>1. What Are Cookies?</h4><p>Cookies are small text files stored on your device by your web browser. They are widely used to make websites work efficiently, enhance user experience, and provide reporting data to site operators.</p><h4>2. Categories of Cookies We Use</h4><ul><li><b>Essential Cookies:</b> Required for core functionality such as session management, security, and storing user cookie consent preferences.</li><li><b>Functionality Cookies:</b> Used to remember your saved favorite cities (via LocalStorage) and preferred regional settings.</li><li><b>Third-Party Advertising & Analytics Cookies:</b> We partner with trusted advertising networks, including Google AdSense, which utilize cookies (such as the DART cookie) to serve ads based on your visits to this and other websites on the Internet.</li></ul><h4>3. Managing Your Preferences</h4><p>You can control and manage cookies through your browser settings. You may also update your consent status at any time using our preference manager below.</p><button class="btn-reopen-cookie" onclick="fecharModal(); reabrirBannerCookies();">⚙️ Manage Cookie Preferences</button>` 
+                        content: `<p>This Cookie Policy explains how <b>globalmetis.com</b> ("we", "us", or "our") uses cookies and similar tracking technologies when you visit our web portal and Progressive Web Application (PWA).</p><h4>1. What Are Cookies?</h4><p>Cookies are small text files stored on your device by your web browser. They are widely used to make websites work efficiently, enhance user experience, and provide reporting data to site operators.</p><h4>2. Categories of Cookies We Use</h4><ul><li><b>Essential Cookies:</b> Required for core functionality such as session management, security, and storing user cookie consent preferences.</li><li><b>Functionality Cookies:</b> Used to remember your saved favorite cities (via LocalStorage) and preferred regional settings.</li><li><b>Third-Party Advertising & Analytics Cookies:</b> We partner with trusted advertising networks, including Google AdSense, which utilize cookies (such as the DART cookie) to serve ads based on your visits to this and other websites on the Internet.</li></ul><h4>3. Managing Your Preferences</h4><p>You can control and manage cookies through your browser settings. You may also update your consent status at any time using our preference manager below.</p><button type="button" class="btn-reopen-cookie" onclick="fecharModal(); reabrirBannerCookies();">⚙️ Manage Cookie Preferences</button>` 
                     },
                     privacy: { 
                         title: "Privacy Policy (GDPR, LGPD & AdSense Compliance)", 
@@ -712,6 +725,7 @@
                 document.getElementById('guidesWrapper').innerHTML = t.guidesHtml;
             }
 
+            atualizarRelogio();
             atualizarRadarBolsas();
             converterMoedas();
             calcularJurosCompostos();
@@ -788,10 +802,10 @@
         let fusoHorarioAtual = Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/New_York';
         function atualizarRelogio() {
             try {
-                const agora = new Date().toLocaleTimeString(t.locale || userLang, { timeZone: fusoHorarioAtual, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                const agora = formatarHoraLocal(new Date(), fusoHorarioAtual, true);
                 document.getElementById('liveClock').innerText = `🕒 ${agora}`;
             } catch (e) {
-                document.getElementById('liveClock').innerText = `🕒 ${new Date().toLocaleTimeString()}`;
+                document.getElementById('liveClock').innerText = `🕒 ${formatarHoraLocal(new Date(), 'UTC', true)}`;
             }
         }
         atualizarRelogio();
@@ -1086,7 +1100,7 @@
                 for (let i = 0; i < 12 && i < timeseries.length; i++) {
                     const step = timeseries[i];
                     const stepDate = new Date(step.time);
-                    const horaStr = stepDate.toLocaleTimeString(t.locale || userLang, { timeZone: fusoHorarioAtual, hour: '2-digit', minute: '2-digit' });
+                    const horaStr = formatarHoraLocal(stepDate, fusoHorarioAtual, false);
                     const horaNum = parseInt(stepDate.toLocaleTimeString('en-US', { timeZone: fusoHorarioAtual, hour12: false, hour: '2-digit' }), 10);
                     const stepIsDay = horaNum >= 6 && horaNum < 18;
 
