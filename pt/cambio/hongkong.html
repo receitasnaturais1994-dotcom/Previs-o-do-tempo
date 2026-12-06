@@ -5,10 +5,53 @@
     <meta name="google-adsense-account" content="ca-pub-2255373492874341">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cotações do Dólar de Hong Kong (HKD) e Mercado - Global Metis</title>
-    <meta name="description" content="Veja cotações do Dólar de Hong Kong (HKD) em tempo real, conversões de moedas e inteligência de mercado para Hong Kong no Global Metis.">
+    <title>Cotação do Dólar de Hong Kong (HKD) Hoje: USD, EUR, BRL e JPY | Global Metis</title>
+    <meta name="description" content="Veja a cotação do Dólar de Hong Kong (HKD) hoje: taxas interbancárias em tempo real para USD, EUR, BRL e JPY e análise do câmbio em Hong Kong.">
     <link rel="canonical" href="https://globalmetis.com/pt/cambio/hongkong.html">
-    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="alternate" hreflang="en" href="https://globalmetis.com/cambio/hongkong.html">
+    <link rel="alternate" hreflang="pt" href="https://globalmetis.com/pt/cambio/hongkong.html">
+    <link rel="alternate" hreflang="es" href="https://globalmetis.com/es/cambio/hongkong.html">
+    <link rel="alternate" hreflang="ja" href="https://globalmetis.com/ja/cambio/hongkong.html">
+    <link rel="alternate" hreflang="x-default" href="https://globalmetis.com/cambio/hongkong.html">
+    <link rel="icon" type="image/png" href="https://globalmetis.com/favicon.png" sizes="512x512">
+    <link rel="apple-touch-icon" href="https://globalmetis.com/favicon.png">
+
+    <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Cotação do Dólar de Hong Kong (HKD) Hoje: USD, EUR, BRL e JPY | Global Metis",
+        "url": "https://globalmetis.com/pt/cambio/hongkong.html",
+        "inLanguage": "pt-BR",
+        "description": "Veja a cotação do Dólar de Hong Kong (HKD) hoje: taxas interbancárias em tempo real para USD, EUR, BRL e JPY e análise do câmbio em Hong Kong.",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Global Metis",
+          "url": "https://globalmetis.com/pt/"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Global Metis",
+            "item": "https://globalmetis.com/pt/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Câmbio em Hong Kong (HKD)",
+            "item": "https://globalmetis.com/pt/cambio/hongkong.html"
+          }
+        ]
+      }
+    ]
+    </script>
+
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body { background: linear-gradient(135deg, #0b192c, #1e3e62); color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px 20px 95px 20px; }
@@ -16,13 +59,17 @@
         .header-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 14px; gap: 10px; flex-wrap: wrap; }
         .header-nav a { color: #74c0fc; text-decoration: none; font-weight: 600; }
         .header-nav a:hover { text-decoration: underline; }
-        h1 { font-size: 24px; font-weight: 600; margin-bottom: 5px; }
-        .location-sub { font-size: 14px; color: rgba(255,255,255,0.7); margin-bottom: 25px; }
-        .rate-display { font-size: 48px; font-weight: 300; margin: 15px 0; color: #51cf66; }
-        .condition { font-size: 18px; font-weight: 500; margin-bottom: 20px; color: rgba(255,255,255,0.9); }
-        .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; text-align: left; }
+        h1 { font-size: 23px; font-weight: 600; margin-bottom: 6px; line-height: 1.3; }
+        .location-sub { font-size: 14px; color: rgba(255,255,255,0.7); margin-bottom: 18px; }
+        .market-status { font-size: 14px; font-weight: 600; margin-bottom: 16px; color: #51cf66; background: rgba(81, 207, 102, 0.12); display: inline-block; padding: 6px 16px; border-radius: 20px; border: 1px solid rgba(81, 207, 102, 0.35); }
+        .market-status.closed { color: #ff8787; background: rgba(255, 107, 107, 0.12); border-color: rgba(255, 107, 107, 0.35); }
+        .rate-display { font-size: 44px; font-weight: 300; margin: 12px 0 8px; color: #51cf66; }
+        .condition { font-size: 16px; font-weight: 500; margin-bottom: 20px; color: rgba(255,255,255,0.9); }
+        .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; text-align: left; }
         .detail-card { background: rgba(255,255,255,0.08); padding: 15px; border-radius: 14px; font-size: 14px; }
         .detail-card span { display: block; color: rgba(255,255,255,0.6); font-size: 12px; margin-bottom: 4px; }
+        .detail-card strong { font-size: 16px; color: #fff; }
+        .adsense-slot { margin: 20px 0; min-height: 60px; background: rgba(255,255,255,0.02); border-radius: 14px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
         .editorial-section { margin-top: 24px; text-align: left; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 22px; line-height: 1.7; font-size: 14px; color: rgba(255,255,255,0.88); }
         .editorial-section h2 { font-size: 18px; color: #74c0fc; margin-bottom: 12px; font-weight: 600; }
         .editorial-section h3 { font-size: 15px; color: #fff; margin: 16px 0 6px; font-weight: 600; }
@@ -31,6 +78,11 @@
         .editorial-section li { margin-bottom: 7px; }
         .editorial-section p:last-child { margin-bottom: 0; }
         .guide-highlight { background: rgba(77, 171, 247, 0.12); border-left: 3px solid #4dabf7; padding: 12px 15px; border-radius: 0 12px 12px 0; margin: 14px 0 0 0; font-size: 13.5px; color: #e7f5ff; }
+        .related-hubs { margin-top: 22px; text-align: left; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 18px; }
+        .related-hubs h3 { font-size: 14px; color: #74c0fc; margin-bottom: 10px; font-weight: 600; }
+        .related-links { display: flex; flex-wrap: wrap; gap: 8px; }
+        .related-links a { background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.12); color: #e7f5ff; text-decoration: none; font-size: 12px; padding: 6px 11px; border-radius: 10px; transition: all 0.2s; }
+        .related-links a:hover { background: #4dabf7; color: #0b192c; font-weight: 600; }
         .cta-box { margin-top: 24px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
         .cta-box p { font-size: 14px; margin-bottom: 12px; color: rgba(255,255,255,0.9); }
         .btn-home { display: inline-block; background: #4dabf7; color: #0b192c; padding: 10px 20px; border-radius: 12px; font-weight: bold; text-decoration: none; font-size: 14px; transition: background 0.2s; }
@@ -78,14 +130,22 @@
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header-nav">
-            <a href="../index.html">← Voltar ao Início do Global Metis</a>
+    <main class="container">
+        <nav class="header-nav" aria-label="Navegação estrutural">
+            <a href="https://globalmetis.com/pt/">← Voltar ao Início do Global Metis</a>
             <span>🇭🇰 Hong Kong</span>
+        </nav>
+
+        <h1>Cotação do Dólar de Hong Kong (HKD) Hoje</h1>
+        <div class="location-sub">📍 Central, Hong Kong (Cotações HKD em Tempo Real)</div>
+
+        <div class="market-status" id="fxStatusBadge">🕒 Verificando sessão FX...</div>
+
+        <div id="exchange-box">
+            <p style="color: rgba(255,255,255,0.7); padding: 20px;">Buscando cotações em tempo real...</p>
         </div>
-        <h1>Mercado de Câmbio de Hong Kong</h1>
-        <div class="location-sub">📍 Central, Hong Kong (Cotações HKD ao Vivo)</div>
-        <div id="exchange-box"><p style="color: rgba(255,255,255,0.7); padding: 20px;">Buscando cotações em tempo real...</p></div>
+
+        <div class="adsense-slot" id="adsenseSlotHub" aria-label="Espaço publicitário"></div>
 
         <article class="editorial-section">
             <h2>Panorama do Dólar de Hong Kong (HKD) e do Mercado Cambial</h2>
@@ -127,22 +187,33 @@
             </div>
         </article>
 
+        <nav class="related-hubs" aria-label="Mercados e câmbio relacionados">
+            <h3>🌐 Mercados e Câmbio Relacionados</h3>
+            <div class="related-links">
+                <a href="https://globalmetis.com/pt/cambio/tokyo.html">Cotação do Iene (USD/JPY) - Tóquio</a>
+                <a href="https://globalmetis.com/pt/cambio/singapore.html">Cotação do Dólar de Singapura (SGD)</a>
+                <a href="https://globalmetis.com/pt/cambio/newyork.html">Cotação do Dólar (USD) - Nova York</a>
+                <a href="https://globalmetis.com/pt/cambio/frankfurt.html">Cotação do Euro (EUR) - Frankfurt</a>
+                <a href="https://globalmetis.com/pt/cambio/saopaulo.html">Cotação do Real (BRL) - São Paulo</a>
+            </div>
+        </nav>
+
         <div class="cta-box">
             <p>Explore previsão do tempo global, hubs financeiros e inteligência multiativos.</p>
-            <a href="../index.html" class="btn-home">Abrir Portal Global Metis 🚀</a>
+            <a href="https://globalmetis.com/pt/" class="btn-home">Abrir Portal Global Metis 🚀</a>
         </div>
-    </div>
+    </main>
 
     <footer>
         <div class="footer-links">
-            <a onclick="abrirModal('about')">Sobre</a>
-            <a onclick="abrirModal('privacy')">Política de Privacidade</a>
-            <a onclick="abrirModal('cookies')">Política de Cookies</a>
-            <a onclick="abrirModal('terms')">Termos de Uso</a>
-            <a onclick="abrirModal('disclaimer')">Aviso Legal</a>
+            <a href="#infoModal" onclick="event.preventDefault(); abrirModal('about')">Sobre</a>
+            <a href="#infoModal" onclick="event.preventDefault(); abrirModal('privacy')">Política de Privacidade</a>
+            <a href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">Política de Cookies</a>
+            <a href="#infoModal" onclick="event.preventDefault(); abrirModal('terms')">Termos de Uso</a>
+            <a href="#infoModal" onclick="event.preventDefault(); abrirModal('disclaimer')">Aviso Legal</a>
         </div>
         <div class="footer-cookie-notice">
-            🍪 <b>Aviso de Cookies:</b> Este portal utiliza cookies para personalizar previsões e anúncios em conformidade com GDPR e LGPD. Veja nossa <a onclick="abrirModal('cookies')">Política de Cookies</a> ou <a onclick="reabrirBannerCookies()">Gerenciar Preferências</a>.
+            🍪 <b>Aviso de Cookies:</b> Este portal utiliza cookies para personalizar previsões e anúncios em conformidade com GDPR e LGPD. Veja nossa <a href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">Política de Cookies</a> ou <a href="#cookieBanner" onclick="event.preventDefault(); reabrirBannerCookies()">Gerenciar Preferências</a>.
         </div>
         <p>&copy; 2026 Global Weather &amp; Markets. Todos os direitos reservados.</p>
     </footer>
@@ -162,7 +233,7 @@
     <div id="cookieBanner">
         <div class="cookie-text-group">
             <div class="cookie-header-title">🍪 Valorizamos a Sua Privacidade e Transparência</div>
-            <p>Utilizamos cookies e dados de geolocalização para personalizar previsões, ajustar fusos horários locais e exibir anúncios relevantes em conformidade com GDPR e LGPD. Leia nossa <a onclick="abrirModal('cookies')">Política de Cookies</a>.</p>
+            <p>Utilizamos cookies e dados de geolocalização para personalizar previsões, ajustar fusos horários locais e exibir anúncios relevantes em conformidade com GDPR e LGPD. Leia nossa <a href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">Política de Cookies</a>.</p>
         </div>
         <div class="cookie-actions">
             <button class="btn-reject" onclick="salvarPreferenciaCookies('essential')">Apenas Essenciais</button>
@@ -224,6 +295,41 @@
             document.getElementById('cookieBanner').style.display = 'none';
         }
 
+        function atualizarStatusFXHongKong() {
+            const badge = document.getElementById('fxStatusBadge');
+            if (!badge) return;
+            try {
+                const now = new Date();
+                const weekday = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Hong_Kong', weekday: 'short' }).format(now);
+                const parts = new Intl.DateTimeFormat('en-GB', {
+                    timeZone: 'Asia/Hong_Kong',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: false
+                }).formatToParts(now);
+                const hour = parseInt(parts.find(p => p.type === 'hour')?.value || '0', 10);
+                const minute = parseInt(parts.find(p => p.type === 'minute')?.value || '0', 10);
+                const totalMinutes = hour * 60 + minute;
+
+                const isWeekday = !['Sat', 'Sun'].includes(weekday);
+                const isActive = isWeekday && totalMinutes >= (8 * 60) && totalMinutes < (18 * 60);
+
+                if (isActive) {
+                    badge.className = 'market-status';
+                    badge.textContent = '🟢 Sessão FX de Hong Kong Ativa';
+                } else {
+                    badge.className = 'market-status closed';
+                    badge.textContent = '🔴 Sessão FX de Hong Kong Fora do Horário Principal';
+                }
+            } catch (e) {
+                badge.className = 'market-status';
+                badge.textContent = '🕒 Câmbio em Hong Kong (HKD)';
+            }
+        }
+
+        atualizarStatusFXHongKong();
+        setInterval(atualizarStatusFXHongKong, 60000);
+
         async function fetchRates() {
             const box = document.getElementById('exchange-box');
             try {
@@ -232,7 +338,7 @@
                 const data = await res.json();
                 box.innerHTML = `
                     <div class="rate-display">Base: 1.00 HKD</div>
-                    <div class="condition">Taxas de Câmbio Interbancárias ao Vivo</div>
+                    <div class="condition">Taxas de Câmbio Interbancárias em Tempo Real</div>
                     <div class="details-grid">
                         <div class="detail-card"><span>Dólar Americano (USD)</span><strong>$${data.rates.USD.toFixed(4)}</strong></div>
                         <div class="detail-card"><span>Euro (EUR)</span><strong>€${data.rates.EUR.toFixed(4)}</strong></div>
