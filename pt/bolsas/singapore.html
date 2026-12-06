@@ -55,7 +55,7 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body { background: linear-gradient(135deg, #0b192c, #1e3e62); color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px 20px 95px 20px; }
-        .container { width: 100%; max-width: 600px; background: rgba(11, 25, 44, 0.6); backdrop-filter: blur(15px); border-radius: 24px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); margin-top: 20px; text-align: center; }
+        .container { width: 100%; max-width: 600px; background: rgba(11, 25, 44, 0.85); border-radius: 24px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); margin-top: 20px; text-align: center; }
         .header-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 14px; gap: 10px; flex-wrap: wrap; }
         .header-nav a { color: #74c0fc; text-decoration: none; font-weight: 600; }
         .header-nav a:hover { text-decoration: underline; }
@@ -69,7 +69,6 @@
         .detail-card .index-sub { color: rgba(255,255,255,0.6); font-size: 12px; margin-top: 2px; }
         .detail-card .index-value { text-align: right; }
         .detail-card .index-price { font-size: 16px; font-weight: bold; color: #51cf66; display: block; }
-        .adsense-slot { margin: 20px 0; min-height: 60px; background: rgba(255,255,255,0.02); border-radius: 14px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
         .editorial-section { margin-top: 24px; text-align: left; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 22px; line-height: 1.7; font-size: 14px; color: rgba(255,255,255,0.88); }
         .editorial-section h2 { font-size: 18px; color: #74c0fc; margin-bottom: 12px; font-weight: 600; }
         .editorial-section h3 { font-size: 15px; color: #fff; margin: 16px 0 6px; font-weight: 600; }
@@ -97,7 +96,7 @@
         .footer-cookie-notice a { color: #74c0fc; text-decoration: underline; cursor: pointer; font-weight: 600; }
 
         /* Janela Modal Profissional */
-        #infoModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); z-index: 10000; justify-content: center; align-items: center; padding: 15px; }
+        #infoModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); z-index: 10000; justify-content: center; align-items: center; padding: 15px; }
         .modal-content { background: #0f172a; border: 1px solid rgba(255,255,255,0.18); width: 100%; max-width: 760px; border-radius: 24px; padding: 32px; box-shadow: 0 25px 50px rgba(0,0,0,0.8); max-height: 85vh; overflow-y: auto; text-align: left; }
         .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 15px; position: sticky; top: -32px; background: #0f172a; z-index: 2; }
         .modal-header h3 { font-size: 22px; color: #4dabf7; font-weight: 700; }
@@ -111,7 +110,7 @@
         .btn-reopen-cookie { margin-top: 15px; padding: 12px 20px; border-radius: 12px; border: none; background: #4dabf7; color: #0b192c; font-weight: bold; font-size: 14px; cursor: pointer; }
 
         /* Banner de Cookies */
-        #cookieBanner { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); width: calc(100% - 30px); max-width: 1080px; background: rgba(15, 23, 42, 0.98); backdrop-filter: blur(14px); color: #fff; padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; z-index: 9999; border-radius: 20px; border: 1px solid rgba(116, 192, 252, 0.35); box-shadow: 0 15px 40px rgba(0,0,0,0.75); }
+        #cookieBanner { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); width: calc(100% - 30px); max-width: 1080px; background: rgba(15, 23, 42, 0.98); color: #fff; padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; z-index: 9999; border-radius: 20px; border: 1px solid rgba(116, 192, 252, 0.35); box-shadow: 0 15px 40px rgba(0,0,0,0.75); }
         .cookie-header-title { font-size: 15px; font-weight: 700; color: #74c0fc; display: flex; align-items: center; gap: 8px; }
         #cookieBanner p { font-size: 13px; color: rgba(255,255,255,0.88); line-height: 1.5; }
         #cookieBanner a { color: #74c0fc; text-decoration: underline; cursor: pointer; font-weight: 600; }
@@ -158,8 +157,6 @@
                 </div>
             </div>
         </div>
-
-        <div class="adsense-slot" id="adsenseSlotHub" aria-label="Espaço publicitário"></div>
 
         <article class="editorial-section">
             <h2>Panorama da Bolsa de Singapura (SGX) e do Mercado do Sudeste Asiático</h2>
@@ -218,24 +215,24 @@
 
     <footer>
         <div class="footer-links">
-            <a href="#infoModal" onclick="event.preventDefault(); abrirModal('about')">Sobre</a>
-            <a href="#infoModal" onclick="event.preventDefault(); abrirModal('privacy')">Política de Privacidade</a>
-            <a href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">Política de Cookies</a>
-            <a href="#infoModal" onclick="event.preventDefault(); abrirModal('terms')">Termos de Uso</a>
-            <a href="#infoModal" onclick="event.preventDefault(); abrirModal('disclaimer')">Aviso Legal</a>
+            <a href="https://globalmetis.com/pt/#sobre" onclick="abrirModal('about'); return false;">Sobre</a>
+            <a href="https://globalmetis.com/pt/privacidade.html" onclick="abrirModal('privacy'); return false;">Política de Privacidade</a>
+            <a href="https://globalmetis.com/pt/cookies.html" onclick="abrirModal('cookies'); return false;">Política de Cookies</a>
+            <a href="https://globalmetis.com/pt/termos.html" onclick="abrirModal('terms'); return false;">Termos de Uso</a>
+            <a href="https://globalmetis.com/pt/aviso-legal.html" onclick="abrirModal('disclaimer'); return false;">Aviso Legal</a>
         </div>
         <div class="footer-cookie-notice">
-            🍪 <b>Aviso de Cookies:</b> Este portal utiliza cookies para personalizar previsões e anúncios em conformidade com GDPR e LGPD. Veja nossa <a href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">Política de Cookies</a> ou <a href="#cookieBanner" onclick="event.preventDefault(); reabrirBannerCookies()">Gerenciar Preferências</a>.
+            🍪 <b>Aviso de Cookies:</b> Este portal utiliza cookies para personalizar previsões e anúncios em conformidade com GDPR e LGPD. Veja nossa <a href="https://globalmetis.com/pt/cookies.html" onclick="abrirModal('cookies'); return false;">Política de Cookies</a> ou <a href="https://globalmetis.com/pt/cookies.html#preferencias" onclick="reabrirBannerCookies(); return false;">Gerenciar Preferências</a>.
         </div>
         <p>&copy; 2026 Global Weather &amp; Markets. Todos os direitos reservados.</p>
     </footer>
 
     <!-- Janela Modal Dinâmica -->
-    <div id="infoModal">
+    <div id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-content">
             <div class="modal-header">
                 <h3 id="modalTitle">Informações</h3>
-                <button class="modal-close" onclick="fecharModal()">&times;</button>
+                <button type="button" class="modal-close" onclick="fecharModal()" aria-label="Fechar janela">&times;</button>
             </div>
             <div class="modal-body" id="modalBody"></div>
         </div>
@@ -245,107 +242,122 @@
     <div id="cookieBanner">
         <div class="cookie-text-group">
             <div class="cookie-header-title">🍪 Valorizamos a Sua Privacidade e Transparência</div>
-            <p>Utilizamos cookies e dados de geolocalização para personalizar previsões, ajustar fusos horários locais e exibir anúncios relevantes em conformidade com GDPR e LGPD. Leia nossa <a href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">Política de Cookies</a>.</p>
+            <p>Utilizamos cookies e dados de geolocalização para personalizar previsões, ajustar fusos horários locais e exibir anúncios relevantes em conformidade com GDPR e LGPD. Leia nossa <a href="https://globalmetis.com/pt/cookies.html" onclick="abrirModal('cookies'); return false;">Política de Cookies</a>.</p>
         </div>
         <div class="cookie-actions">
-            <button class="btn-reject" onclick="salvarPreferenciaCookies('essential')">Apenas Essenciais</button>
-            <button class="btn-accept" onclick="salvarPreferenciaCookies('all')">Aceitar Todos</button>
+            <button type="button" class="btn-reject" onclick="salvarPreferenciaCookies('essential')">Apenas Essenciais</button>
+            <button type="button" class="btn-accept" onclick="salvarPreferenciaCookies('all')">Aceitar Todos</button>
         </div>
     </div>
 
     <script>
-        const MODALS_PT = {
-            about: {
-                title: "Sobre o Global Weather & Markets Intelligence",
-                content: `<p><b>Global Weather & Market Intelligence (globalmetis.com)</b> é uma plataforma digital independente dedicada a fornecer previsões meteorológicas em tempo real e inteligência de mercados financeiros em escala global.</p><h4>Nossa Missão Técnica</h4><p>Utilizamos processamento de dados para exibir métricas ambientais e econômicas de forma rápida e clara. Nossa arquitetura prioriza o acesso mobile, com desempenho fluido, baixa latência e navegação limpa em diferentes dispositivos.</p><h4>Fontes Oficiais de Dados e Padrões Abertos</h4><ul><li><b>Modelos Meteorológicos:</b> Integração direta com previsões numéricas atmosféricas fornecidas pelo <i>Instituto Meteorológico da Noruega (MET Norway)</i> sob a licença Creative Commons Attribution 4.0 International (CC BY 4.0).</li><li><b>Cotações e Mercados Financeiros:</b> Feeds de taxas de câmbio e indicadores de mercado acompanhados ao longo das sessões globais.</li></ul><h4>Acessibilidade Global e Conformidade</h4><p>Projetado para um público internacional, o Global Metis adapta fusos horários, coordenadas e idiomas enquanto segue diretrizes internacionais de privacidade e transparência.</p>`
-            },
-            cookies: {
-                title: "Política de Cookies e Tecnologias de Rastreamento",
-                content: `<p>Esta Política de Cookies explica como o <b>globalmetis.com</b> ("nós" ou "nosso") utiliza cookies e tecnologias semelhantes quando você visita nosso portal web e Progressive Web Application (PWA).</p><h4>1. O Que São Cookies?</h4><p>Cookies são pequenos arquivos de texto armazenados no seu dispositivo pelo navegador. Eles ajudam o site a funcionar com eficiência, melhorar a experiência de uso e gerar relatórios de funcionamento.</p><h4>2. Categorias de Cookies que Utilizamos</h4><ul><li><b>Cookies Essenciais:</b> Necessários para funções básicas, segurança, manutenção de sessão e registro das suas preferências de consentimento.</li><li><b>Cookies de Funcionalidade:</b> Utilizados para lembrar suas cidades favoritas salvas (via LocalStorage) e ajustes regionais.</li><li><b>Cookies de Publicidade e Análise de Terceiros:</b> Trabalhamos com redes de anúncios, incluindo o Google AdSense, que utilizam cookies (como o cookie DART) para exibir anúncios com base nas suas visitas a este e a outros sites na internet.</li></ul><h4>3. Como Gerenciar Suas Preferências</h4><p>Você pode gerenciar ou bloquear cookies nas configurações do seu navegador. Você também pode alterar seu consentimento a qualquer momento pelo botão abaixo.</p><button class="btn-reopen-cookie" onclick="fecharModal(); reabrirBannerCookies();">⚙️ Gerenciar Preferências de Cookies</button>`
-            },
-            privacy: {
-                title: "Política de Privacidade (Conformidade GDPR, LGPD e AdSense)",
-                content: `<p><b>Data de Vigência:</b> Novembro de 2026<br><b>Plataforma:</b> globalmetis.com<br><b>E-mail de Contato:</b> globalmetis.contato@gmail.com</p><h4>1. Compromisso com a Privacidade</h4><p>O Global Metis respeita a sua privacidade e busca proteger dados pessoais em conformidade com o Regulamento Geral sobre a Proteção de Dados (GDPR), a Lei Geral de Proteção de Dados (LGPD) e os requisitos de editores do Google AdSense.</p><h4>2. Informações que Coletamos</h4><ul><li><b>Geolocalização em Tempo Real:</b> Processamos coordenadas do navegador ou estimativas por IP apenas em tempo real para exibir a previsão local. Não mantemos registros permanentes da sua localização física exata em banco de dados.</li><li><b>Dados em Armazenamento Local:</b> Cidades favoritas escolhidas por você e escolhas de consentimento ficam salvas localmente no navegador via LocalStorage.</li><li><b>Dados de Log e Desempenho:</b> Registros padrão de acesso, tipo de navegador e horários podem ser processados para segurança e estabilidade do serviço.</li></ul><h4>3. Publicidade de Terceiros (Google AdSense)</h4><p>Utilizamos parceiros de publicidade, incluindo o Google, para veicular anúncios no site. O Google utiliza cookies para exibir anúncios com base em visitas anteriores. Você pode gerenciar preferências de anúncios nas Configurações de Anúncios do Google.</p><h4>4. Contato</h4><p>Para dúvidas sobre privacidade, solicitações de dados ou conformidade, entre em contato pelo e-mail: <b>globalmetis.contato@gmail.com</b>.</p>`
-            },
-            terms: {
-                title: "Termos de Uso e Acordo da Plataforma",
-                content: `<p><b>Data de Vigência:</b> Novembro de 2026<br><b>Plataforma:</b> globalmetis.com</p><h4>1. Aceitação dos Termos</h4><p>Ao acessar e utilizar o <b>globalmetis.com</b>, você concorda em cumprir estes Termos de Uso. Caso não concorde com algum ponto, pedimos que não utilize a plataforma.</p><h4>2. Propriedade Intelectual e Licenciamento de Dados</h4><p>Os dados meteorológicos são integrados sob licença Creative Commons Attribution 4.0 International (CC BY 4.0) fornecida pelo Instituto Meteorológico da Noruega (MET Norway). Feeds financeiros e elementos de interface pertencem ao Global Metis.</p><h4>3. Limitação de Responsabilidade</h4><p>O Global Metis disponibiliza informações em tempo real apenas para fins informativos e educativos. Não garantimos disponibilidade ininterrupta de dados externos nem nos responsabilizamos por decisões financeiras tomadas com base nas simulações ou cotações exibidas.</p>`
-            },
-            disclaimer: {
-                title: "Aviso Legal e Isenção de Responsabilidade Financeira",
-                content: `<p><b>Última atualização:</b> Novembro de 2026<br><b>Plataforma:</b> globalmetis.com</p><h4>1. Finalidade Exclusivamente Informativa e Educativa</h4><p>Todos os indicadores de mercados financeiros, taxas de câmbio, status de sessões de bolsas, calculadoras financeiras (juros compostos e financiamentos), guias editoriais e previsões meteorológicas exibidos no <b>globalmetis.com</b> são fornecidos unicamente para fins informativos e educativos.</p><h4>2. Ausência de Aconselhamento Financeiro, de Investimento, Jurídico ou Fiscal</h4><p>Nada do que é publicado neste portal constitui — ou deve ser interpretado como — aconselhamento financeiro, recomendação de investimento, oferta, solicitação ou consultoria jurídica ou fiscal. As calculadoras e conversores geram simulações ilustrativas com base nos parâmetros inseridos e em fontes de referência, podendo diferir de spreads bancários reais, taxas, tarifas, impostos ou preços de execução.</p><h4>3. Sem Garantia de Precisão em Tempo Real</h4><p>Embora busquemos manter as informações claras e atualizadas, fontes financeiras de terceiros e modelos meteorológicos podem apresentar atrasos, diferenças de arredondamento ou indisponibilidades temporárias. Recomendamos verificar os dados de forma independente e consultar um profissional devidamente habilitado antes de tomar decisões financeiras, de investimento ou de negócios.</p><h4>4. Responsabilidade do Usuário e Fontes de Terceiros</h4><p>Qualquer decisão financeira, operacional ou de investimento tomada com base no conteúdo deste site é de responsabilidade exclusiva do usuário. Os dados meteorológicos são fornecidos pelo <i>Instituto Meteorológico da Noruega (MET Norway)</i> sob licença CC BY 4.0, e as cotações provêm de provedores externos sem garantia de disponibilidade contínua.</p>`
-            }
-        };
-
-        function abrirModal(tipo) {
-            const modalData = MODALS_PT[tipo];
-            if (!modalData) return;
-            document.getElementById('modalTitle').innerText = modalData.title;
-            document.getElementById('modalBody').innerHTML = modalData.content;
-            document.getElementById('infoModal').style.display = 'flex';
-        }
-
-        function fecharModal() {
-            document.getElementById('infoModal').style.display = 'none';
-        }
-
-        window.addEventListener('click', function(event) {
-            const modal = document.getElementById('infoModal');
-            if (event.target === modal) modal.style.display = 'none';
-        });
-
-        function salvarPreferenciaCookies(nivel) {
-            document.getElementById('cookieBanner').style.display = 'none';
-            localStorage.setItem('cookieConsent', nivel);
-        }
-
-        function reabrirBannerCookies() {
-            document.getElementById('cookieBanner').style.display = 'flex';
-        }
-
-        if (localStorage.getItem('cookieConsent')) {
-            document.getElementById('cookieBanner').style.display = 'none';
-        }
-
-        function atualizarStatusSingapura() {
-            const badge = document.getElementById('marketStatusBadge');
-            if (!badge) return;
-            try {
-                const now = new Date();
-                const weekday = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Singapore', weekday: 'short' }).format(now);
-                const parts = new Intl.DateTimeFormat('en-GB', {
-                    timeZone: 'Asia/Singapore',
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    hour12: false
-                }).formatToParts(now);
-                const hour = parseInt(parts.find(p => p.type === 'hour')?.value || '0', 10);
-                const minute = parseInt(parts.find(p => p.type === 'minute')?.value || '0', 10);
-                const totalMinutes = hour * 60 + minute;
-
-                const isWeekday = !['Sat', 'Sun'].includes(weekday);
-                const isOpen = isWeekday && totalMinutes >= (9 * 60) && totalMinutes < (17 * 60);
-
-                if (isOpen) {
-                    badge.className = 'market-status';
-                    badge.textContent = '🟢 Pregão SGX / Singapura Aberto';
-                } else {
-                    badge.className = 'market-status closed';
-                    badge.textContent = '🔴 Pregão SGX / Singapura Fechado';
+        (function() {
+            const MODALS_PT = {
+                about: {
+                    title: "Sobre o Global Weather & Markets Intelligence",
+                    content: `<p><b>Global Weather & Market Intelligence (globalmetis.com)</b> é uma plataforma digital independente dedicada a fornecer previsões meteorológicas em tempo real e inteligência de mercados financeiros em escala global.</p><h4>Nossa Missão Técnica</h4><p>Utilizamos processamento de dados para exibir métricas ambientais e econômicas de forma rápida e clara. Nossa arquitetura prioriza o acesso mobile, com desempenho fluido, baixa latência e navegação limpa em diferentes dispositivos.</p><h4>Fontes Oficiais de Dados e Padrões Abertos</h4><ul><li><b>Modelos Meteorológicos:</b> Integração direta com previsões numéricas atmosféricas fornecidas pelo <i>Instituto Meteorológico da Noruega (MET Norway)</i> sob a licença Creative Commons Attribution 4.0 International (CC BY 4.0).</li><li><b>Cotações e Mercados Financeiros:</b> Feeds de taxas de câmbio e indicadores de mercado acompanhados ao longo das sessões globais.</li></ul><h4>Acessibilidade Global e Conformidade</h4><p>Projetado para um público internacional, o Global Metis adapta fusos horários, coordenadas e idiomas enquanto segue diretrizes internacionais de privacidade e transparência.</p>`
+                },
+                cookies: {
+                    title: "Política de Cookies e Tecnologias de Rastreamento",
+                    content: `<p>Esta Política de Cookies explica como o <b>globalmetis.com</b> ("nós" ou "nosso") utiliza cookies e tecnologias semelhantes quando você visita nosso portal web e Progressive Web Application (PWA).</p><h4>1. O Que São Cookies?</h4><p>Cookies são pequenos arquivos de texto armazenados no seu dispositivo pelo navegador. Eles ajudam o site a funcionar com eficiência, melhorar a experiência de uso e gerar relatórios de funcionamento.</p><h4>2. Categorias de Cookies que Utilizamos</h4><ul><li><b>Cookies Essenciais:</b> Necessários para funções básicas, segurança, manutenção de sessão e registro das suas preferências de consentimento.</li><li><b>Cookies de Funcionalidade:</b> Utilizados para lembrar suas cidades favoritas salvas (via LocalStorage) e ajustes regionais.</li><li><b>Cookies de Publicidade e Análise de Terceiros:</b> Trabalhamos com redes de anúncios, incluindo o Google AdSense, que utilizam cookies (como o cookie DART) para exibir anúncios com base nas suas visitas a este e a outros sites na internet.</li></ul><h4>3. Como Gerenciar Suas Preferências</h4><p>Você pode gerenciar ou bloquear cookies nas configurações do seu navegador. Você também pode alterar seu consentimento a qualquer momento pelo botão abaixo.</p><button type="button" class="btn-reopen-cookie" onclick="fecharModal(); reabrirBannerCookies();">⚙️ Gerenciar Preferências de Cookies</button>`
+                },
+                privacy: {
+                    title: "Política de Privacidade (Conformidade GDPR, LGPD e AdSense)",
+                    content: `<p><b>Data de Vigência:</b> Novembro de 2026<br><b>Plataforma:</b> globalmetis.com<br><b>E-mail de Contato:</b> globalmetis.contato@gmail.com</p><h4>1. Compromisso com a Privacidade</h4><p>O Global Metis respeita a sua privacidade e busca proteger dados pessoais em conformidade com o Regulamento Geral sobre a Proteção de Dados (GDPR), a Lei Geral de Proteção de Dados (LGPD) e os requisitos de editores do Google AdSense.</p><h4>2. Informações que Coletamos</h4><ul><li><b>Geolocalização em Tempo Real:</b> Processamos coordenadas do navegador ou estimativas por IP apenas em tempo real para exibir a previsão local. Não mantemos registros permanentes da sua localização física exata em banco de dados.</li><li><b>Dados em Armazenamento Local:</b> Cidades favoritas escolhidas por você e escolhas de consentimento ficam salvas localmente no navegador via LocalStorage.</li><li><b>Dados de Log e Desempenho:</b> Registros padrão de acesso, tipo de navegador e horários podem ser processados para segurança e estabilidade do serviço.</li></ul><h4>3. Publicidade de Terceiros (Google AdSense)</h4><p>Utilizamos parceiros de publicidade, incluindo o Google, para veicular anúncios no site. O Google utiliza cookies para exibir anúncios com base em visitas anteriores. Você pode gerenciar preferências de anúncios nas Configurações de Anúncios do Google.</p><h4>4. Contato</h4><p>Para dúvidas sobre privacidade, solicitações de dados ou conformidade, entre em contato pelo e-mail: <b>globalmetis.contato@gmail.com</b>.</p>`
+                },
+                terms: {
+                    title: "Termos de Uso e Acordo da Plataforma",
+                    content: `<p><b>Data de Vigência:</b> Novembro de 2026<br><b>Plataforma:</b> globalmetis.com</p><h4>1. Aceitação dos Termos</h4><p>Ao acessar e utilizar o <b>globalmetis.com</b>, você concorda em cumprir estes Termos de Uso. Caso não concorde com algum ponto, pedimos que não utilize a plataforma.</p><h4>2. Propriedade Intelectual e Licenciamento de Dados</h4><p>Os dados meteorológicos são integrados sob licença Creative Commons Attribution 4.0 International (CC BY 4.0) fornecida pelo Instituto Meteorológico da Noruega (MET Norway). Feeds financeiros e elementos de interface pertencem ao Global Metis.</p><h4>3. Limitação de Responsabilidade</h4><p>O Global Metis disponibiliza informações em tempo real apenas para fins informativos e educativos. Não garantimos disponibilidade ininterrupta de dados externos nem nos responsabilizamos por decisões financeiras tomadas com base nas simulações ou cotações exibidas.</p>`
+                },
+                disclaimer: {
+                    title: "Aviso Legal e Isenção de Responsabilidade Financeira",
+                    content: `<p><b>Última atualização:</b> Novembro de 2026<br><b>Plataforma:</b> globalmetis.com</p><h4>1. Finalidade Exclusivamente Informativa e Educativa</h4><p>Todos os indicadores de mercados financeiros, taxas de câmbio, status de sessões de bolsas, calculadoras financeiras (juros compostos e financiamentos), guias editoriais e previsões meteorológicas exibidos no <b>globalmetis.com</b> são fornecidos unicamente para fins informativos e educativos.</p><h4>2. Ausência de Aconselhamento Financeiro, de Investimento, Jurídico ou Fiscal</h4><p>Nada do que é publicado neste portal constitui — ou deve ser interpretado como — aconselhamento financeiro, recomendação de investimento, oferta, solicitação ou consultoria jurídica ou fiscal. As calculadoras e conversores geram simulações ilustrativas com base nos parâmetros inseridos e em fontes de referência, podendo diferir de spreads bancários reais, taxas, tarifas, impostos ou preços de execução.</p><h4>3. Sem Garantia de Precisão em Tempo Real</h4><p>Embora busquemos manter as informações claras e atualizadas, fontes financeiras de terceiros e modelos meteorológicos podem apresentar atrasos, diferenças de arredondamento ou indisponibilidades temporárias. Recomendamos verificar os dados de forma independente e consultar um profissional devidamente habilitado antes de tomar decisões financeiras, de investimento ou de negócios.</p><h4>4. Responsabilidade do Usuário e Fontes de Terceiros</h4><p>Qualquer decisão financeira, operacional ou de investimento tomada com base no conteúdo deste site é de responsabilidade exclusiva do usuário. Os dados meteorológicos são fornecidos pelo <i>Instituto Meteorológico da Noruega (MET Norway)</i> sob licença CC BY 4.0, e as cotações provêm de provedores externos sem garantia de disponibilidade contínua.</p>`
                 }
-            } catch (e) {
-                badge.className = 'market-status';
-                badge.textContent = '🕒 Bolsa de Singapura (SGX)';
+            };
+
+            window.abrirModal = function(tipo) {
+                const modalData = MODALS_PT[tipo];
+                const modal = document.getElementById('infoModal');
+                const titleEl = document.getElementById('modalTitle');
+                const bodyEl = document.getElementById('modalBody');
+                if (!modalData || !modal || !titleEl || !bodyEl) return;
+                titleEl.textContent = modalData.title;
+                bodyEl.innerHTML = modalData.content;
+                modal.style.display = 'flex';
+            };
+
+            window.fecharModal = function() {
+                const modal = document.getElementById('infoModal');
+                if (modal) modal.style.display = 'none';
+            };
+
+            window.addEventListener('click', function(event) {
+                const modal = document.getElementById('infoModal');
+                if (modal && event.target === modal) modal.style.display = 'none';
+            });
+
+            window.salvarPreferenciaCookies = function(nivel) {
+                const banner = document.getElementById('cookieBanner');
+                if (banner) banner.style.display = 'none';
+                try {
+                    localStorage.setItem('cookieConsent', nivel);
+                } catch (e) {}
+            };
+
+            window.reabrirBannerCookies = function() {
+                const banner = document.getElementById('cookieBanner');
+                if (banner) banner.style.display = 'flex';
+            };
+
+            try {
+                if (localStorage.getItem('cookieConsent')) {
+                    const banner = document.getElementById('cookieBanner');
+                    if (banner) banner.style.display = 'none';
+                }
+            } catch (e) {}
+
+            function atualizarStatusSingapura() {
+                const badge = document.getElementById('marketStatusBadge');
+                if (!badge) return;
+                try {
+                    const now = new Date();
+                    const weekday = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Singapore', weekday: 'short' }).format(now);
+                    const parts = new Intl.DateTimeFormat('en-GB', {
+                        timeZone: 'Asia/Singapore',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        hour12: false
+                    }).formatToParts(now);
+                    const hour = parseInt(parts.find(p => p.type === 'hour')?.value || '0', 10);
+                    const minute = parseInt(parts.find(p => p.type === 'minute')?.value || '0', 10);
+                    const totalMinutes = hour * 60 + minute;
+
+                    const isWeekday = !['Sat', 'Sun'].includes(weekday);
+                    const isOpen = isWeekday && totalMinutes >= (9 * 60) && totalMinutes < (17 * 60);
+
+                    if (isOpen) {
+                        badge.className = 'market-status';
+                        badge.textContent = '🟢 Pregão SGX / Singapura Aberto';
+                    } else {
+                        badge.className = 'market-status closed';
+                        badge.textContent = '🔴 Pregão SGX / Singapura Fechado';
+                    }
+                } catch (e) {
+                    badge.className = 'market-status';
+                    badge.textContent = '🕒 Bolsa de Singapura (SGX)';
+                }
             }
-        }
 
-        atualizarStatusSingapura();
-        setInterval(atualizarStatusSingapura, 60000);
+            atualizarStatusSingapura();
+            setInterval(atualizarStatusSingapura, 60000);
 
-        setTimeout(() => {
-            document.getElementById('sti-val').innerText = '3,728.40 (+0.36%)';
-            document.getElementById('sgx-val').innerText = '1,412.60 (+0.29%)';
-        }, 600);
+            setTimeout(() => {
+                const stiEl = document.getElementById('sti-val');
+                const sgxEl = document.getElementById('sgx-val');
+                if (stiEl) stiEl.innerText = '3,728.40 (+0.36%)';
+                if (sgxEl) sgxEl.innerText = '1,412.60 (+0.29%)';
+            }, 600);
+        })();
     </script>
 </body>
 </html>
