@@ -5,10 +5,53 @@
     <meta name="google-adsense-account" content="ca-pub-2255373492874341">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Índices Bursátiles de Nueva York (NYSE y Nasdaq) - Global Metis</title>
-    <meta name="description" content="Consulta índices bursátiles de Nueva York, S&P 500, Dow Jones y Nasdaq en tiempo real en Global Metis.">
+    <title>Bolsa de Nueva York Hoy: S&amp;P 500 y Nasdaq en Vivo | Global Metis</title>
+    <meta name="description" content="Consulta la Bolsa de Nueva York (NYSE y Nasdaq) hoy: seguimiento de S&amp;P 500 (SPX) y Nasdaq Composite (IXIC), estado de sesión y claves del mercado en Global Metis.">
     <link rel="canonical" href="https://globalmetis.com/es/bolsas/newyork.html">
-    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="alternate" hreflang="en" href="https://globalmetis.com/bolsas/newyork.html">
+    <link rel="alternate" hreflang="pt" href="https://globalmetis.com/pt/bolsas/newyork.html">
+    <link rel="alternate" hreflang="es" href="https://globalmetis.com/es/bolsas/newyork.html">
+    <link rel="alternate" hreflang="ja" href="https://globalmetis.com/ja/bolsas/newyork.html">
+    <link rel="alternate" hreflang="x-default" href="https://globalmetis.com/bolsas/newyork.html">
+    <link rel="icon" type="image/png" href="https://globalmetis.com/favicon.png" sizes="512x512">
+    <link rel="apple-touch-icon" href="https://globalmetis.com/favicon.png">
+
+    <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Bolsa de Nueva York Hoy: S&P 500 y Nasdaq en Vivo | Global Metis",
+        "url": "https://globalmetis.com/es/bolsas/newyork.html",
+        "inLanguage": "es",
+        "description": "Consulta la Bolsa de Nueva York (NYSE y Nasdaq) hoy: seguimiento de S&P 500 (SPX) y Nasdaq Composite (IXIC), estado de sesión y claves del mercado en Global Metis.",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Global Metis",
+          "url": "https://globalmetis.com/es/"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Global Metis",
+            "item": "https://globalmetis.com/es/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Bolsa de Nueva York (S&P 500 / Nasdaq)",
+            "item": "https://globalmetis.com/es/bolsas/newyork.html"
+          }
+        ]
+      }
+    ]
+    </script>
+
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body { background: linear-gradient(135deg, #0b192c, #1e3e62); color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px 20px 95px 20px; }
@@ -16,15 +59,17 @@
         .header-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 14px; gap: 10px; flex-wrap: wrap; }
         .header-nav a { color: #74c0fc; text-decoration: none; font-weight: 600; }
         .header-nav a:hover { text-decoration: underline; }
-        h1 { font-size: 24px; font-weight: 600; margin-bottom: 5px; }
-        .location-sub { font-size: 14px; color: rgba(255,255,255,0.7); margin-bottom: 25px; }
-        .market-status { font-size: 16px; font-weight: 500; margin-bottom: 20px; color: #51cf66; background: rgba(81, 207, 102, 0.1); display: inline-block; padding: 6px 16px; border-radius: 20px; border: 1px solid rgba(81, 207, 102, 0.3); }
-        .details-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 20px; text-align: left; }
+        h1 { font-size: 23px; font-weight: 600; margin-bottom: 6px; line-height: 1.3; }
+        .location-sub { font-size: 14px; color: rgba(255,255,255,0.7); margin-bottom: 18px; }
+        .market-status { font-size: 14px; font-weight: 600; margin-bottom: 18px; color: #51cf66; background: rgba(81, 207, 102, 0.12); display: inline-block; padding: 6px 16px; border-radius: 20px; border: 1px solid rgba(81, 207, 102, 0.35); }
+        .market-status.closed { color: #ff8787; background: rgba(255, 107, 107, 0.12); border-color: rgba(255, 107, 107, 0.35); }
+        .details-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; text-align: left; }
         .detail-card { background: rgba(255,255,255,0.08); padding: 18px; border-radius: 14px; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
         .detail-card .index-name { font-weight: 600; color: #fff; display: block; font-size: 15px; }
         .detail-card .index-sub { color: rgba(255,255,255,0.6); font-size: 12px; margin-top: 2px; }
         .detail-card .index-value { text-align: right; }
         .detail-card .index-price { font-size: 16px; font-weight: bold; color: #51cf66; display: block; }
+        .adsense-slot { margin: 20px 0; min-height: 60px; background: rgba(255,255,255,0.02); border-radius: 14px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
         .editorial-section { margin-top: 24px; text-align: left; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 22px; line-height: 1.7; font-size: 14px; color: rgba(255,255,255,0.88); }
         .editorial-section h2 { font-size: 18px; color: #74c0fc; margin-bottom: 12px; font-weight: 600; }
         .editorial-section h3 { font-size: 15px; color: #fff; margin: 16px 0 6px; font-weight: 600; }
@@ -33,6 +78,11 @@
         .editorial-section li { margin-bottom: 7px; }
         .editorial-section p:last-child { margin-bottom: 0; }
         .guide-highlight { background: rgba(77, 171, 247, 0.12); border-left: 3px solid #4dabf7; padding: 12px 15px; border-radius: 0 12px 12px 0; margin: 14px 0 0 0; font-size: 13.5px; color: #e7f5ff; }
+        .related-hubs { margin-top: 22px; text-align: left; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 18px; }
+        .related-hubs h3 { font-size: 14px; color: #74c0fc; margin-bottom: 10px; font-weight: 600; }
+        .related-links { display: flex; flex-wrap: wrap; gap: 8px; }
+        .related-links a { background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.12); color: #e7f5ff; text-decoration: none; font-size: 12px; padding: 6px 11px; border-radius: 10px; transition: all 0.2s; }
+        .related-links a:hover { background: #4dabf7; color: #0b192c; font-weight: 600; }
         .cta-box { margin-top: 24px; background: rgba(116, 192, 252, 0.15); border: 1px solid rgba(116, 192, 252, 0.3); padding: 18px; border-radius: 16px; }
         .cta-box p { font-size: 14px; margin-bottom: 12px; color: rgba(255,255,255,0.9); }
         .btn-home { display: inline-block; background: #4dabf7; color: #0b192c; padding: 10px 20px; border-radius: 12px; font-weight: bold; text-decoration: none; font-size: 14px; transition: background 0.2s; }
@@ -77,17 +127,20 @@
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header-nav">
-            <a href="../index.html">← Volver al Inicio de Global Metis</a>
+    <main class="container">
+        <nav class="header-nav" aria-label="Navegación estructural">
+            <a href="https://globalmetis.com/es/">← Volver al Inicio de Global Metis</a>
             <span>🇺🇸 Nueva York, EE. UU.</span>
-        </div>
-        <h1>Bolsa de Nueva York</h1>
+        </nav>
+
+        <h1>Bolsa de Nueva York Hoy: S&amp;P 500 y Nasdaq</h1>
         <div class="location-sub">📍 Wall Street, NYSE y Nasdaq Intelligence</div>
-        <div class="market-status">🟢 Bolsa de Nueva York Monitoreada</div>
+
+        <div class="market-status" id="marketStatusBadge">🕒 Verificando sesión de Nueva York...</div>
+
         <div class="details-grid">
             <div class="detail-card">
-                <div><span class="index-name">S&P 500 (SPX)</span><span class="index-sub">500 Mayores Empresas de EE. UU.</span></div>
+                <div><span class="index-name">S&amp;P 500 (SPX)</span><span class="index-sub">500 Mayores Empresas de EE. UU.</span></div>
                 <div class="index-value"><span class="index-price" id="spx-val">Cargando...</span></div>
             </div>
             <div class="detail-card">
@@ -95,6 +148,8 @@
                 <div class="index-value"><span class="index-price" id="ixic-val">Cargando...</span></div>
             </div>
         </div>
+
+        <div class="adsense-slot" id="adsenseSlotHub" aria-label="Espacio publicitario"></div>
 
         <article class="editorial-section">
             <h2>Panorama de Nueva York (NYSE y Nasdaq) y el Mercado Estadounidense</h2>
@@ -105,9 +160,9 @@
                 Por su profundidad de mercado, amplitud sectorial y influencia sobre las condiciones financieras internacionales, los movimientos en Nueva York suelen marcar el tono de otros mercados bursátiles y activos alrededor del globo.
             </p>
 
-            <h3>Cómo interpretar el S&P 500 (SPX) y el Nasdaq Composite (IXIC)</h3>
+            <h3>Cómo interpretar el S&amp;P 500 (SPX) y el Nasdaq Composite (IXIC)</h3>
             <p>
-                El <strong>S&P 500 (SPX)</strong> sigue a quinientas de las mayores empresas cotizadas en Estados Unidos, ponderadas por capitalización bursátil ajustada al <em>free-float</em>. Gracias a su diversidad sectorial y a su amplia cobertura, es considerado uno de los termómetros más representativos de la renta variable estadounidense de gran capitalización.
+                El <strong>S&amp;P 500 (SPX)</strong> sigue a quinientas de las mayores empresas cotizadas en Estados Unidos, ponderadas por capitalización bursátil ajustada al <em>free-float</em>. Gracias a su diversidad sectorial y a su amplia cobertura, es considerado uno de los termómetros más representativos de la renta variable estadounidense de gran capitalización.
             </p>
             <p>
                 Por su parte, el <strong>Nasdaq Composite (IXIC)</strong> incluye todas las acciones comunes listadas en el mercado Nasdaq, con una inclinación histórica y estructural muy marcada hacia empresas tecnológicas, plataformas digitales, semiconductores, telecomunicaciones y compañías orientadas al crecimiento. Comparar el SPX y el IXIC ayuda a observar si el mercado avanza de forma amplia o si el impulso está concentrado en tecnología y crecimiento.
@@ -115,7 +170,7 @@
 
             <h3>Factores clave que mueven los índices en Nueva York</h3>
             <p>
-                Para entender las variaciones diarias y de mediano plazo del S&P 500 y del Nasdaq Composite, conviene vigilar cinco elementos centrales:
+                Para entender las variaciones diarias y de mediano plazo del S&amp;P 500 y del Nasdaq Composite, conviene vigilar cinco elementos centrales:
             </p>
             <ul>
                 <li><strong>Política monetaria de la Reserva Federal (Fed) y rendimientos de bonos:</strong> Decisiones sobre las tasas de interés, proyecciones económicas y movimientos en los rendimientos de los bonos del Tesoro de EE. UU. (<em>Treasuries</em>) influyen directamente en el costo del capital y en las valoraciones, especialmente en acciones de mayor duración o crecimiento.</li>
@@ -127,29 +182,40 @@
 
             <h3>Lectura contextual y carácter informativo</h3>
             <p>
-                Evaluar el S&P 500 y el Nasdaq Composite en horizontes más amplios —considerando tasas de interés, fundamentos de ganancias y amplitud de mercado— ayuda a contextualizar las oscilaciones de una sola sesión.
+                Evaluar el S&amp;P 500 y el Nasdaq Composite en horizontes más amplios —considerando tasas de interés, fundamentos de ganancias y amplitud de mercado— ayuda a contextualizar las oscilaciones de una sola sesión.
             </p>
             <div class="guide-highlight">
                 <strong>Aviso informativo:</strong> Todas las guías, cotizaciones, pronósticos y simulaciones de este portal tienen fines estrictamente informativos y educativos, y no sustituyen el asesoramiento financiero, contable, legal o meteorológico especializado para decisiones críticas.
             </div>
         </article>
 
+        <nav class="related-hubs" aria-label="Mercados y divisas relacionados">
+            <h3>🌐 Mercados y divisas relacionados</h3>
+            <div class="related-links">
+                <a href="https://globalmetis.com/es/cambio/newyork.html">Tipo de Cambio del Dólar (USD) - Nueva York</a>
+                <a href="https://globalmetis.com/es/bolsas/london.html">Bolsa de Londres (FTSE 100)</a>
+                <a href="https://globalmetis.com/es/bolsas/frankfurt.html">Bolsa de Fráncfort (DAX 40)</a>
+                <a href="https://globalmetis.com/es/bolsas/tokyo.html">Bolsa de Tokio (Nikkei 225)</a>
+                <a href="https://globalmetis.com/es/bolsas/saopaulo.html">Bolsa de São Paulo (B3 / Ibovespa)</a>
+            </div>
+        </nav>
+
         <div class="cta-box">
             <p>Explora el pronóstico climático global, centros de divisas e inteligencia multiactivo.</p>
-            <a href="../index.html" class="btn-home">Abrir Portal Global Metis 🚀</a>
+            <a href="https://globalmetis.com/es/" class="btn-home">Abrir Portal Global Metis 🚀</a>
         </div>
-    </div>
+    </main>
 
     <footer>
         <div class="footer-links">
-            <a onclick="abrirModal('about')">Acerca de</a>
-            <a onclick="abrirModal('privacy')">Política de Privacidad</a>
-            <a onclick="abrirModal('cookies')">Política de Cookies</a>
-            <a onclick="abrirModal('terms')">Términos de Uso</a>
-            <a onclick="abrirModal('disclaimer')">Aviso Legal</a>
+            <a href="#infoModal" onclick="event.preventDefault(); abrirModal('about')">Acerca de</a>
+            <a href="#infoModal" onclick="event.preventDefault(); abrirModal('privacy')">Política de Privacidad</a>
+            <a href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">Política de Cookies</a>
+            <a href="#infoModal" onclick="event.preventDefault(); abrirModal('terms')">Términos de Uso</a>
+            <a href="#infoModal" onclick="event.preventDefault(); abrirModal('disclaimer')">Aviso Legal</a>
         </div>
         <div class="footer-cookie-notice">
-            🍪 <b>Aviso de Cookies:</b> Este portal utiliza cookies para personalizar pronósticos y anuncios en cumplimiento del RGPD y la LGPD. Consulta nuestra <a onclick="abrirModal('cookies')">Política de Cookies</a> o <a onclick="reabrirBannerCookies()">Administrar Preferencias</a>.
+            🍪 <b>Aviso de Cookies:</b> Este portal utiliza cookies para personalizar pronósticos y anuncios en cumplimiento del RGPD y la LGPD. Consulta nuestra <a href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">Política de Cookies</a> o <a href="#cookieBanner" onclick="event.preventDefault(); reabrirBannerCookies()">Administrar Preferencias</a>.
         </div>
         <p>&copy; 2026 Global Weather &amp; Markets. Todos los derechos reservados.</p>
     </footer>
@@ -169,7 +235,7 @@
     <div id="cookieBanner">
         <div class="cookie-text-group">
             <div class="cookie-header-title">🍪 Valoramos tu Privacidad y Transparencia</div>
-            <p>Utilizamos cookies y datos de geolocalización para personalizar pronósticos, ajustar zonas horarias locales y mostrar anuncios relevantes en cumplimiento del RGPD y la LGPD. Lee nuestra <a onclick="abrirModal('cookies')">Política de Cookies</a>.</p>
+            <p>Utilizamos cookies y datos de geolocalización para personalizar pronósticos, ajustar zonas horarias locales y mostrar anuncios relevantes en cumplimiento del RGPD y la LGPD. Lee nuestra <a href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">Política de Cookies</a>.</p>
         </div>
         <div class="cookie-actions">
             <button class="btn-reject" onclick="salvarPreferenciaCookies('essential')">Solo Esenciales</button>
@@ -230,6 +296,41 @@
         if (localStorage.getItem('cookieConsent')) {
             document.getElementById('cookieBanner').style.display = 'none';
         }
+
+        function actualizarEstadoBolsaNuevaYork() {
+            const badge = document.getElementById('marketStatusBadge');
+            if (!badge) return;
+            try {
+                const now = new Date();
+                const weekday = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short' }).format(now);
+                const parts = new Intl.DateTimeFormat('en-GB', {
+                    timeZone: 'America/New_York',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: false
+                }).formatToParts(now);
+                const hour = parseInt(parts.find(p => p.type === 'hour')?.value || '0', 10);
+                const minute = parseInt(parts.find(p => p.type === 'minute')?.value || '0', 10);
+                const totalMinutes = hour * 60 + minute;
+
+                const isWeekday = !['Sat', 'Sun'].includes(weekday);
+                const isOpen = isWeekday && totalMinutes >= (9 * 60 + 30) && totalMinutes < (16 * 60);
+
+                if (isOpen) {
+                    badge.className = 'market-status';
+                    badge.textContent = '🟢 Bolsa de Nueva York (NYSE / Nasdaq) Abierta';
+                } else {
+                    badge.className = 'market-status closed';
+                    badge.textContent = '🔴 Bolsa de Nueva York (NYSE / Nasdaq) Cerrada';
+                }
+            } catch (e) {
+                badge.className = 'market-status';
+                badge.textContent = '🕒 Bolsa de Nueva York Monitoreada';
+            }
+        }
+
+        atualizarEstadoBolsaNuevaYork();
+        setInterval(atualizarEstadoBolsaNuevaYork, 60000);
 
         setTimeout(() => {
             document.getElementById('spx-val').innerText = '5,948.70 (+0.52%)';
