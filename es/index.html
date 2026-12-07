@@ -38,30 +38,75 @@
 
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        html { scroll-behavior: smooth; }
         body { background: linear-gradient(135deg, #0b192c, #1e3e62); color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 15px 15px 90px 15px; transition: background 0.8s ease; overflow-x: hidden; }
         body.day-theme { background: linear-gradient(135deg, #1c7ed6, #4dabf7); }
         body.rain-theme { background: linear-gradient(135deg, #2b303a, #495057); }
         
-        /* Menu de Navegação Superior SEO */
-        .site-nav { width: 100%; max-width: 1100px; display: flex; justify-content: space-between; align-items: center; background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(10px); padding: 12px 20px; border-radius: 16px; margin-bottom: 15px; border: 1px solid rgba(255,255,255,0.1); gap: 12px; flex-wrap: wrap; }
+        /* Menú de Navegación Superior */
+        .site-nav { width: 100%; max-width: 1100px; display: flex; justify-content: space-between; align-items: center; background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(10px); padding: 12px 20px; border-radius: 16px; margin-bottom: 15px; border: 1px solid rgba(255,255,255,0.1); gap: 12px; flex-wrap: wrap; position: relative; }
         .site-logo { font-size: 16px; font-weight: bold; color: #74c0fc; text-decoration: none; }
         .nav-right { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
-        .nav-links { display: flex; gap: 15px; font-size: 13px; }
-        .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500; cursor: pointer; transition: color 0.2s; }
-        .nav-links a:hover { color: #74c0fc; }
+        .nav-links { display: flex; gap: 15px; font-size: 13px; flex-wrap: wrap; align-items: center; }
+        .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500; cursor: pointer; transition: color 0.2s, background 0.2s; padding: 4px 8px; border-radius: 8px; }
+        .nav-links a:hover, .nav-links a.active-trigger { color: #74c0fc; background: rgba(116, 192, 252, 0.12); }
         .lang-select { padding: 5px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(11, 25, 44, 0.75); color: #fff; font-size: 12px; cursor: pointer; outline: none; }
 
-        /* Ticker Financeiro Dinâmico Global */
+        /* Panel Interactivo del Menú */
+        .menu-explainer-panel { display: none; width: 100%; margin-top: 10px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.12); }
+        .menu-explainer-panel.open { display: block; animation: fadeMenu 0.2s ease; }
+        @keyframes fadeMenu { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+        .menu-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+        .menu-panel-lead { font-size: 13px; color: rgba(255,255,255,0.88); line-height: 1.55; font-weight: 500; }
+
+        /* Barra de Búsqueda Moderna y Clásica con Lupa dentro del Menú */
+        .menu-search-wrapper { position: relative; margin-bottom: 14px; z-index: 60; }
+        .menu-search-box { display: flex; gap: 8px; align-items: center; }
+        .menu-search-input-shell { flex: 1; position: relative; display: flex; align-items: center; min-width: 0; }
+        .menu-search-lupa-icon { position: absolute; left: 15px; width: 17px; height: 17px; color: rgba(255, 255, 255, 0.78); pointer-events: none; transition: color 0.2s; }
+        .menu-search-input-shell input { width: 100%; height: 44px; padding: 0 16px 0 42px; border-radius: 13px; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(9, 20, 36, 0.65); color: #fff; font-size: 14px; outline: none; min-width: 0; transition: border-color 0.2s, background 0.2s, box-shadow 0.2s; }
+        .menu-search-input-shell input:focus { border-color: #74c0fc; background: rgba(9, 20, 36, 0.85); box-shadow: 0 0 0 3px rgba(116, 192, 252, 0.16); }
+        .menu-search-input-shell:focus-within .menu-search-lupa-icon { color: #74c0fc; }
+        .menu-search-input-shell input::placeholder { color: rgba(255, 255, 255, 0.65); }
+        .menu-search-clear { padding: 0 14px; height: 44px; border-radius: 13px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.1); color: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer; flex-shrink: 0; transition: background 0.2s; }
+        .menu-search-clear:hover { background: rgba(255,255,255,0.2); }
+
+        .search-scan-dropdown { display: none; position: absolute; top: calc(100% + 6px); left: 0; right: 0; background: rgba(10, 22, 40, 0.98); backdrop-filter: blur(18px); border: 1px solid rgba(116, 192, 252, 0.35); border-radius: 16px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65); max-height: 360px; overflow-y: auto; z-index: 70; padding: 8px; }
+        .search-scan-dropdown.open { display: block; }
+        .scan-group-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #74c0fc; padding: 8px 10px 4px 10px; }
+        .scan-result-item { width: 100%; text-align: left; background: transparent; border: none; border-radius: 12px; padding: 9px 12px; color: #fff; cursor: pointer; display: flex; flex-direction: column; gap: 2px; transition: background 0.15s; text-decoration: none; }
+        .scan-result-item:hover { background: rgba(77, 171, 247, 0.18); }
+        .scan-item-title { font-size: 13px; font-weight: 600; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .scan-item-tag { font-size: 10.5px; padding: 2px 7px; border-radius: 999px; background: rgba(255, 212, 59, 0.16); color: #ffd43b; font-weight: 600; white-space: nowrap; }
+        .scan-item-snippet { font-size: 11.5px; color: rgba(255, 255, 255, 0.72); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .scan-city-action { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 6px; padding-top: 6px; }
+        .scan-empty { padding: 14px 12px; font-size: 12.5px; color: rgba(255,255,255,0.78); }
+
+        .menu-explainer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 12px; }
+        .menu-exp-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 12px 14px; font-size: 12.5px; line-height: 1.55; color: rgba(255,255,255,0.88); display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.2s, background 0.2s; }
+        .menu-exp-card:hover { border-color: rgba(116, 192, 252, 0.45); background: rgba(255,255,255,0.09); }
+        .menu-exp-card strong { display: block; color: #ffd43b; font-size: 13px; margin-bottom: 4px; }
+        .menu-card-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+        .menu-choice-btn { display: inline-block; padding: 6px 11px; border-radius: 9px; background: rgba(77, 171, 247, 0.2); border: 1px solid rgba(116, 192, 252, 0.4); color: #74c0fc; text-decoration: none; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+        .menu-choice-btn:hover { background: #4dabf7; color: #0b192c; }
+        .menu-choice-secondary { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: rgba(255,255,255,0.9); }
+        .menu-choice-secondary:hover { background: rgba(255,255,255,0.2); color: #fff; }
+        .menu-quick-cities { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.12); font-size: 12px; color: rgba(255,255,255,0.78); }
+        .menu-city-chip { padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: rgba(0,0,0,0.22); color: #e7f5ff; font-size: 11.5px; cursor: pointer; transition: all 0.2s; }
+        .menu-city-chip:hover { background: #4dabf7; color: #0b192c; font-weight: 600; }
+
+        /* Ticker Financiero Dinámico Global */
         .market-ticker { width: 100%; max-width: 1100px; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(10px); border-radius: 14px; padding: 10px 15px; margin-bottom: 15px; display: flex; gap: 20px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; font-size: 13px; border: 1px solid rgba(255,255,255,0.1); }
         .market-ticker::-webkit-scrollbar { display: none; }
         .market-item { display: inline-flex; align-items: center; gap: 6px; color: rgba(255,255,255,0.9); }
         .market-item span.up { color: #51cf66; font-weight: bold; }
         .market-item span.down { color: #ff6b6b; font-weight: bold; }
 
-        /* Container Principal */
+        /* Contenedor Principal */
         .app-container { width: 100%; max-width: 480px; background: rgba(11, 25, 44, 0.45); backdrop-filter: blur(20px); border-radius: 30px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.4); display: flex; flex-direction: column; position: relative; padding-bottom: 20px; }
         .app-container > *, .card-section, .calc-grid, .calc-row-2, .calc-field, .markets-grid, .market-status-card { min-width: 0; }
         
+        /* Barra de Búsqueda Original de la Página Inicial (Ciudades y Países) */
         .search-box { padding: 20px 20px 10px 20px; display: flex; gap: 8px; z-index: 10; align-items: center; }
         .search-box input { flex: 1; padding: 12px 16px; border-radius: 20px; border: none; background: rgba(255, 255, 255, 0.2); color: #fff; font-size: 15px; outline: none; min-width: 0; }
         .search-box input::placeholder { color: rgba(255, 255, 255, 0.7); }
@@ -76,16 +121,25 @@
         
         .temp-main { font-size: 72px; font-weight: 300; line-height: 1; margin-bottom: 5px; }
         .condition-text { font-size: 22px; font-weight: 500; margin-bottom: 12px; }
-        .temp-min-max, .feels-like, .summary-box { font-size: 14px; color: rgba(255, 255, 255, 0.85); margin-bottom: 6px; }
+        .temp-min-max, .feels-like, .summary-box { font-size: 14px; color: rgba(255, 255, 255, 0.85); margin-bottom: 6px; line-height: 1.5; }
+        .hero-context-note { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.1); font-size: 12.5px; line-height: 1.65; color: rgba(255, 255, 255, 0.88); }
+        .hero-context-note p + p { margin-top: 6px; }
         
-        .mascot-stage { width: 100%; height: 140px; display: flex; justify-content: center; align-items: center; position: relative; margin: 10px 0; }
-        .mascot-svg { width: 130px; height: 130px; animation: breathe 3s ease-in-out infinite; }
-        @keyframes breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+        /* Mascota Globinho Moderna */
+        .mascot-stage { width: 100%; height: 184px; display: flex; justify-content: center; align-items: center; position: relative; margin: 14px 0 4px 0; }
+        .mascot-svg { width: 172px; height: 172px; animation: globeFloat 3.4s ease-in-out infinite; filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.3)); }
+        @keyframes globeFloat { 0%, 100% { transform: translateY(0px) rotate(-1deg); } 50% { transform: translateY(-7px) rotate(1.5deg); } }
+        .globe-orbit-ring { transform-origin: 60px 66px; animation: orbitTilt 7s ease-in-out infinite; }
+        @keyframes orbitTilt { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(-4deg); } }
+        .rain-drop-anim { animation: dropFall 1.3s linear infinite; }
+        .rain-drop-anim-delay { animation: dropFall 1.3s linear 0.65s infinite; }
+        @keyframes dropFall { 0% { transform: translateY(-4px); opacity: 0.95; } 100% { transform: translateY(10px); opacity: 0.15; } }
         
-        .card-section { background: rgba(255, 255, 255, 0.12); margin: 10px 20px; border-radius: 20px; padding: 16px; overflow-wrap: break-word; }
+        .card-section { background: rgba(255, 255, 255, 0.12); margin: 10px 20px; border-radius: 20px; padding: 16px; overflow-wrap: break-word; scroll-margin-top: 20px; }
         .section-title { font-size: 15px; color: #fff; margin-bottom: 12px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+        .section-lead { font-size: 12.5px; line-height: 1.65; color: rgba(255, 255, 255, 0.85); margin-bottom: 12px; }
         
-        /* Favoritos Chips com botão X para excluir */
+        /* Favoritos Chips con botón X para eliminar */
         .favorites-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 5px; margin: 0 20px 10px 20px; scrollbar-width: none; }
         .favorites-bar::-webkit-scrollbar { display: none; }
         .fav-chip { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 15px; font-size: 12px; color: #fff; cursor: pointer; white-space: nowrap; transition: background 0.2s; }
@@ -93,14 +147,14 @@
         .fav-remove { color: #ff6b6b; font-weight: bold; font-size: 14px; margin-left: 2px; padding: 0 2px; border-radius: 50%; }
         .fav-remove:hover { background: rgba(255,107,107,0.3); color: #fff; }
 
-        /* Conversor de Moedas */
+        /* Conversor de Divisas */
         .converter-box { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
         .converter-box input, .converter-box select { padding: 9px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.18); color: #fff; font-size: 14px; outline: none; max-width: 100%; }
         .converter-box select option { background: #0f172a; color: #fff; }
         .converter-box input { flex: 1; min-width: 110px; }
         .converter-result { font-size: 14px; font-weight: bold; color: #74c0fc; margin-top: 10px; line-height: 1.5; }
 
-        /* Calculadoras Financeiras */
+        /* Calculadoras Financieras */
         .calc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 8px; }
         .calc-field { display: flex; flex-direction: column; gap: 4px; }
         .calc-field label { font-size: 12px; color: rgba(255, 255, 255, 0.85); font-weight: 500; }
@@ -113,8 +167,8 @@
         .calc-result-main { font-size: 15px; font-weight: 700; color: #74c0fc; margin-bottom: 6px; }
         .calc-result-detail { color: rgba(255, 255, 255, 0.9); }
 
-        /* Texto Informativo nas Ferramentas */
-        .tool-info { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.14); font-size: 12.5px; line-height: 1.6; color: rgba(255, 255, 255, 0.86); }
+        /* Texto Informativo en las Herramientas */
+        .tool-info { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.14); font-size: 12.5px; line-height: 1.65; color: rgba(255, 255, 255, 0.86); }
         .tool-info p { margin-bottom: 8px; }
         .tool-info p:last-child { margin-bottom: 0; }
         .tool-info strong { color: #ffd43b; }
@@ -132,28 +186,29 @@
         .daily-row { display: flex; justify-content: space-between; align-items: center; font-size: 15px; padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
         .daily-row:last-child { border-bottom: none; }
 
-        /* Hubs Globais SEO */
-        .hubs-section { background: rgba(255, 255, 255, 0.08); margin: 15px 20px; border-radius: 20px; padding: 20px; }
-        .hubs-section h3 { font-size: 16px; color: #74c0fc; margin-bottom: 14px; }
+        /* Centros Globales SEO */
+        .hubs-section { background: rgba(255, 255, 255, 0.08); margin: 15px 20px; border-radius: 20px; padding: 20px; scroll-margin-top: 20px; }
+        .hubs-section h3 { font-size: 16px; color: #74c0fc; margin-bottom: 10px; }
+        .hubs-intro { font-size: 13px; line-height: 1.65; color: rgba(255,255,255,0.84); margin-bottom: 16px; }
         .hubs-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
         .hub-group h4 { font-size: 13px; color: rgba(255,255,255,0.75); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
         .hub-links { display: flex; flex-wrap: wrap; gap: 6px; }
         .hub-links a { background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.12); color: #e7f5ff; text-decoration: none; font-size: 12px; padding: 6px 11px; border-radius: 10px; transition: all 0.2s; }
         .hub-links a:hover { background: #4dabf7; color: #0b192c; font-weight: 600; }
         
-        /* Guias Completos & Inteligência Editorial */
-        .guides-wrapper { margin: 15px 20px; display: flex; flex-direction: column; gap: 18px; }
-        .guide-article { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 22px; padding: 24px; font-size: 14px; line-height: 1.75; color: rgba(255, 255, 255, 0.9); text-align: left; }
-        .guide-article h2 { font-size: 18px; color: #74c0fc; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
-        .guide-article h3 { font-size: 15px; color: #ffd43b; margin-top: 16px; margin-bottom: 8px; }
-        .guide-article p { margin-bottom: 12px; }
-        .guide-article ul { margin-left: 20px; margin-bottom: 12px; }
-        .guide-article li { margin-bottom: 8px; }
-        .guide-highlight { background: rgba(77, 171, 247, 0.12); border-left: 3px solid #4dabf7; padding: 12px 15px; border-radius: 0 12px 12px 0; margin: 14px 0; font-size: 13.5px; color: #e7f5ff; }
+        /* Guías Completas & Inteligencia Editorial */
+        .guides-wrapper { margin: 15px 20px; display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 20px; }
+        .guide-article { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 22px; padding: 26px; font-size: 14.5px; line-height: 1.8; color: rgba(255, 255, 255, 0.92); text-align: left; scroll-margin-top: 20px; }
+        .guide-article h2 { font-size: 19px; color: #74c0fc; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+        .guide-article h3 { font-size: 15.5px; color: #ffd43b; margin-top: 18px; margin-bottom: 8px; }
+        .guide-article p { margin-bottom: 14px; }
+        .guide-article ul { margin-left: 20px; margin-bottom: 14px; }
+        .guide-article li { margin-bottom: 10px; }
+        .guide-highlight { background: rgba(77, 171, 247, 0.12); border-left: 3px solid #4dabf7; padding: 13px 16px; border-radius: 0 12px 12px 0; margin: 16px 0; font-size: 13.5px; color: #e7f5ff; line-height: 1.65; }
 
         .adsense-box { margin: 10px 20px; background: rgba(255, 255, 255, 0.03); border-radius: 12px; min-height: 50px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 
-        /* Rodapé Profissional */
+        /* Pie de Página Profesional */
         footer { padding: 22px 20px; text-align: center; font-size: 12px; color: rgba(255, 255, 255, 0.7); border-top: 1px solid rgba(255, 255, 255, 0.12); margin-top: 20px; width: 100%; max-width: 480px; }
         footer .footer-links { display: flex; justify-content: center; align-items: center; gap: 15px; margin-bottom: 12px; flex-wrap: wrap; }
         footer .footer-links a { color: rgba(255, 255, 255, 0.9); text-decoration: none; cursor: pointer; font-weight: 500; }
@@ -166,7 +221,7 @@
         .footer-cookie-notice a { color: #74c0fc; text-decoration: underline; cursor: pointer; font-weight: 600; }
         .footer-credits { font-size: 11px; color: rgba(255, 255, 255, 0.45); margin-top: 6px; }
 
-        /* Janela Modal Profissional */
+        /* Ventana Modal Profesional */
         #infoModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); z-index: 10000; justify-content: center; align-items: center; padding: 15px; }
         .modal-content { background: #0f172a; border: 1px solid rgba(255,255,255,0.18); width: 100%; max-width: 760px; border-radius: 24px; padding: 32px; box-shadow: 0 25px 50px rgba(0,0,0,0.8); max-height: 85vh; overflow-y: auto; text-align: left; }
         .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 15px; position: sticky; top: -32px; background: #0f172a; z-index: 2; }
@@ -189,7 +244,7 @@
         .btn-accept { background: #4dabf7; color: #0b192c; }
         .btn-reject { background: rgba(255,255,255,0.14); color: #fff; }
 
-        /* COMPUTADOR TELA INTEIRA */
+        /* ESCRITORIO PANTALLA COMPLETA */
         @media (min-width: 900px) {
             body { padding: 30px 30px 100px 30px; justify-content: center; }
             .site-nav { max-width: 1100px; }
@@ -198,8 +253,8 @@
             .search-box { grid-column: span 2; padding: 10px 0; }
             .favorites-bar { grid-column: span 2; margin: 0 0 10px 0; }
             .hero-section { grid-column: 1; padding: 10px; }
-            .mascot-stage { height: 160px; }
-            .mascot-svg { width: 150px; height: 150px; }
+            .mascot-stage { height: 204px; }
+            .mascot-svg { width: 192px; height: 192px; }
             .adsense-box { grid-column: span 2; margin: 10px 0; }
             .card-section { margin: 0; }
             .hubs-section { grid-column: span 2; margin: 10px 0; }
@@ -212,11 +267,12 @@
     </style>
 </head>
 <body>
-    <!-- Menu de Navegação Superior SEO -->
+    <!-- Menú de Navegación Superior -->
     <nav class="site-nav" aria-label="Navegación Principal">
         <a href="https://globalmetis.com/es/" class="site-logo">🌍 Global Metis</a>
         <div class="nav-right">
             <div class="nav-links">
+                <a href="#menuExplainerPanel" onclick="event.preventDefault(); alternarPainelMenu()" id="navWhatIsSite" aria-expanded="false">Menú</a>
                 <a href="#guidesWrapper" id="navGuides">Guías y Artículos</a>
                 <a href="#infoModal" onclick="event.preventDefault(); abrirModal('about')" id="navAbout">Acerca de</a>
                 <a href="#infoModal" onclick="event.preventDefault(); abrirModal('privacy')" id="navPrivacy">Política de Privacidad</a>
@@ -228,14 +284,150 @@
                 <option value="es">🇪🇸 ES</option>
             </select>
         </div>
+
+        <div class="menu-explainer-panel" id="menuExplainerPanel">
+            <div class="menu-top-bar">
+                <p class="menu-panel-lead">Busca secciones, artículos y herramientas del sitio o navega directamente por los accesos directos:</p>
+            </div>
+
+            <!-- Barra de Búsqueda con Lupa y Varredura del Sitio dentro del Menú -->
+            <div class="menu-search-wrapper" id="menuSearchWrapper">
+                <div class="menu-search-box">
+                    <div class="menu-search-input-shell">
+                        <input type="text" id="menuSearchInput" placeholder="Buscar en el sitio..." autocomplete="off" oninput="varrerSiteAoDigitar(this.value)" onfocus="varrerSiteAoDigitar(this.value)">
+                        <svg class="menu-search-lupa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7.5"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </div>
+                    <button type="button" class="menu-search-clear" onclick="limparBuscaMenu()">Limpiar</button>
+                </div>
+                <div class="search-scan-dropdown" id="searchScanDropdown" role="region" aria-label="Resultados de búsqueda en el sitio"></div>
+            </div>
+
+            <div class="menu-explainer-grid" id="menuCardsGrid">
+                <!-- 1 -->
+                <div class="menu-exp-card">
+                    <div>
+                        <strong>1. Clima y Hora Local</strong>
+                        Temperatura actual, sensación térmica, pronóstico por hora, próximos días y reloj local de la ciudad elegida.
+                    </div>
+                    <div class="menu-card-actions">
+                        <a href="#cardHourlySection" class="menu-choice-btn" onclick="fecharPainelMenu()">Por hora</a>
+                        <a href="#cardDailySection" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu()">Próximos días</a>
+                    </div>
+                </div>
+                <!-- 2 -->
+                <div class="menu-exp-card">
+                    <div>
+                        <strong>2. Divisas y Bolsas Globales</strong>
+                        Conversor de divisas de referencia, estado de las principales sesiones bursátiles y centros por ciudad y moneda.
+                    </div>
+                    <div class="menu-card-actions">
+                        <a href="#cardConverterSection" class="menu-choice-btn" onclick="fecharPainelMenu()">Conversor</a>
+                        <a href="#cardRadarSection" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu()">Radar de bolsas</a>
+                    </div>
+                </div>
+                <!-- 3 -->
+                <div class="menu-exp-card">
+                    <div>
+                        <strong>3. Calculadoras Financieras</strong>
+                        Proyecciones de interés compuesto con aportes mensuales y simulación de cuotas en modelos Price y SAC.
+                    </div>
+                    <div class="menu-card-actions">
+                        <a href="#cardCompoundSection" class="menu-choice-btn" onclick="fecharPainelMenu()">Interés compuesto</a>
+                        <a href="#cardLoanSection" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu()">Préstamos</a>
+                    </div>
+                </div>
+                <!-- 4 -->
+                <div class="menu-exp-card">
+                    <div>
+                        <strong>4. Favoritos y Ubicación GPS</strong>
+                        Usa el GPS para detectar tu posición exacta, guarda hasta 4 ciudades favoritas y alterna entre ellas fácilmente.
+                    </div>
+                    <div class="menu-card-actions">
+                        <button type="button" class="menu-choice-btn" onclick="fecharPainelMenu(); usarLocalizacaoGPS()">Usar GPS</button>
+                        <button type="button" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu(); salvarCidadeAtual()">Guardar actual</button>
+                    </div>
+                </div>
+                <!-- 5 -->
+                <div class="menu-exp-card">
+                    <div>
+                        <strong>5. Centros de Divisas y Bolsas</strong>
+                        Accede a páginas dedicadas de monedas y centros bursátiles globales como NYSE, LSE, TSE, B3, Xetra y HKEX.
+                    </div>
+                    <div class="menu-card-actions">
+                        <a href="#hubsSection" class="menu-choice-btn" onclick="fecharPainelMenu()">Centros de divisas</a>
+                        <a href="#hubsSection" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu()">Centros bursátiles</a>
+                    </div>
+                </div>
+                <!-- 6 -->
+                <div class="menu-exp-card">
+                    <div>
+                        <strong>6. Artículo: Interés Compuesto y Capitalización</strong>
+                        Cómo el tiempo, la constancia en los aportes y la tasa efectiva actúan en la formación de patrimonio.
+                    </div>
+                    <div class="menu-card-actions">
+                        <a href="#guide_compostos" class="menu-choice-btn" onclick="fecharPainelMenu()">Leer artículo</a>
+                    </div>
+                </div>
+                <!-- 7 -->
+                <div class="menu-exp-card">
+                    <div>
+                        <strong>7. Artículo: Sistemas Price y SAC</strong>
+                        Diferencias prácticas entre cuotas constantes y amortización constante en intereses y saldo pendiente.
+                    </div>
+                    <div class="menu-card-actions">
+                        <a href="#guide_amortizacao" class="menu-choice-btn" onclick="fecharPainelMenu()">Leer artículo</a>
+                    </div>
+                </div>
+                <!-- 8 -->
+                <div class="menu-exp-card">
+                    <div>
+                        <strong>8. Artículo: Husos Horarios y UTC</strong>
+                        Cómo el tiempo universal coordinado organiza sesiones bursátiles internacionales, logística y liquidez.
+                    </div>
+                    <div class="menu-card-actions">
+                        <a href="#guide_fusos" class="menu-choice-btn" onclick="fecharPainelMenu()">Leer artículo</a>
+                    </div>
+                </div>
+                <!-- 9 -->
+                <div class="menu-exp-card">
+                    <div>
+                        <strong>9. Artículo: Presupuesto, Liquidez y Riesgo</strong>
+                        Estructura de reserva financiera, control de gastos fijos y adecuación de plazos para mayor estabilidad.
+                    </div>
+                    <div class="menu-card-actions">
+                        <a href="#guide_liquidez" class="menu-choice-btn" onclick="fecharPainelMenu()">Leer artículo</a>
+                    </div>
+                </div>
+                <!-- 10 -->
+                <div class="menu-exp-card">
+                    <div>
+                        <strong>10. Artículo: Inflación y Poder Adquisitivo</strong>
+                        Cómo la variación general de los precios afecta el ingreso real, las tasas de interés y las cotizaciones.
+                    </div>
+                    <div class="menu-card-actions">
+                        <a href="#guide_inflacao" class="menu-choice-btn" onclick="fecharPainelMenu()">Leer artículo</a>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-quick-cities">
+                <span>Consulta rápida de ciudad:</span>
+                <button type="button" class="menu-city-chip" onclick="selecionarCidadeRapida(40.4168, -3.7038, 'Madrid, Comunidad de Madrid', 'Europe/Madrid')">Madrid</button>
+                <button type="button" class="menu-city-chip" onclick="selecionarCidadeRapida(40.7128, -74.0060, 'Nueva York, NY', 'America/New_York')">Nueva York</button>
+                <button type="button" class="menu-city-chip" onclick="selecionarCidadeRapida(-23.5505, -46.6333, 'São Paulo, SP', 'America/Sao_Paulo')">São Paulo</button>
+                <button type="button" class="menu-city-chip" onclick="selecionarCidadeRapida(35.6762, 139.6503, 'Tokio, Japón', 'Asia/Tokyo')">Tokio</button>
+            </div>
+        </div>
     </nav>
 
-    <!-- Ticker Financeiro Dinâmico Global -->
+    <!-- Ticker Financiero Dinámico Global -->
     <div class="market-ticker" id="marketTicker">
         <div class="market-item" id="txtLoadingMarkets">📈 Mercados Financieros Globales en Vivo</div>
     </div>
 
-    <!-- Barra de Cidades Favoritas -->
+    <!-- Barra de Ciudades Favoritas -->
     <div class="favorites-bar" id="favoritesBar" style="display:none;"></div>
 
     <div class="app-container">
@@ -247,7 +439,7 @@
         </div>
         <div class="hero-section">
             <div class="location-header">
-                <div class="location-name" id="locationName">📍 Nueva York, NY</div>
+                <div class="location-name" id="locationName">📍 Madrid, Comunidad de Madrid</div>
                 <div class="live-clock" id="liveClock">🕒 --:--:--</div>
             </div>
             <div class="temp-main" id="tempMain">20°</div>
@@ -255,22 +447,28 @@
             <div class="temp-min-max" id="tempMinMax">↑ 24° / ↓ 15°</div>
             <div class="feels-like" id="feelsLike">Sensación térmica 21°</div>
             <div class="summary-box" id="summaryBox">Sincronizando pronóstico local...</div>
+            <div class="hero-context-note" id="heroContextNote">
+                <p><strong>Panorama de la plataforma:</strong> Global Metis reúne datos meteorológicos locales, zona horaria de la ciudad elegida, cotizaciones de referencia, radar de bolsas y calculadoras financieras en una sola estructura para consulta ágil y seguimiento diario.</p>
+                <p><strong>Lectura integrada:</strong> Sigue las variaciones térmicas durante el día mientras comparas ventanas de negociación en distintas regiones y simulas escenarios en tu presupuesto.</p>
+            </div>
             <div class="mascot-stage" id="mascotStage"></div>
         </div>
         
         <div class="adsense-box" id="adsenseBox"></div>
         
-        <div class="card-section">
+        <div class="card-section" id="cardHourlySection">
             <div class="section-title" id="titleHourly">Pronóstico por Hora</div>
+            <p class="section-lead" id="leadHourly">Observa la evolución de la temperatura y la probabilidad de lluvia en las próximas horas para planificar traslados, entregas y actividades al aire libre. Los cambios térmicos y de humedad suelen requerir ajustes de agenda a lo largo del día.</p>
             <div class="hourly-scroll" id="hourlyScroll"></div>
         </div>
-        <div class="card-section">
+        <div class="card-section" id="cardDailySection">
             <div class="section-title" id="titleDaily">Próximos Días</div>
+            <p class="section-lead" id="leadDaily">Temperaturas máximas y mínimas previstas para los próximos días según los modelos atmosféricos disponibles, ayudando a anticipar semanas de mayor calor, frío o inestabilidad.</p>
             <div id="dailyContainer"></div>
         </div>
 
-        <!-- 1. Conversor de Moedas Instantâneo + Texto Informativo -->
-        <div class="card-section">
+        <!-- 1. Conversor de Divisas Instantáneo + Texto Informativo -->
+        <div class="card-section" id="cardConverterSection">
             <div class="section-title" id="titleConv">💱 Conversor de Divisas Instantáneo</div>
             <div class="converter-box">
                 <input type="number" id="convInput" value="100" step="any" oninput="converterMoedas()">
@@ -284,19 +482,23 @@
             <div class="tool-info" id="convInfoBox"></div>
         </div>
 
-        <!-- 2. Radar de Sessões das Bolsas Mundiais -->
-        <div class="card-section">
+        <!-- 2. Radar de Sesiones de Mercados Globales -->
+        <div class="card-section" id="cardRadarSection">
             <div class="section-title" id="titleMarketsRadar">🌐 Radar de Sesiones de Mercados Globales</div>
+            <p class="section-lead" id="leadRadar">Estado operativo estimado de las principales bolsas de valores según la hora UTC y los días hábiles. Observar la secuencia entre Asia, Europa y América facilita el seguimiento del ritmo global de liquidez.</p>
             <div class="markets-grid" id="marketsGrid">
                 <div class="market-status-card"><span id="txtNyse">NYSE (Nueva York)</span><span id="statusNYSE">🟢 Abierta</span></div>
                 <div class="market-status-card"><span id="txtLse">LSE (Londres)</span><span id="statusLSE">🟢 Abierta</span></div>
                 <div class="market-status-card"><span id="txtTse">TSE (Tokio)</span><span id="statusTSE">🔴 Cerrada</span></div>
                 <div class="market-status-card"><span id="txtB3">B3 (São Paulo)</span><span id="statusB3">🟢 Abierta</span></div>
             </div>
+            <div class="tool-info">
+                <p><strong>Referencia operativa:</strong> Las franjas mostradas consideran sesiones regulares de lunes a viernes en UTC, sin descontar festivos locales específicos de cada país.</p>
+            </div>
         </div>
 
-        <!-- 3. Calculadora de Juros Compostos + Texto Informativo -->
-        <div class="card-section">
+        <!-- 3. Calculadora de Interés Compuesto + Texto Informativo -->
+        <div class="card-section" id="cardCompoundSection">
             <div class="section-title" id="titleCompound">📈 Calculadora de Interés Compuesto</div>
             <div class="calc-grid">
                 <div class="calc-row-2">
@@ -341,8 +543,8 @@
             <div class="tool-info" id="ciInfoBox"></div>
         </div>
 
-        <!-- 4. Calculadora de Financiamento / Empréstimos + Texto Informativo -->
-        <div class="card-section">
+        <!-- 4. Calculadora de Préstamos y Financiación + Texto Informativo -->
+        <div class="card-section" id="cardLoanSection">
             <div class="section-title" id="titleLoan">🏦 Calculadora de Préstamos y Financiación</div>
             <div class="calc-grid">
                 <div class="calc-field">
@@ -381,9 +583,10 @@
             <div class="tool-info" id="loanInfoBox"></div>
         </div>
 
-        <!-- 5. Hubs Globais SEO (apontando para /es/cambio/ e /es/bolsas/) -->
-        <nav class="hubs-section" aria-label="Centros Financieros y de Divisas Globales">
+        <!-- 5. Centros Globales SEO (apuntando a /es/cambio/ y /es/bolsas/) -->
+        <nav class="hubs-section" id="hubsSection" aria-label="Centros Financieros y de Divisas Globales">
             <h3 id="hubsMainTitle">🌍 Centros Globales Financieros y de Divisas</h3>
+            <p class="hubs-intro">Cada centro reúne contexto local de divisa, horarios de mercado y lectura económica por plaza financiera. Usa los enlaces siguientes para recorrer monedas de referencia y sesiones bursátiles que conectan economías regionales con el panorama global.</p>
             <div class="hubs-grid">
                 <div class="hub-group">
                     <h4 id="hubsCurrencyTitle">💱 Centros de Cambio de Divisas</h4>
@@ -417,9 +620,9 @@
             </div>
         </nav>
 
-        <!-- 6. Guias Completos & Inteligência Editorial (Renderizados já no HTML para SEO & AdSense) -->
+        <!-- 6. Guías Completas & Inteligencia Editorial (10 Artículos Renderizados en el HTML) -->
         <main class="guides-wrapper" id="guidesWrapper">
-            <article class="guide-article">
+            <article class="guide-article" id="guide_uso">
                 <h2>🧭 Cómo Global Metis Reúne Clima, Divisas y Bolsas en el Mismo Lugar</h2>
                 <p>Tomar decisiones de viaje, presupuesto familiar, compras internacionales o seguimiento de mercado exige observar variables que se cruzan en el día a día. En la página principal de <strong>Global Metis</strong> en español, encuentras pronóstico meteorológico local y regional, cotizaciones de referencia, el estado de las principales sesiones de bolsas y simuladores financieros en un único flujo de lectura.</p>
                 <p>Mientras el clima afecta desplazamientos, logística, consumo de energía y cadenas agrícolas, los tipos de cambio y las tasas de interés influyen en el poder adquisitivo, los costos de importación y el comportamiento de los activos globales. Reunir estas señales evita alternar entre decenas de pestañas aisladas cuando necesitas contexto rápido.</p>
@@ -433,7 +636,8 @@
                     <strong>Lectura Combinada:</strong> Usa los números instantáneos de la pantalla para responder a la pregunta inmediata (qué hacer hoy o esta semana) y los centros de divisas y bolsas para entender el contexto más amplio de esa plaza financiera.
                 </div>
             </article>
-            <article class="guide-article">
+
+            <article class="guide-article" id="guide_bolsas">
                 <h2>📈 Guía Completa de las Bolsas de Valores Globales y Sesiones de Mercado</h2>
                 <p>Entender cómo operan las bolsas internacionales en diferentes zonas horarias es esencial para inversores, operadores y empresas que siguen los flujos globales de capital. Los mercados financieros siguen un ciclo continuo durante los días hábiles, transfiriendo liquidez de Asia-Pacífico hacia Europa y, luego, hacia América.</p>
                 <h3>Principales Centros Financieros Globales</h3>
@@ -447,7 +651,8 @@
                     <strong>Superposición de Mercados:</strong> La mayor liquidez y volatilidad diaria suelen ocurrir en la superposición entre Londres y Nueva York (13:30 a 16:30 UTC), cuando las mesas institucionales de ambos lados del Atlántico realizan ajustes importantes de posición.
                 </div>
             </article>
-            <article class="guide-article">
+
+            <article class="guide-article" id="guide_cambio">
                 <h2>💱 Mercado de Divisas (Forex) y Dinámica Internacional de las Monedas</h2>
                 <p>El mercado cambiario es el mayor y más líquido mercado financiero del mundo, con un volumen diario que supera billones de dólares. A diferencia de las bolsas centralizadas, la negociación de monedas ocurre en el mercado extrabursátil (OTC) a través de redes bancarias globales.</p>
                 <h3>Principales Vectores de los Tipos de Cambio</h3>
@@ -458,7 +663,8 @@
                 </ul>
                 <p>Utilizar herramientas de conversión en tiempo real ayuda a viajeros, profesionales remotos, importadores e inversores a seguir variaciones de cotización y planificar transferencias internacionales con mayor precisión.</p>
             </article>
-            <article class="guide-article">
+
+            <article class="guide-article" id="guide_saude">
                 <h2>💰 Salud Financiera Personal y Resiliencia Macroeconómica</h2>
                 <p>Construir una salud financiera sólida exige proteger el presupuesto personal frente a la inflación, las oscilaciones cambiarias y las desaceleraciones económicas. Ya sea en un gran centro financiero o en una economía emergente, los hábitos estructurados crean estabilidad a largo plazo.</p>
                 <h3>4 Pilares de una Salud Financiera Fuerte</h3>
@@ -469,7 +675,8 @@
                     <li><strong>4. Gestión Continua del Riesgo:</strong> Evita deudas de consumo con intereses elevados y nunca destines la reserva de emergencia de corto plazo a activos de alta volatilidad, como criptomonedas o derivados apalancados.</li>
                 </ul>
             </article>
-            <article class="guide-article">
+
+            <article class="guide-article" id="guide_clima">
                 <h2>🌦️ Meteorología de Alta Resolución, Estacionalidad e Impacto Económico</h2>
                 <p>Global Metis integra modelos numéricos atmosféricos proporcionados por el <strong>Instituto Meteorológico de Noruega (MET Norway)</strong>. Además de su utilidad en el día a día, los pronósticos meteorológicos precisos ejercen un papel relevante en las cadenas de suministro, el consumo de energía, la logística aérea y los precios de las materias primas agrícolas.</p>
                 <p>Las anomalías térmicas afectan directamente la demanda de gas natural y energía eléctrica en América del Norte y en Europa, mientras que los regímenes de lluvia y olas de calor en América del Sur influyen en las cosechas globales de soja, maíz, café y azúcar — conectando la meteorología en tiempo real con los mercados financieros.</p>
@@ -477,6 +684,75 @@
                 <ul>
                     <li><strong>Diferencia Entre Referencia y Operación Real:</strong> Las cotizaciones mostradas sirven como referencia informativa; en operaciones cambiarias o compras internacionales, considera el margen (spread), impuestos locales, tarifas de transferencia y horarios de cierre del mercado.</li>
                     <li><strong>Supuestos de Simulación:</strong> En interés compuesto y financiaciones, pequeñas variaciones en la tasa efectiva, el plazo o los costos accesorios alteran el resultado final. Revisa siempre las condiciones reales antes de cerrar cualquier contrato o inversión.</li>
+                </ul>
+            </article>
+
+            <!-- Artículo 6 -->
+            <article class="guide-article" id="guide_compostos">
+                <h2>📊 Interés Compuesto en la Práctica: Tiempo, Constancia y Tasa Efectiva</h2>
+                <p>El interés compuesto se calcula no solo sobre el capital inicial, sino también sobre los intereses acumulados de cada período anterior. En plazos cortos, la diferencia frente al interés simple suele ser moderada; con el paso de los años, la curva adquiere mayor pendiente.</p>
+                <p>En la práctica, dos factores suelen pesar más que buscar pequeñas diferencias puntuales de tasa: la regularidad en los aportes periódicos y la constancia durante el horizonte previsto.</p>
+                <h3>Factores que Definen el Resultado</h3>
+                <ul>
+                    <li><strong>Horizonte de capitalización:</strong> A mayor número de períodos compuestos, mayor es el peso de los intereses generados sobre los intereses ya acumulados.</li>
+                    <li><strong>Aportes periódicos:</strong> Las contribuciones constantes amplían la base sobre la que actúa la tasa cada mes, reduciendo la dependencia de un capital inicial elevado.</li>
+                    <li><strong>Tasa nominal vs. tasa efectiva:</strong> Comparar tasas requiere alinear el período de referencia (mensual o anual) y considerar la conversión equivalente entre intervalos.</li>
+                </ul>
+                <div class="guide-highlight">
+                    <strong>Cómo probar escenarios:</strong> En la Calculadora de Interés Compuesto, modifica el plazo o el aporte mensual manteniendo la misma tasa para observar cómo el tiempo potencia el saldo final.
+                </div>
+            </article>
+
+            <!-- Artículo 7 -->
+            <article class="guide-article" id="guide_amortizacao">
+                <h2>🏦 Sistemas de Amortización Price y SAC: Cómo Evaluar Cuotas e Intereses</h2>
+                <p>Al contratar un préstamo o financiación en cuotas, cada pago mensual combina dos componentes: la amortización (reducción del capital principal adeudado) y los intereses (costo del financiamiento en el período sobre el saldo restante).</p>
+                <p>Los sistemas Price y SAC reparten esa relación de distinta manera a lo largo del contrato, modificando el comportamiento de las cuotas y el total de intereses abonados al finalizar el plazo.</p>
+                <h3>Comparación Entre Price y SAC</h3>
+                <ul>
+                    <li><strong>Sistema Price (cuotas fijas):</strong> Mantiene el importe de la cuota constante de principio a fin. Al inicio, los intereses ocupan una proporción mayor y la amortización avanza más despacio.</li>
+                    <li><strong>Sistema SAC (amortización constante):</strong> Reduce el saldo deudor de forma lineal cada mes, haciendo que los intereses disminuyan progresivamente y las cuotas sean decrecientes.</li>
+                    <li><strong>Impacto en el presupuesto:</strong> La elección depende de la previsibilidad buscada para la cuota mensual y de la capacidad para asumir cuotas iniciales más altas en el SAC.</li>
+                </ul>
+                <p>Antes de firmar cualquier operación de crédito, conviene comparar simulaciones lado a lado y revisar condiciones adicionales como comisiones administrativas, seguros e impuestos aplicables.</p>
+            </article>
+
+            <!-- Artículo 8 -->
+            <article class="guide-article" id="guide_fusos">
+                <h2>🕒 Husos Horarios, Hora UTC y Coordinación Global</h2>
+                <p>El Tiempo Universal Coordinado (UTC) actúa como referencia neutral para sincronizar horarios en distintas regiones del mundo, evitando confusiones derivadas de desplazamientos horarios o ajustes estacionales en determinados países.</p>
+                <p>Cuando un equipo, operación logística o seguimiento de mercados observa ciudades en distintos continentes, consultar el reloj local de cada plaza junto con la referencia UTC facilita una lectura más precisa.</p>
+                <h3>Buenas Prácticas en Agendas Multirregionales</h3>
+                <ul>
+                    <li><strong>Lectura cruzada de horarios:</strong> Compara la hora local mostrada en la tarjeta superior con la zona horaria de tu dispositivo antes de coordinar reuniones o envíos.</li>
+                    <li><strong>Secuencia de sesiones:</strong> Asia, Europa y América abren y cierran en franjas distintas, generando ventanas de transición con distinto nivel de actividad y noticias.</li>
+                    <li><strong>Planificación operativa:</strong> En viajes y logística internacional, considera tanto la diferencia horaria como el ritmo diurno o nocturno de la ciudad de destino.</li>
+                </ul>
+            </article>
+
+            <!-- Artículo 9 -->
+            <article class="guide-article" id="guide_liquidez">
+                <h2>🛡️ Presupuesto, Liquidez y Gestión de Riesgo en la Planificación</h2>
+                <p>La liquidez indica la facilidad y rapidez con la que un recurso puede utilizarse para cubrir compromisos sin pérdida significativa de valor ni necesidad de recurrir a crédito costoso.</p>
+                <p>Un presupuesto equilibrado separa los gastos esenciales previsibles de los gastos variables y fija límites claros para compromisos de largo plazo, conservando un margen de seguridad.</p>
+                <h3>Pilares de Resiliencia Financiera</h3>
+                <ul>
+                    <li><strong>Fondo de liquidez:</strong> Contar con recursos disponibles para imprevistos evita que emergencias personales o laborales obliguen a liquidar posiciones en momentos adversos.</li>
+                    <li><strong>Compromiso de ingresos:</strong> Sumar cuotas de préstamos y gastos fijos permite comprobar si queda margen suficiente ante variaciones estacionales del presupuesto.</li>
+                    <li><strong>Plazo de cada meta:</strong> Los objetivos de corto plazo requieren mayor estabilidad y disponibilidad inmediata; los de largo plazo admiten una planificación gradual.</li>
+                </ul>
+            </article>
+
+            <!-- Artículo 10 -->
+            <article class="guide-article" id="guide_inflacao">
+                <h2>📉 Inflación, Poder Adquisitivo y Lectura de Indicadores Económicos</h2>
+                <p>La inflación mide la variación general de los precios de bienes y servicios a lo largo del tiempo. Cuando el nivel general de precios sube, un mismo monto nominal adquiere menos bienes o servicios que antes, reduciendo el poder adquisitivo.</p>
+                <p>Por ello, evaluar rendimientos, costos o metas únicamente en cifras nominales puede distorsionar la lectura real: el avance real considera el crecimiento por encima de la pérdida inflacionaria del período.</p>
+                <h3>Cómo Interpretar Indicadores en el Día a Día</h3>
+                <ul>
+                    <li><strong>Canasta de consumo propia:</strong> El impacto de la inflación varía según el peso de rubros como vivienda, alimentación, energía y transporte en cada hogar.</li>
+                    <li><strong>Tasas de interés y expectativas:</strong> Los bancos centrales ajustan sus tasas de referencia ante presiones inflacionarias y el ritmo económico, influyendo en el crédito y las divisas.</li>
+                    <li><strong>Comparación internacional:</strong> Las diferencias de inflación y tasas entre países ayudan a explicar parte de la evolución de los tipos de cambio en el mediano y largo plazo.</li>
                 </ul>
             </article>
         </main>
@@ -498,7 +774,7 @@
         <p class="footer-credits" id="footerCredits">Datos meteorológicos proporcionados por el <a href="https://www.met.no/" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">Instituto Meteorológico de Noruega (MET Norway)</a> bajo licencia CC BY 4.0</p>
     </footer>
 
-    <!-- Janela Modal Dinâmica -->
+    <!-- Ventana Modal Dinámica -->
     <div id="infoModal">
         <div class="modal-content">
             <div class="modal-header">
@@ -531,6 +807,232 @@
 
         let idiomaUsuario = detectarIdiomaInicial();
 
+        function alternarPainelMenu() {
+            const panel = document.getElementById('menuExplainerPanel');
+            const trigger = document.getElementById('navWhatIsSite');
+            if (!panel) return;
+            const vaiAbrir = !panel.classList.contains('open');
+            panel.classList.toggle('open', vaiAbrir);
+            if (trigger) {
+                trigger.classList.toggle('active-trigger', vaiAbrir);
+                trigger.setAttribute('aria-expanded', vaiAbrir ? 'true' : 'false');
+            }
+            if (vaiAbrir) {
+                setTimeout(() => {
+                    const inp = document.getElementById('menuSearchInput');
+                    if (inp) inp.focus();
+                }, 60);
+            } else {
+                fecharDropdownBusca();
+            }
+        }
+
+        function fecharPainelMenu() {
+            const panel = document.getElementById('menuExplainerPanel');
+            const trigger = document.getElementById('navWhatIsSite');
+            if (panel) panel.classList.remove('open');
+            if (trigger) {
+                trigger.classList.remove('active-trigger');
+                trigger.setAttribute('aria-expanded', 'false');
+            }
+            fecharDropdownBusca();
+        }
+
+        function selecionarCidadeRapida(lat, lon, nome, tz) {
+            if (tz) {
+                fusoHorarioAtual = tz;
+                atualizarRelogio();
+            }
+            fecharPainelMenu();
+            carregarClima(lat, lon, nome);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* Varredura en Tiempo Real en la Barra de Búsqueda del Menú */
+        function fecharDropdownBusca() {
+            const dd = document.getElementById('searchScanDropdown');
+            if (dd) dd.classList.remove('open');
+        }
+
+        function limparBuscaMenu() {
+            const inp = document.getElementById('menuSearchInput');
+            if (inp) inp.value = '';
+            fecharDropdownBusca();
+        }
+
+        document.addEventListener('click', (e) => {
+            const wrapper = document.getElementById('menuSearchWrapper');
+            if (wrapper && !wrapper.contains(e.target)) {
+                fecharDropdownBusca();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                fecharPainelMenu();
+                fecharModal();
+                fecharDropdownBusca();
+            }
+        });
+
+        function normalizarTextoBusca(str) {
+            return (str || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '');
+        }
+
+        function coletarItensVarreduraSite() {
+            const itens = [];
+
+            const secoes = [
+                { id: 'cardHourlySection', titulo: 'Pronóstico por Hora', categoria: 'Clima' },
+                { id: 'cardDailySection', titulo: 'Próximos Días', categoria: 'Clima' },
+                { id: 'cardConverterSection', titulo: 'Conversor de Divisas Instantáneo', categoria: 'Divisas' },
+                { id: 'cardRadarSection', titulo: 'Radar de Sesiones de Mercados Globales', categoria: 'Bolsas' },
+                { id: 'cardCompoundSection', titulo: 'Calculadora de Interés Compuesto', categoria: 'Calculadora' },
+                { id: 'cardLoanSection', titulo: 'Calculadora de Préstamos y Financiación', categoria: 'Calculadora' },
+                { id: 'hubsSection', titulo: 'Centros Globales Financieros y de Divisas', categoria: 'Centros' }
+            ];
+
+            secoes.forEach(s => {
+                const el = document.getElementById(s.id);
+                if (el) {
+                    itens.push({
+                        categoria: s.categoria,
+                        titulo: s.titulo,
+                        trecho: el.innerText.replace(/\s+/g, ' ').trim(),
+                        tipo: 'scroll',
+                        alvo: s.id
+                    });
+                }
+            });
+
+            document.querySelectorAll('#guidesWrapper .guide-article').forEach((art, idx) => {
+                const h2 = art.querySelector('h2');
+                const titulo = h2 ? h2.innerText.trim() : `Artículo ${idx + 1}`;
+                if (!art.id) art.id = `guideArticle_${idx + 1}`;
+                itens.push({
+                    categoria: 'Artículo',
+                    titulo,
+                    trecho: art.innerText.replace(/\s+/g, ' ').trim(),
+                    tipo: 'scroll',
+                    alvo: art.id
+                });
+            });
+
+            document.querySelectorAll('#hubsSection .hub-links a').forEach(a => {
+                const ehCambio = (a.getAttribute('href') || '').includes('/cambio/');
+                itens.push({
+                    categoria: ehCambio ? 'Centro Divisa' : 'Centro Bolsa',
+                    titulo: a.innerText.trim(),
+                    trecho: `Página dedicada: ${a.innerText.trim()} (${a.getAttribute('href')})`,
+                    tipo: 'link',
+                    href: a.getAttribute('href')
+                });
+            });
+
+            const docs = [
+                { key: 'about', titulo: 'Acerca de Global Weather & Markets Intelligence' },
+                { key: 'privacy', titulo: 'Política de Privacidad (RGPD, LGPD y AdSense)' },
+                { key: 'cookies', titulo: 'Política de Cookies y Tecnologías de Seguimiento' },
+                { key: 'terms', titulo: 'Términos de Uso y Acuerdo de la Plataforma' },
+                { key: 'disclaimer', titulo: 'Aviso Legal y Exención de Responsabilidad Financiera' }
+            ];
+            docs.forEach(d => {
+                const modalInfo = t && t.modals && t.modals[d.key];
+                const rawText = modalInfo ? modalInfo.content.replace(/<[^>]+>/g, ' ') : d.titulo;
+                itens.push({
+                    categoria: 'Institucional',
+                    titulo: d.titulo,
+                    trecho: rawText.replace(/\s+/g, ' ').trim(),
+                    tipo: 'modal',
+                    modalKey: d.key
+                });
+            });
+
+            return itens;
+        }
+
+        function gerarTrechoDestaque(textoCompleto, termoNorm) {
+            const limpo = textoCompleto.replace(/\s+/g, ' ').trim();
+            const limpoNorm = normalizarTextoBusca(limpo);
+            const pos = limpoNorm.indexOf(termoNorm);
+            if (pos === -1) return limpo.slice(0, 120) + (limpo.length > 120 ? '...' : '');
+            const inicio = Math.max(0, pos - 38);
+            const fim = Math.min(limpo.length, pos + termoNorm.length + 72);
+            return (inicio > 0 ? '...' : '') + limpo.slice(inicio, fim) + (fim < limpo.length ? '...' : '');
+        }
+
+        function executarAcaoResultado(tipo, alvo, href, modalKey) {
+            fecharPainelMenu();
+            if (tipo === 'modal' && modalKey) {
+                abrirModal(modalKey);
+                return;
+            }
+            if (tipo === 'link' && href) {
+                window.location.href = href;
+                return;
+            }
+            if (tipo === 'scroll' && alvo) {
+                const el = document.getElementById(alvo);
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function varrerSiteAoDigitar(valor) {
+            const dd = document.getElementById('searchScanDropdown');
+            if (!dd) return;
+            const query = (valor || '').trim();
+            if (!query) {
+                dd.classList.remove('open');
+                dd.innerHTML = '';
+                return;
+            }
+
+            const qNorm = normalizarTextoBusca(query);
+            const todosItens = coletarItensVarreduraSite();
+            const matches = todosItens.filter(item =>
+                normalizarTextoBusca(item.titulo).includes(qNorm) ||
+                normalizarTextoBusca(item.categoria).includes(qNorm) ||
+                normalizarTextoBusca(item.trecho).includes(qNorm)
+            ).slice(0, 8);
+
+            let html = `<div class="scan-group-label">🔎 Búsqueda en el sitio para "${query.replace(/</g, '&lt;')}"</div>`;
+
+            if (matches.length > 0) {
+                matches.forEach(m => {
+                    const snippet = gerarTrechoDestaque(m.trecho, qNorm);
+                    html += `
+                        <button type="button" class="scan-result-item" onclick="executarAcaoResultado('${m.tipo}', '${m.alvo || ''}', '${m.href || ''}', '${m.modalKey || ''}')">
+                            <span class="scan-item-title">
+                                <span>${m.titulo}</span>
+                                <span class="scan-item-tag">${m.categoria}</span>
+                            </span>
+                            <span class="scan-item-snippet">${snippet}</span>
+                        </button>
+                    `;
+                });
+            } else {
+                html += `<div class="scan-empty">No se encontraron secciones ni artículos con ese término en el sitio.</div>`;
+            }
+
+            html += `
+                <div class="scan-city-action">
+                    <button type="button" class="scan-result-item" onclick="fecharPainelMenu(); document.getElementById('searchInput').value = ${JSON.stringify(query)}; buscarCidade()">
+                        <span class="scan-item-title">
+                            <span>🌍 Buscar ciudad o país "${query.replace(/</g, '&lt;')}"</span>
+                            <span class="scan-item-tag">Clima</span>
+                        </span>
+                        <span class="scan-item-snippet">Consultar pronóstico meteorológico y zona horaria de esta ubicación.</span>
+                    </button>
+                </div>
+            `;
+
+            dd.innerHTML = html;
+            dd.classList.add('open');
+        }
+
         const CONDITIONS_MAP = {
             "Clear Sky": { en: "Clear Sky", pt: "Céu Limpo", es: "Cielo Despejado", ja: "快晴" },
             "Clear Night": { en: "Clear Night", pt: "Noite Limpa", es: "Noche Despejada", ja: "晴れ（夜）" },
@@ -554,6 +1056,8 @@
             es: {
                 locale: "es-ES",
                 searchPlace: "Ingresa ciudad, país o región...",
+                menuSearchPlace: "Buscar en el sitio...",
+                navWhatIsSite: "Menú",
                 navGuides: "Guías y Artículos",
                 navAbout: "Acerca de",
                 navPrivacy: "Política de Privacidad",
@@ -622,68 +1126,6 @@
                 hubsStocksTitle: "📈 Centros Bursátiles Globales",
                 locatingText: "📍 Localizando GPS...",
                 gpsDenied: "Permite el acceso a la ubicación en la configuración del navegador o busca tu ciudad manualmente.",
-                guidesHtml: `
-                    <article class="guide-article">
-                        <h2>🧭 Cómo Global Metis Reúne Clima, Divisas y Bolsas en el Mismo Lugar</h2>
-                        <p>Tomar decisiones de viaje, presupuesto familiar, compras internacionales o seguimiento de mercado exige observar variables que se cruzan en el día a día. En la página principal de <strong>Global Metis</strong> en español, encuentras pronóstico meteorológico local y regional, cotizaciones de referencia, el estado de las principales sesiones de bolsas y simuladores financieros en un único flujo de lectura.</p>
-                        <p>Mientras el clima afecta desplazamientos, logística, consumo de energía y cadenas agrícolas, los tipos de cambio y las tasas de interés influyen en el poder adquisitivo, los costos de importación y el comportamiento de los activos globales. Reunir estas señales evita alternar entre decenas de pestañas aisladas cuando necesitas contexto rápido.</p>
-                        <h3>Cómo Usar las Herramientas en la Práctica</h3>
-                        <ul>
-                            <li><strong>Búsqueda, GPS y Ciudades Favoritas:</strong> Usa la barra de búsqueda para consultar cualquier ciudad, activa el botón de GPS para detectar tu posición actual o guarda hasta cuatro ciudades favoritas con el ícono de estrella para alternar entre destinos (como casa, trabajo o viaje) en un toque.</li>
-                            <li><strong>Reloj Local y Pronóstico en Capas:</strong> Observa el reloj sincronizado con la zona horaria del lugar seleccionado, compara la temperatura actual con máxima, mínima y sensación térmica, y sigue tanto la evolución hora a hora como la tendencia de los próximos días.</li>
-                            <li><strong>Conversor y Calculadoras de Planificación:</strong> Prueba escenarios de conversión de divisas antes de gastos en dólar, euro o real, simula el efecto de los aportes mensuales en el interés compuesto y compara cuotas constantes (Price) o decrecientes (SAC) en financiaciones.</li>
-                        </ul>
-                        <div class="guide-highlight">
-                            <strong>Lectura Combinada:</strong> Usa los números instantáneos de la pantalla para responder a la pregunta inmediata (qué hacer hoy o esta semana) y los centros de divisas y bolsas para entender el contexto más amplio de esa plaza financiera.
-                        </div>
-                    </article>
-                    <article class="guide-article">
-                        <h2>📈 Guía Completa de las Bolsas de Valores Globales y Sesiones de Mercado</h2>
-                        <p>Entender cómo operan las bolsas internacionales en diferentes zonas horarias es esencial para inversores, operadores y empresas que siguen los flujos globales de capital. Los mercados financieros siguen un ciclo continuo durante los días hábiles, transfiriendo liquidez de Asia-Pacífico hacia Europa y, luego, hacia América.</p>
-                        <h3>Principales Centros Financieros Globales</h3>
-                        <ul>
-                            <li><strong>Bolsa de Nueva York (NYSE) y NASDAQ:</strong> Los mayores mercados accionarios del mundo por capitalización bursátil, sirviendo de referencia global para tecnología, industria y acciones de gran liquidez.</li>
-                            <li><strong>Bolsa de Londres (LSE):</strong> El principal centro de liquidez de Europa, conectando el cierre asiático con la mañana norteamericana y generando picos relevantes de volumen.</li>
-                            <li><strong>Bolsa de Tokio (TSE):</strong> El centro de las acciones asiáticas, fuertemente influenciado por exportadoras, política monetaria del Banco de Japón y movimientos del par USD/JPY.</li>
-                            <li><strong>B3 (Brasil, Bolsa, Balcão — São Paulo):</strong> La principal bolsa de América Latina, reflejando ciclos de materias primas, flujo de capital hacia mercados emergentes y diferenciales de tasas.</li>
-                        </ul>
-                        <div class="guide-highlight">
-                            <strong>Superposición de Mercados:</strong> La mayor liquidez y volatilidad diaria suelen ocurrir en la superposición entre Londres y Nueva York (13:30 a 16:30 UTC), cuando las mesas institucionales de ambos lados del Atlántico realizan ajustes importantes de posición.
-                        </div>
-                    </article>
-                    <article class="guide-article">
-                        <h2>💱 Mercado de Divisas (Forex) y Dinámica Internacional de las Monedas</h2>
-                        <p>El mercado cambiario es el mayor y más líquido mercado financiero del mundo, con un volumen diario que supera billones de dólares. A diferencia de las bolsas centralizadas, la negociación de monedas ocurre en el mercado extrabursátil (OTC) a través de redes bancarias globales.</p>
-                        <h3>Principales Vectores de los Tipos de Cambio</h3>
-                        <ul>
-                            <li><strong>Tasas de Interés de los Bancos Centrales:</strong> Las decisiones de la Reserva Federal (Fed), el Banco Central Europeo (BCE), el Banco de Japón (BoJ) y el Banco Central de Brasil (BCB) influyen directamente en el diferencial de tasas y la atracción de capitales.</li>
-                            <li><strong>Inflación y Poder Adquisitivo:</strong> Los datos de inflación al consumidor determinan las tasas reales; las monedas con inflación controlada tienden a preservar mejor el poder adquisitivo a largo plazo.</li>
-                            <li><strong>Balanza Comercial y Materias Primas:</strong> Los países exportadores de materias primas (como Brasil y Australia) suelen ver apreciación cambiaria cuando crece la demanda global de materias primas, energía y productos agrícolas.</li>
-                        </ul>
-                        <p>Utilizar herramientas de conversión en tiempo real ayuda a viajeros, profesionales remotos, importadores e inversores a seguir variaciones de cotización y planificar transferencias internacionales con mayor precisión.</p>
-                    </article>
-                    <article class="guide-article">
-                        <h2>💰 Salud Financiera Personal y Resiliencia Macroeconómica</h2>
-                        <p>Construir una salud financiera sólida exige proteger el presupuesto personal frente a la inflación, las oscilaciones cambiarias y las desaceleraciones económicas. Ya sea en un gran centro financiero o en una economía emergente, los hábitos estructurados crean estabilidad a largo plazo.</p>
-                        <h3>4 Pilares de una Salud Financiera Fuerte</h3>
-                        <ul>
-                            <li><strong>1. Reserva de Emergencia y Diversificación Cambial:</strong> Mantén de 6 a 12 meses de gastos esenciales en instrumentos de alta liquidez y bajo riesgo. Diversificar una parte en monedas fuertes (como USD, EUR o CHF) ayuda a reducir el impacto de devaluaciones locales.</li>
-                            <li><strong>2. Asignación Inteligente del Presupuesto:</strong> Adopta una referencia estructurada, como 50% para necesidades esenciales, 30% para estilo de vida y desarrollo personal, y al menos 20% destinados al pago de deudas y formación de patrimonio.</li>
-                            <li><strong>3. Protección Contra la Inflación:</strong> Dejar recursos inactivos sin rendimiento erosiona el poder adquisitivo con el paso del tiempo. Prioriza bonos indexados a la inflación, acciones que pagan dividendos o fondos diversificados alineados con tu perfil de riesgo.</li>
-                            <li><strong>4. Gestión Continua del Riesgo:</strong> Evita deudas de consumo con intereses elevados y nunca destines la reserva de emergencia de corto plazo a activos de alta volatilidad, como criptomonedas o derivados apalancados.</li>
-                        </ul>
-                    </article>
-                    <article class="guide-article">
-                        <h2>🌦️ Meteorología de Alta Resolución, Estacionalidad e Impacto Económico</h2>
-                        <p>Global Metis integra modelos numéricos atmosféricos proporcionados por el <strong>Instituto Meteorológico de Noruega (MET Norway)</strong>. Además de su utilidad en el día a día, los pronósticos meteorológicos precisos ejercen un papel relevante en las cadenas de suministro, el consumo de energía, la logística aérea y los precios de las materias primas agrícolas.</p>
-                        <p>Las anomalías térmicas afectan directamente la demanda de gas natural y energía eléctrica en América del Norte y en Europa, mientras que los regímenes de lluvia y olas de calor en América del Sur influyen en las cosechas globales de soja, maíz, café y azúcar — conectando la meteorología en tiempo real con los mercados financieros.</p>
-                        <h3>Puntos de Atención al Interpretar Datos y Simulaciones</h3>
-                        <ul>
-                            <li><strong>Diferencia Entre Referencia y Operación Real:</strong> Las cotizaciones mostradas sirven como referencia informativa; en operaciones cambiarias o compras internacionales, considera el margen (spread), impuestos locales, tarifas de transferencia y horarios de cierre del mercado.</li>
-                            <li><strong>Supuestos de Simulación:</strong> En interés compuesto y financiaciones, pequeñas variaciones en la tasa efectiva, el plazo o los costos accesorios alteran el resultado final. Revisa siempre las condiciones reales antes de cerrar cualquier contrato o inversión.</li>
-                        </ul>
-                    </article>
-                `,
                 modals: {
                     about: { 
                         title: "Acerca de Global Weather & Markets Intelligence", 
@@ -695,15 +1137,15 @@
                     },
                     privacy: { 
                         title: "Política de Privacidad (Cumplimiento RGPD, LGPD y AdSense)", 
-                        content: `<p><b>Fecha de Vigencia:</b> Noviembre de 2026<br><b>Plataforma:</b> globalmetis.com<br><b>Correo de Contacto:</b> globalmetis.contato@gmail.com</p><h4>1. Compromiso con la Privacidad</h4><p>Global Metis respeta tu privacidad y busca proteger los datos personales conforme al Reglamento General de Protección de Datos (RGPD), la Ley General de Protección de Datos (LGPD) y los requisitos de editores de Google AdSense.</p><h4>2. Información que Recopilamos</h4><ul><li><b>Geolocalización en Tiempo Real:</b> Procesamos coordenadas del navegador o estimaciones por IP únicamente en tiempo real para mostrar el pronóstico local. No mantenemos registros permanentes de tu ubicación física exacta en una base de datos.</li><li><b>Datos en Almacenamiento Local:</b> Las ciudades favoritas elegidas por ti y tus opciones de consentimiento quedan guardadas localmente en el navegador mediante LocalStorage.</li><li><b>Datos de Registro y Rendimiento:</b> Los registros estándar de acceso, tipo de navegador y marcas de tiempo pueden procesarse para seguridad y estabilidad del servicio.</li></ul><h4>3. Publicidad de Terceros (Google AdSense)</h4><p>Utilizamos socios publicitarios, incluido Google, para publicar anuncios en el sitio. Google utiliza cookies para mostrar anuncios según visitas anteriores. Puedes administrar tus preferencias de anuncios en la Configuración de Anuncios de Google.</p><h4>4. Contacto</h4><p>Para consultas sobre privacidad, solicitudes de datos o cumplimiento, escríbenos al correo: <b>globalmetis.contato@gmail.com</b>.</p>` 
+                        content: `<p><b>Fecha de Vigencia:</b> Diciembre de 2026<br><b>Plataforma:</b> globalmetis.com<br><b>Correo de Contacto:</b> globalmetis.contato@gmail.com</p><h4>1. Compromiso con la Privacidad</h4><p>Global Metis respeta tu privacidad y busca proteger los datos personales conforme al Reglamento General de Protección de Datos (RGPD), la Ley General de Protección de Datos (LGPD) y los requisitos de editores de Google AdSense.</p><h4>2. Información que Recopilamos</h4><ul><li><b>Geolocalización en Tiempo Real:</b> Procesamos coordenadas del navegador o estimaciones por IP únicamente en tiempo real para mostrar el pronóstico local. No mantenemos registros permanentes de tu ubicación física exacta en una base de datos.</li><li><b>Datos en Almacenamiento Local:</b> Las ciudades favoritas elegidas por ti y tus opciones de consentimiento quedan guardadas localmente en el navegador mediante LocalStorage.</li><li><b>Datos de Registro y Rendimiento:</b> Los registros estándar de acceso, tipo de navegador y marcas de tiempo pueden procesarse para seguridad y estabilidad del servicio.</li></ul><h4>3. Publicidad de Terceros (Google AdSense)</h4><p>Utilizamos socios publicitarios, incluido Google, para publicar anuncios en el sitio. Google utiliza cookies para mostrar anuncios según visitas anteriores. Puedes administrar tus preferencias de anuncios en la Configuración de Anuncios de Google.</p><h4>4. Contacto</h4><p>Para consultas sobre privacidad, solicitudes de datos o cumplimiento, escríbenos al correo: <b>globalmetis.contato@gmail.com</b>.</p>` 
                     },
                     terms: {
                         title: "Términos de Uso y Acuerdo de la Plataforma",
-                        content: `<p><b>Fecha de Vigencia:</b> Noviembre de 2026<br><b>Plataforma:</b> globalmetis.com</p><h4>1. Aceptación de los Términos</h4><p>Al acceder y utilizar <b>globalmetis.com</b>, aceptas cumplir estos Términos de Uso. Si no estás de acuerdo con algún punto, te pedimos que no utilices la plataforma.</p><h4>2. Propiedad Intelectual y Licenciamiento de Datos</h4><p>Los datos meteorológicos se integran bajo la licencia Creative Commons Attribution 4.0 International (CC BY 4.0) proporcionada por el Instituto Meteorológico de Noruega (MET Norway). Los feeds financieros y elementos de interfaz pertenecen a Global Metis.</p><h4>3. Limitación de Responsabilidad</h4><p>Global Metis pone a disposición información en tiempo real únicamente con fines informativos y educativos. No garantizamos la disponibilidad ininterrumpida de datos externos ni nos responsabilizamos por decisiones financieras tomadas con base en las simulaciones o cotizaciones mostradas.</p>`
+                        content: `<p><b>Fecha de Vigencia:</b> Diciembre de 2026<br><b>Plataforma:</b> globalmetis.com</p><h4>1. Aceptación de los Términos</h4><p>Al acceder y utilizar <b>globalmetis.com</b>, aceptas cumplir estos Términos de Uso. Si no estás de acuerdo con algún punto, te pedimos que no utilices la plataforma.</p><h4>2. Propiedad Intelectual y Licenciamiento de Datos</h4><p>Los datos meteorológicos se integran bajo la licencia Creative Commons Attribution 4.0 International (CC BY 4.0) proporcionada por el Instituto Meteorológico de Noruega (MET Norway). Los feeds financieros y elementos de interfaz pertenecen a Global Metis.</p><h4>3. Limitación de Responsabilidad</h4><p>Global Metis pone a disposición información en tiempo real únicamente con fines informativos y educativos. No garantizamos la disponibilidad ininterrumpida de datos externos ni nos responsabilizamos por decisiones financieras tomadas con base en las simulaciones o cotizaciones mostradas.</p>`
                     },
                     disclaimer: {
                         title: "Aviso Legal y Exención de Responsabilidad Financiera",
-                        content: `<p><b>Última actualización:</b> Noviembre de 2026<br><b>Plataforma:</b> globalmetis.com</p><h4>1. Finalidad Exclusivamente Informativa y Educativa</h4><p>Todos los indicadores de mercados financieros, tipos de cambio, estados de sesiones de bolsas, calculadoras financieras (interés compuesto y financiaciones), guías editoriales y pronósticos meteorológicos mostrados en <b>globalmetis.com</b> se ofrecen únicamente con fines informativos y educativos.</p><h4>2. Ausencia de Asesoramiento Financiero, de Inversión, Jurídico o Fiscal</h4><p>Nada de lo publicado en este portal constituye —o debe interpretarse como— asesoramiento financiero, recomendación de inversión, oferta, solicitud o asesoría jurídica o fiscal. Las calculadoras y conversores generan simulaciones ilustrativas con base en los parámetros ingresados y en fuentes de referencia, pudiendo diferir de márgenes bancarios reales, tasas, comisiones, impuestos o precios de ejecución.</p><h4>3. Sin Garantía de Precisión en Tiempo Real</h4><p>Aunque procuramos mantener la información clara y actualizada, las fuentes financieras de terceros y los modelos meteorológicos pueden presentar retrasos, diferencias de redondeo o indisponibilidades temporales. Recomendamos verificar los datos de forma independiente y consultar con un profesional debidamente habilitado antes de tomar decisiones financieras, de inversión o de negocios.</p><h4>4. Responsabilidad del Usuario y Fuentes de Terceros</h4><p>Cualquier decisión financiera, operativa o de inversión tomada con base en el contenido de este sitio es de responsabilidad exclusiva del usuario. Los datos meteorológicos son proporcionados por el <i>Instituto Meteorológico de Noruega (MET Norway)</i> bajo licencia CC BY 4.0, y las cotizaciones provienen de proveedores externos sin garantía de disponibilidad continua.</p>`
+                        content: `<p><b>Última actualización:</b> Diciembre de 2026<br><b>Plataforma:</b> globalmetis.com</p><h4>1. Finalidad Exclusivamente Informativa y Educativa</h4><p>Todos los indicadores de mercados financieros, tipos de cambio, estados de sesiones de bolsas, calculadoras financieras (interés compuesto y financiaciones), guías editoriales y pronósticos meteorológicos mostrados en <b>globalmetis.com</b> se ofrecen únicamente con fines informativos y educativos.</p><h4>2. Ausencia de Asesoramiento Financiero, de Inversión, Jurídico o Fiscal</h4><p>Nada de lo publicado en este portal constituye —o debe interpretarse como— asesoramiento financiero, recomendación de inversión, oferta, solicitud o asesoría jurídica o fiscal. Las calculadoras y conversores generan simulaciones ilustrativas con base en los parámetros ingresados y en fuentes de referencia, pudiendo diferir de márgenes bancarios reales, tasas, comisiones, impuestos o precios de ejecución.</p><h4>3. Sin Garantía de Precisión en Tiempo Real</h4><p>Aunque procuramos mantener la información clara y actualizada, las fuentes financieras de terceros y los modelos meteorológicos pueden presentar retrasos, diferencias de redondeo o indisponibilidades temporales. Recomendamos verificar los datos de forma independiente y consultar con un profesional debidamente habilitado antes de tomar decisiones financieras, de inversión o de negocios.</p><h4>4. Responsabilidad del Usuario y Fuentes de Terceros</h4><p>Cualquier decisión financiera, operativa o de inversión tomada con base en el contenido de este sitio es de responsabilidad exclusiva del usuario. Los datos meteorológicos son proporcionados por el <i>Instituto Meteorológico de Noruega (MET Norway)</i> bajo licencia CC BY 4.0, y las cotizaciones provienen de proveedores externos sin garantía de disponibilidad continua.</p>`
                     }
                 }
             }
@@ -726,6 +1168,8 @@
             if (langSel) langSel.value = idiomaUsuario;
 
             document.getElementById('searchInput').placeholder = t.searchPlace;
+            document.getElementById('menuSearchInput').placeholder = t.menuSearchPlace;
+            document.getElementById('navWhatIsSite').innerText = t.navWhatIsSite;
             document.getElementById('navGuides').innerText = t.navGuides;
             document.getElementById('navAbout').innerText = t.navAbout;
             document.getElementById('navPrivacy').innerText = t.navPrivacy;
@@ -735,7 +1179,7 @@
             document.getElementById('convInfoBox').innerHTML = t.convInfoHtml;
             document.getElementById('titleMarketsRadar').innerText = t.titleMarketsRadar;
 
-            // Calculadora de Juros Compostos
+            // Calculadora de Interés Compuesto
             document.getElementById('titleCompound').innerText = t.titleCompound;
             document.getElementById('lblCiInitial').innerText = t.lblCiInitial;
             document.getElementById('lblCiMonthly').innerText = t.lblCiMonthly;
@@ -750,7 +1194,7 @@
             document.getElementById('btnCalcCompound').innerText = t.btnCalcCompound;
             document.getElementById('ciInfoBox').innerHTML = t.ciInfoHtml;
 
-            // Calculadora de Financiamento / Empréstimos
+            // Calculadora de Préstamos y Financiación
             document.getElementById('titleLoan').innerText = t.titleLoan;
             document.getElementById('lblLoanAmount').innerText = t.lblLoanAmount;
             document.getElementById('lblLoanRate').innerText = t.lblLoanRate;
@@ -764,7 +1208,7 @@
             document.getElementById('btnCalcLoan').innerText = t.btnCalcLoan;
             document.getElementById('loanInfoBox').innerHTML = t.loanInfoHtml;
 
-            // Hubs e Rodapé
+            // Centros y Pie de Página
             document.getElementById('hubsMainTitle').innerText = t.hubsMainTitle;
             document.getElementById('hubsCurrencyTitle').innerText = t.hubsCurrencyTitle;
             document.getElementById('hubsStocksTitle').innerText = t.hubsStocksTitle;
@@ -781,9 +1225,6 @@
             document.getElementById('btnAccept').innerText = t.accept;
             document.getElementById('txtLoadingMarkets').innerText = t.loadingMarkets;
             document.getElementById('footerCredits').innerHTML = t.credits;
-            if (t.guidesHtml) {
-                document.getElementById('guidesWrapper').innerHTML = t.guidesHtml;
-            }
 
             atualizarRadarBolsas();
             converterMoedas();
@@ -1063,12 +1504,85 @@
             const code = (symbolCode || '').toLowerCase();
             const isRain = code.includes('rain') || code.includes('showers');
             document.body.className = isRain ? 'rain-theme' : (isDay ? 'day-theme' : '');
+
+            const globeBase = `
+                <defs>
+                    <linearGradient id="globeSphereGrad" x1="18%" y1="12%" x2="85%" y2="90%">
+                        <stop offset="0%" stop-color="#74c0fc"/>
+                        <stop offset="52%" stop-color="#339af0"/>
+                        <stop offset="100%" stop-color="#1864ab"/>
+                    </linearGradient>
+                    <linearGradient id="glassShine" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                    </linearGradient>
+                </defs>
+                <g class="globe-orbit-ring">
+                    <ellipse cx="60" cy="68" rx="44" ry="12" fill="none" stroke="#ffd43b" stroke-width="2.2" stroke-dasharray="6 4" opacity="0.85"/>
+                </g>
+                <circle cx="60" cy="68" r="31" fill="url(#globeSphereGrad)" stroke="#a5d8ff" stroke-width="2"/>
+                <path d="M40,52 Q48,47 54,53 Q50,60 42,58 Z" fill="#69db7c" opacity="0.85"/>
+                <path d="M64,58 Q74,56 77,65 Q69,71 63,66 Z" fill="#51cf66" opacity="0.8"/>
+                <path d="M45,74 Q53,72 56,81 Q48,85 43,80 Z" fill="#40c057" opacity="0.78"/>
+                <ellipse cx="60" cy="68" rx="15" ry="31" fill="none" stroke="#e7f5ff" stroke-width="1.2" opacity="0.45"/>
+                <line x1="29" y1="68" x2="91" y2="68" stroke="#e7f5ff" stroke-width="1.2" opacity="0.45"/>
+                <path d="M38,45 A28,20 0 0,1 78,42" fill="none" stroke="url(#glassShine)" stroke-width="4" stroke-linecap="round"/>
+            `;
+
+            const modernFace = isRain
+                ? `
+                    <circle cx="49" cy="67" r="3" fill="#0b192c"/>
+                    <circle cx="71" cy="67" r="3" fill="#0b192c"/>
+                    <path d="M45,62 L53,64 M75,62 L67,64" stroke="#0b192c" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M54,77 Q60,73 66,77" stroke="#0b192c" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+                `
+                : `
+                    <circle cx="49" cy="67" r="3.2" fill="#0b192c"/>
+                    <circle cx="71" cy="67" r="3.2" fill="#0b192c"/>
+                    <circle cx="48" cy="65.8" r="1.1" fill="#ffffff"/>
+                    <circle cx="70" cy="65.8" r="1.1" fill="#ffffff"/>
+                    <path d="M53,75 Q60,81 67,75" stroke="#0b192c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                `;
+
+            const modernStand = `
+                <path d="M34,86 A29,29 0 0,0 86,86" fill="none" stroke="#ffd43b" stroke-width="3.2" stroke-linecap="round"/>
+                <line x1="60" y1="97" x2="60" y2="107" stroke="#ffd43b" stroke-width="3.2" stroke-linecap="round"/>
+                <rect x="46" y="107" width="28" height="5" rx="2.5" fill="#ffd43b"/>
+            `;
+
             if (isRain) {
-                stage.innerHTML = `<svg class="mascot-svg" viewBox="0 0 120 120"><path d="M20,55 Q60,15 100,55 Z" fill="#ff6b6b"/><line x1="60" y1="55" x2="60" y2="95" stroke="#fff" stroke-width="3"/><circle cx="52" cy="75" r="14" fill="#ffd43b"/><circle cx="48" cy="72" r="2" fill="#000"/><circle cx="56" cy="72" r="2" fill="#000"/><path d="M40,90 Q52,85 64,90 L64,110 L40,110 Z" fill="#339af0"/><line x1="25" y1="20" x2="20" y2="35" stroke="#74c0fc" stroke-width="2"/><line x1="95" y1="25" x2="90" y2="40" stroke="#74c0fc" stroke-width="2"/></svg>`;
+                stage.innerHTML = `
+                    <svg class="mascot-svg" viewBox="0 0 120 120">
+                        ${globeBase}
+                        ${modernFace}
+                        ${modernStand}
+                        <path d="M34,42 Q60,12 86,42 Z" fill="#ff6b6b" stroke="#ffa8a8" stroke-width="1.5"/>
+                        <line x1="60" y1="22" x2="60" y2="37" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle class="rain-drop-anim" cx="24" cy="48" r="2.6" fill="#74c0fc"/>
+                        <circle class="rain-drop-anim-delay" cx="96" cy="50" r="2.6" fill="#74c0fc"/>
+                    </svg>
+                `;
             } else if (isDay) {
-                stage.innerHTML = `<svg class="mascot-svg" viewBox="0 0 120 120"><circle cx="95" cy="25" r="14" fill="#fcc419"/><circle cx="60" cy="65" r="16" fill="#ffd43b"/><rect x="48" y="60" width="10" height="6" rx="2" fill="#212529"/><rect x="62" y="60" width="10" height="6" rx="2" fill="#212529"/><line x1="58" y1="62" x2="62" y2="62" stroke="#212529" stroke-width="2"/><path d="M55,72 Q60,77 65,72" stroke="#000" stroke-width="2" fill="none"/><path d="M45,83 Q60,78 75,83 L75,108 L45,108 Z" fill="#ff922b"/></svg>`;
+                stage.innerHTML = `
+                    <svg class="mascot-svg" viewBox="0 0 120 120">
+                        <circle cx="96" cy="24" r="11" fill="#ffd43b" opacity="0.95"/>
+                        <circle cx="96" cy="24" r="15" fill="none" stroke="#ffe066" stroke-width="1.8" stroke-dasharray="3 3"/>
+                        ${globeBase}
+                        ${modernFace}
+                        ${modernStand}
+                    </svg>
+                `;
             } else {
-                stage.innerHTML = `<svg class="mascot-svg" viewBox="0 0 120 120"><path d="M90,20 A12,12 0 1,0 102,32 A10,10 0 1,1 90,20 Z" fill="#fff3bf"/><circle cx="30" cy="25" r="2" fill="#fff"/><circle cx="75" cy="18" r="1.5" fill="#fff"/><circle cx="60" cy="65" r="16" fill="#ffe066"/><circle cx="55" cy="63" r="2" fill="#000"/><circle cx="65" cy="63" r="2" fill="#000"/><path d="M57,71 Q60,74 63,71" stroke="#000" stroke-width="2" fill="none"/><path d="M45,83 Q60,78 75,83 L75,108 L45,108 Z" fill="#5c7cfa"/></svg>`;
+                stage.innerHTML = `
+                    <svg class="mascot-svg" viewBox="0 0 120 120">
+                        <path d="M94,16 A10,10 0 1,0 103,26 A8,8 0 1,1 94,16 Z" fill="#fff3bf"/>
+                        <circle cx="26" cy="26" r="2" fill="#e7f5ff"/>
+                        <circle cx="76" cy="18" r="1.6" fill="#ffd43b"/>
+                        ${globeBase}
+                        ${modernFace}
+                        ${modernStand}
+                    </svg>
+                `;
             }
         }
 
@@ -1239,9 +1753,9 @@
                 const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&accept-language=${idiomaUsuario}`);
                 const data = await res.json();
                 const addr = data.address || {};
-                const cidade = addr.city || addr.town || addr.village || addr.municipality || "Región Local";
+                const ciudad = addr.city || addr.town || addr.village || addr.municipality || "Región Local";
                 const estado = addr.state || addr.country || "";
-                const nomeCompleto = estado ? `${cidade}, ${estado}` : cidade;
+                const nomeCompleto = estado ? `${ciudad}, ${estado}` : ciudad;
                 carregarClima(lat, lon, nomeCompleto);
             } catch (e) {
                 carregarClima(lat, lon, "Ubicación Exacta");
