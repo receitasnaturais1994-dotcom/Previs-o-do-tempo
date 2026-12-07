@@ -56,12 +56,9 @@
         .menu-explainer-panel { display: none; width: 100%; margin-top: 10px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.12); }
         .menu-explainer-panel.open { display: block; animation: fadeMenu 0.2s ease; }
         @keyframes fadeMenu { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
-        .menu-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-        .menu-panel-lead { font-size: 12.5px; color: rgba(255,255,255,0.84); line-height: 1.5; }
-        .menu-filter-input { padding: 7px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(11, 25, 44, 0.75); color: #fff; font-size: 12.5px; outline: none; min-width: 210px; }
-        .menu-filter-input::placeholder { color: rgba(255,255,255,0.6); }
-        .menu-filter-input:focus { border-color: #74c0fc; }
-        .menu-explainer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+        .menu-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+        .menu-panel-lead { font-size: 13px; color: rgba(255,255,255,0.88); line-height: 1.55; font-weight: 500; }
+        .menu-explainer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 12px; }
         .menu-exp-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 12px 14px; font-size: 12.5px; line-height: 1.55; color: rgba(255,255,255,0.88); display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.2s, background 0.2s; }
         .menu-exp-card:hover { border-color: rgba(116, 192, 252, 0.45); background: rgba(255,255,255,0.09); }
         .menu-exp-card strong { display: block; color: #ffd43b; font-size: 13px; margin-bottom: 4px; }
@@ -73,7 +70,6 @@
         .menu-quick-cities { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.12); font-size: 12px; color: rgba(255,255,255,0.78); }
         .menu-city-chip { padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: rgba(0,0,0,0.22); color: #e7f5ff; font-size: 11.5px; cursor: pointer; transition: all 0.2s; }
         .menu-city-chip:hover { background: #4dabf7; color: #0b192c; font-weight: 600; }
-        .menu-empty-msg { display: none; font-size: 12.5px; color: rgba(255,255,255,0.75); padding: 8px 0; }
 
         /* Ticker Financeiro Dinâmico Global */
         .market-ticker { width: 100%; max-width: 1100px; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(10px); border-radius: 14px; padding: 10px 15px; margin-bottom: 15px; display: flex; gap: 20px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; font-size: 13px; border: 1px solid rgba(255,255,255,0.1); }
@@ -86,17 +82,22 @@
         .app-container { width: 100%; max-width: 480px; background: rgba(11, 25, 44, 0.45); backdrop-filter: blur(20px); border-radius: 30px; overflow: visible; box-shadow: 0 10px 30px rgba(0,0,0,0.4); display: flex; flex-direction: column; position: relative; padding-bottom: 20px; }
         .app-container > *, .card-section, .calc-grid, .calc-row-2, .calc-field, .markets-grid, .market-status-card { min-width: 0; }
         
-        /* Barra de Pesquisa + Varredura em Tempo Real */
+        /* Barra de Pesquisa Moderna e Clássica com Lupa + Varredura em Tempo Real */
         .search-wrapper { position: relative; padding: 20px 20px 10px 20px; z-index: 50; }
         .search-box { display: flex; gap: 8px; align-items: center; }
-        .search-box input { flex: 1; padding: 12px 16px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255, 255, 255, 0.2); color: #fff; font-size: 15px; outline: none; min-width: 0; transition: border-color 0.2s, background 0.2s; }
-        .search-box input:focus { border-color: #74c0fc; background: rgba(255, 255, 255, 0.25); }
-        .search-box input::placeholder { color: rgba(255, 255, 255, 0.7); }
-        .search-box button { padding: 0 14px; height: 44px; border-radius: 20px; border: none; background: #fff; color: #0b192c; font-weight: bold; cursor: pointer; flex-shrink: 0; }
-        .btn-gps { background: rgba(116, 192, 252, 0.25) !important; color: #74c0fc !important; font-size: 17px; border: 1px solid rgba(116, 192, 252, 0.4) !important; }
-        .btn-fav { background: rgba(255,255,255,0.2) !important; color: #ffd43b !important; font-size: 17px; }
+        .search-input-shell { flex: 1; position: relative; display: flex; align-items: center; min-width: 0; }
+        .search-lupa-icon { position: absolute; left: 15px; width: 17px; height: 17px; color: rgba(255, 255, 255, 0.78); pointer-events: none; transition: color 0.2s; }
+        .search-input-shell input { width: 100%; height: 46px; padding: 0 16px 0 42px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(9, 20, 36, 0.58); color: #fff; font-size: 14.5px; outline: none; min-width: 0; transition: border-color 0.2s, background 0.2s, box-shadow 0.2s; }
+        .search-input-shell input:focus { border-color: #74c0fc; background: rgba(9, 20, 36, 0.78); box-shadow: 0 0 0 3px rgba(116, 192, 252, 0.16); }
+        .search-input-shell input:focus + .search-lupa-icon,
+        .search-input-shell:focus-within .search-lupa-icon { color: #74c0fc; }
+        .search-input-shell input::placeholder { color: rgba(255, 255, 255, 0.65); }
+        .search-box button { padding: 0 14px; height: 46px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255, 255, 255, 0.94); color: #0b192c; font-weight: 700; cursor: pointer; flex-shrink: 0; transition: background 0.2s, transform 0.15s; }
+        .search-box button:hover { background: #fff; }
+        .btn-gps { background: rgba(116, 192, 252, 0.22) !important; color: #74c0fc !important; font-size: 17px; border: 1px solid rgba(116, 192, 252, 0.4) !important; }
+        .btn-fav { background: rgba(255, 212, 59, 0.16) !important; color: #ffd43b !important; font-size: 17px; border: 1px solid rgba(255, 212, 59, 0.35) !important; }
 
-        .search-scan-dropdown { display: none; position: absolute; top: calc(100% - 4px); left: 20px; right: 20px; background: rgba(10, 22, 40, 0.98); backdrop-filter: blur(18px); border: 1px solid rgba(116, 192, 252, 0.35); border-radius: 18px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65); max-height: 360px; overflow-y: auto; z-index: 60; padding: 8px; }
+        .search-scan-dropdown { display: none; position: absolute; top: calc(100% - 2px); left: 20px; right: 20px; background: rgba(10, 22, 40, 0.98); backdrop-filter: blur(18px); border: 1px solid rgba(116, 192, 252, 0.35); border-radius: 16px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65); max-height: 360px; overflow-y: auto; z-index: 60; padding: 8px; }
         .search-scan-dropdown.open { display: block; }
         .scan-group-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #74c0fc; padding: 8px 10px 4px 10px; }
         .scan-result-item { width: 100%; text-align: left; background: transparent; border: none; border-radius: 12px; padding: 9px 12px; color: #fff; cursor: pointer; display: flex; flex-direction: column; gap: 2px; transition: background 0.15s; text-decoration: none; }
@@ -118,7 +119,7 @@
         .hero-context-note { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.1); font-size: 12.5px; line-height: 1.65; color: rgba(255, 255, 255, 0.88); }
         .hero-context-note p + p { margin-top: 6px; }
         
-        /* Mascote Globinho Moderno (Ampliado) */
+        /* Mascote Globinho Moderno */
         .mascot-stage { width: 100%; height: 184px; display: flex; justify-content: center; align-items: center; position: relative; margin: 14px 0 4px 0; }
         .mascot-svg { width: 172px; height: 172px; animation: globeFloat 3.4s ease-in-out infinite; filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.3)); }
         @keyframes globeFloat { 0%, 100% { transform: translateY(0px) rotate(-1deg); } 50% { transform: translateY(-7px) rotate(1.5deg); } }
@@ -191,7 +192,7 @@
         
         /* Guias Completos & Inteligência Editorial */
         .guides-wrapper { margin: 15px 20px; display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 20px; }
-        .guide-article { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 22px; padding: 26px; font-size: 14.5px; line-height: 1.8; color: rgba(255, 255, 255, 0.92); text-align: left; }
+        .guide-article { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 22px; padding: 26px; font-size: 14.5px; line-height: 1.8; color: rgba(255, 255, 255, 0.92); text-align: left; scroll-margin-top: 20px; }
         .guide-article h2 { font-size: 19px; color: #74c0fc; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
         .guide-article h3 { font-size: 15.5px; color: #ffd43b; margin-top: 18px; margin-bottom: 8px; }
         .guide-article p { margin-bottom: 14px; }
@@ -278,12 +279,11 @@
 
         <div class="menu-explainer-panel" id="menuExplainerPanel">
             <div class="menu-top-bar">
-                <p class="menu-panel-lead">Selecione uma guia, consulte centros de referência ou navegue direto para a seção desejada:</p>
-                <input type="search" id="menuFilterInput" class="menu-filter-input" placeholder="Filtrar guia no menu..." oninput="filtrarItensMenu(this.value)" aria-label="Filtrar guia no menu">
+                <p class="menu-panel-lead">Navegação rápida por ferramentas, praças financeiras, artigos editoriais e documentos institucionais:</p>
             </div>
             <div class="menu-explainer-grid" id="menuCardsGrid">
                 <!-- 1 -->
-                <div class="menu-exp-card" data-keywords="clima tempo hora dias previsao localidade gps">
+                <div class="menu-exp-card">
                     <div>
                         <strong>1. Clima e Horário Local</strong>
                         Temperatura atual, sensação térmica, previsão hora a hora, próximos dias e relógio local da cidade selecionada.
@@ -294,7 +294,7 @@
                     </div>
                 </div>
                 <!-- 2 -->
-                <div class="menu-exp-card" data-keywords="cambio moedas conversor bolsas mercado radar sessoes">
+                <div class="menu-exp-card">
                     <div>
                         <strong>2. Câmbio e Bolsas Globais</strong>
                         Conversor de moedas de referência, status das principais sessões de bolsas e hubs por cidade e moeda.
@@ -305,7 +305,7 @@
                     </div>
                 </div>
                 <!-- 3 -->
-                <div class="menu-exp-card" data-keywords="calculadoras juros compostos financiamento emprestimos parcelas price sac">
+                <div class="menu-exp-card">
                     <div>
                         <strong>3. Calculadoras Financeiras</strong>
                         Projeções de juros compostos com aportes mensais e simulação de parcelas nos modelos Price e SAC.
@@ -316,20 +316,9 @@
                     </div>
                 </div>
                 <!-- 4 -->
-                <div class="menu-exp-card" data-keywords="guias artigos sobre privacidade cookies termos aviso legal">
+                <div class="menu-exp-card">
                     <div>
-                        <strong>4. Guias e Documentos Legais</strong>
-                        Artigos sobre bolsas, câmbio, finanças e clima, além de informações institucionais e políticas.
-                    </div>
-                    <div class="menu-card-actions">
-                        <a href="#guidesWrapper" class="menu-choice-btn" onclick="fecharPainelMenu()">Ler guias</a>
-                        <button type="button" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu(); abrirModal('disclaimer')">Aviso legal</button>
-                    </div>
-                </div>
-                <!-- 5 (Nova guia adicionada) -->
-                <div class="menu-exp-card" data-keywords="favoritos gps localizacao salvar cidades atalhos">
-                    <div>
-                        <strong>5. Favoritos e Localização GPS</strong>
+                        <strong>4. Favoritos e Localização GPS</strong>
                         Use o GPS para detectar sua posição exata, salve até 4 cidades favoritas e alterne entre elas com rapidez.
                     </div>
                     <div class="menu-card-actions">
@@ -337,52 +326,68 @@
                         <button type="button" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu(); salvarCidadeAtual()">Salvar atual</button>
                     </div>
                 </div>
-                <!-- 6 (Nova guia adicionada) -->
-                <div class="menu-exp-card" data-keywords="hubs cambio moedas usd eur brl gbp jpy">
+                <!-- 5 -->
+                <div class="menu-exp-card">
                     <div>
-                        <strong>6. Hubs de Câmbio de Moedas</strong>
-                        Acesse páginas dedicadas de câmbio e contexto monetário por praça financeira internacional.
+                        <strong>5. Hubs de Câmbio e Bolsas</strong>
+                        Acesse páginas dedicadas de moedas e centros acionários globais como NYSE, LSE, TSE, B3, Xetra e HKEX.
                     </div>
                     <div class="menu-card-actions">
-                        <a href="#hubsSection" class="menu-choice-btn" onclick="fecharPainelMenu()">Ver hubs de câmbio</a>
-                        <a href="/pt/cambio/saopaulo.html" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu()">BRL - São Paulo</a>
+                        <a href="#hubsSection" class="menu-choice-btn" onclick="fecharPainelMenu()">Hubs de câmbio</a>
+                        <a href="#hubsSection" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu()">Hubs de bolsas</a>
                     </div>
                 </div>
-                <!-- 7 (Nova guia adicionada) -->
-                <div class="menu-exp-card" data-keywords="hubs bolsas acoes nyse lse tse b3 xetra hkex">
+                <!-- 6 (Novo artigo) -->
+                <div class="menu-exp-card">
                     <div>
-                        <strong>7. Hubs de Bolsas de Valores</strong>
-                        Explore centros acionários globais como NYSE, LSE, TSE, B3, Xetra, HKEX, SGX, Euronext, ASX e SIX.
+                        <strong>6. Artigo: Juros Compostos e Capitalização</strong>
+                        Como o tempo, a frequência dos aportes e a taxa efetiva atuam na formação de patrimônio no longo prazo.
                     </div>
                     <div class="menu-card-actions">
-                        <a href="#hubsSection" class="menu-choice-btn" onclick="fecharPainelMenu()">Ver bolsas</a>
-                        <a href="/pt/bolsas/newyork.html" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu()">NYSE - Nova York</a>
+                        <a href="#guide_compostos" class="menu-choice-btn" onclick="fecharPainelMenu()">Ler artigo</a>
                     </div>
                 </div>
-                <!-- 8 (Nova guia adicionada) -->
-                <div class="menu-exp-card" data-keywords="ticker cotacoes ao vivo bitcoin dolar euro">
+                <!-- 7 (Novo artigo) -->
+                <div class="menu-exp-card">
                     <div>
-                        <strong>8. Cotações e Ticker ao Vivo</strong>
-                        Acompanhe na faixa superior as cotações de referência de USD/BRL, EUR/USD e Bitcoin atualizadas periodicamente.
+                        <strong>7. Artigo: Sistemas Price e SAC</strong>
+                        Diferenças práticas entre parcelas constantes e amortização constante na composição de juros e saldo devedor.
                     </div>
                     <div class="menu-card-actions">
-                        <a href="#marketTicker" class="menu-choice-btn" onclick="fecharPainelMenu()">Ir ao ticker</a>
-                        <button type="button" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu(); carregarMercados()">Atualizar agora</button>
+                        <a href="#guide_amortizacao" class="menu-choice-btn" onclick="fecharPainelMenu()">Ler artigo</a>
                     </div>
                 </div>
-                <!-- 9 (Nova guia adicionada) -->
-                <div class="menu-exp-card" data-keywords="privacidade cookies termos uso lgpd gdpr sobre">
+                <!-- 8 (Novo artigo) -->
+                <div class="menu-exp-card">
                     <div>
-                        <strong>9. Privacidade, Cookies e Termos</strong>
-                        Consulte como tratamos cookies, geolocalização, políticas de privacidade, termos de uso e instalação do app.
+                        <strong>8. Artigo: Fusos Horários e UTC</strong>
+                        Como o horário universal coordenado organiza pregões internacionais, logística e janelas de liquidez.
                     </div>
                     <div class="menu-card-actions">
-                        <button type="button" class="menu-choice-btn" onclick="fecharPainelMenu(); abrirModal('privacy')">Privacidade</button>
-                        <button type="button" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu(); abrirModal('cookies')">Cookies</button>
+                        <a href="#guide_fusos" class="menu-choice-btn" onclick="fecharPainelMenu()">Ler artigo</a>
+                    </div>
+                </div>
+                <!-- 9 (Novo artigo) -->
+                <div class="menu-exp-card">
+                    <div>
+                        <strong>9. Artigo: Orçamento, Liquidez e Risco</strong>
+                        Estrutura de reserva financeira, controle de gastos fixos e adequação de prazos para maior estabilidade.
+                    </div>
+                    <div class="menu-card-actions">
+                        <a href="#guide_liquidez" class="menu-choice-btn" onclick="fecharPainelMenu()">Ler artigo</a>
+                    </div>
+                </div>
+                <!-- 10 (Novo artigo) -->
+                <div class="menu-exp-card">
+                    <div>
+                        <strong>10. Artigo: Inflação e Poder de Compra</strong>
+                        Como a variação geral dos preços afeta a renda real, as taxas de juros e a leitura de cotações.
+                    </div>
+                    <div class="menu-card-actions">
+                        <a href="#guide_inflacao" class="menu-choice-btn" onclick="fecharPainelMenu()">Ler artigo</a>
                     </div>
                 </div>
             </div>
-            <p class="menu-empty-msg" id="menuEmptyMsg">Nenhuma guia encontrada para o termo digitado.</p>
             <div class="menu-quick-cities">
                 <span>Consulta rápida de cidade:</span>
                 <button type="button" class="menu-city-chip" onclick="selecionarCidadeRapida(-23.5505, -46.6333, 'São Paulo, SP', 'America/Sao_Paulo')">São Paulo</button>
@@ -404,7 +409,13 @@
     <div class="app-container">
         <div class="search-wrapper" id="searchWrapper">
             <div class="search-box">
-                <input type="text" id="searchInput" placeholder="Buscar no site ou digitar cidade..." autocomplete="off" oninput="varrerSiteAoDigitar(this.value)" onfocus="varrerSiteAoDigitar(this.value)" onkeypress="if(event.key==='Enter') buscarCidade()">
+                <div class="search-input-shell">
+                    <input type="text" id="searchInput" placeholder="Buscar no site ou digitar cidade..." autocomplete="off" oninput="varrerSiteAoDigitar(this.value)" onfocus="varrerSiteAoDigitar(this.value)" onkeypress="if(event.key==='Enter') buscarCidade()">
+                    <svg class="search-lupa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7.5"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </div>
                 <button onclick="buscarCidade()" title="Buscar cidade">🔍</button>
                 <button class="btn-gps" onclick="usarLocalizacaoGPS()" title="Usar Minha Localização Exata 🎯">🎯</button>
                 <button class="btn-fav" onclick="salvarCidadeAtual()" title="Salvar Cidade ⭐">⭐</button>
@@ -593,9 +604,9 @@
             </div>
         </nav>
 
-        <!-- 6. Guias Completos & Inteligência Editorial (Renderizados já no HTML para SEO & AdSense) -->
+        <!-- 6. Guias Completos & Inteligência Editorial (10 Artigos Renderizados no HTML) -->
         <main class="guides-wrapper" id="guidesWrapper">
-            <article class="guide-article">
+            <article class="guide-article" id="guide_uso">
                 <h2>🧭 Como Usar o Global Metis no Dia a Dia</h2>
                 <p>Decisões cotidianas em logística, viagens, rotina urbana ou planejamento financeiro costumam depender de mais de um indicador ao mesmo tempo. Condições meteorológicas adversas alteram deslocamentos e prazos; diferenças de fuso horário afetam a coordenação entre mercados e equipes; simulações numéricas antecipadas ajudam a avaliar compromissos financeiros com maior clareza.</p>
                 <p>O Global Metis centraliza previsão do tempo, horário local, cotações de referência, status de sessões de bolsas e calculadoras financeiras em uma estrutura simples e direta, reduzindo a necessidade de consultar várias fontes isoladas.</p>
@@ -611,7 +622,8 @@
                     <strong>Recurso de favoritos:</strong> Utilize o botão <strong>⭐</strong> para salvar até quatro cidades e alternar rapidamente entre localidades monitoradas com frequência.
                 </div>
             </article>
-            <article class="guide-article">
+
+            <article class="guide-article" id="guide_bolsas">
                 <h2>📈 Guia Completo das Bolsas de Valores Globais e Sessões de Mercado</h2>
                 <p>Os mercados acionários operam em sequência ao longo da semana útil conforme os diferentes fusos horários. O encerramento ou a perda de ritmo em uma região frequentemente coincide com a abertura ou o ganho de liquidez em outra, transmitindo dados macroeconômicos, resultados corporativos e percepção de risco em escala global.</p>
                 <p>Compreender essa dinâmica ajuda a contextualizar oscilações intradiárias e a avaliar como notícias divulgadas em um continente podem repercutir horas depois em outras praças.</p>
@@ -629,7 +641,8 @@
                     <strong>Janela de sobreposição:</strong> O período de sobreposição entre Londres e Nova York (aproximadamente das 13h30 às 16h30 UTC) costuma concentrar maior volume de negociação e liquidez simultânea.
                 </div>
             </article>
-            <article class="guide-article">
+
+            <article class="guide-article" id="guide_cambio">
                 <h2>💱 Mercado de Câmbio (Forex) e Dinâmica Internacional das Moedas</h2>
                 <p>O mercado de câmbio opera de forma descentralizada e contínua entre bancos, instituições financeiras, empresas e participantes globais, determinando a taxa de conversão entre moedas em tempo real.</p>
                 <p>As taxas de câmbio refletem expectativas sobre juros, inflação, balança comercial, estabilidade institucional e fluxos internacionais de capital.</p>
@@ -644,7 +657,8 @@
                 <p>As cotações exibidas em painéis e conversores servem como referência de mercado. Em operações reais — como compras internacionais, transferências ou viagens — o custo final pode incluir spread cambial, tarifas de intermediação e tributos aplicáveis.</p>
                 <p>Recomenda-se utilizar a ferramenta para referência e comparação rápida, conferindo sempre as condições finais junto à instituição responsável pela operação.</p>
             </article>
-            <article class="guide-article">
+
+            <article class="guide-article" id="guide_saude">
                 <h2>💰 Saúde Financeira Pessoal e Resiliência Macroeconômica</h2>
                 <p>A saúde financeira pessoal depende de organização orçamentária, controle do endividamento e previsibilidade diante de oscilações econômicas, como variações na inflação ou nos juros.</p>
                 <p>Manter margem entre receitas e despesas e contar com reservas adequadas reduz a vulnerabilidade a imprevistos e melhora a capacidade de tomar decisões com critério.</p>
@@ -659,7 +673,8 @@
                 <h3>Leitura de Simulações Financeiras</h3>
                 <p>Na simulação de juros compostos, o prazo e a regularidade dos aportes ampliam o efeito da capitalização ao longo do tempo. Em financiamentos, comparar os sistemas Price (parcelas constantes) e SAC (amortização constante com parcelas decrescentes) permite avaliar a evolução do saldo devedor e o total de juros.</p>
             </article>
-            <article class="guide-article">
+
+            <article class="guide-article" id="guide_clima">
                 <h2>🌦️ Meteorologia de Alta Resolução e Impacto Econômico</h2>
                 <p>As condições meteorológicas têm relação direta com a atividade econômica, influenciando demanda energética, transporte, cadeias de suprimento e produção agrícola. A plataforma utiliza dados de previsão do <strong>Instituto Meteorológico da Noruega (MET Norway)</strong>.</p>
                 <p>Eventos térmicos extremos ou regimes atípicos de chuva afetam custos operacionais e preços em diferentes setores ao longo do ano.</p>
@@ -674,6 +689,75 @@
                 <div class="guide-highlight">
                     <strong>Aviso informativo:</strong> Os conteúdos, cotações, previsões e simulações disponibilizados nesta plataforma têm finalidade exclusivamente informativa e educativa, não constituindo aconselhamento financeiro, jurídico, contábil ou meteorológico profissional.
                 </div>
+            </article>
+
+            <!-- Artigo 6 -->
+            <article class="guide-article" id="guide_compostos">
+                <h2>📊 Juros Compostos na Prática: Tempo, Constância e Taxa Efetiva</h2>
+                <p>Os juros compostos incidem não apenas sobre o capital inicial, mas também sobre os juros acumulados em cada período anterior. Em horizontes curtos, a diferença em relação aos juros simples costuma parecer modesta; com o passar dos anos, a curva ganha inclinação mais acentuada.</p>
+                <p>Na prática, dois fatores costumam pesar mais do que a busca por pequenas diferenças pontuais de taxa: a disciplina nos aportes recorrentes e a permanência durante o prazo planejado.</p>
+                <h3>Elementos que Moldam o Resultado</h3>
+                <ul>
+                    <li><strong>Prazo de capitalização:</strong> Quanto maior o número de períodos compostos, maior o peso dos juros gerados sobre os próprios juros acumulados.</li>
+                    <li><strong>Aportes periódicos:</strong> Contribuições regulares aumentam a base sobre a qual a taxa incide a cada mês, reduzindo a dependência exclusiva de um valor inicial elevado.</li>
+                    <li><strong>Taxa nominal vs. taxa efetiva:</strong> Comparar taxas exige alinhar o período de referência (mensal ou anual) e considerar a conversão equivalente entre os intervalos.</li>
+                </ul>
+                <div class="guide-highlight">
+                    <strong>Como testar cenários:</strong> Na Calculadora de Juros Compostos, altere o prazo ou o aporte mensal mantendo a mesma taxa para observar como o tempo amplifica o saldo final.
+                </div>
+            </article>
+
+            <!-- Artigo 7 -->
+            <article class="guide-article" id="guide_amortizacao">
+                <h2>🏦 Sistemas de Amortização Price e SAC: Como Avaliar Parcelas e Juros</h2>
+                <p>Ao contratar um financiamento ou empréstimo parcelado, cada prestação combina duas partes: a amortização (redução do saldo devedor principal) e os juros (custo do dinheiro no período sobre o saldo restante).</p>
+                <p>Os sistemas Price e SAC distribuem essa relação de maneiras distintas ao longo do contrato, alterando o comportamento das parcelas mensais e o total de juros pagos até a quitação.</p>
+                <h3>Comparação Entre Price e SAC</h3>
+                <ul>
+                    <li><strong>Tabela Price (parcelas fixas):</strong> Mantém o valor da prestação constante do início ao fim. No começo, os juros representam fatia maior e a amortização avança mais lentamente.</li>
+                    <li><strong>Sistema SAC (amortização constante):</strong> Reduz o saldo devedor de forma linear a cada mês, fazendo com que os juros diminuam progressivamente e as parcelas sejam decrescentes.</li>
+                    <li><strong>Impacto no orçamento:</strong> A escolha depende da previsibilidade buscada para a prestação mensal e da capacidade de absorver parcelas iniciais mais altas no SAC.</li>
+                </ul>
+                <p>Antes de fechar qualquer operação de crédito, vale comparar simulações lado a lado e verificar condições adicionais como tarifas administrativas, seguros e tributos incidentes.</p>
+            </article>
+
+            <!-- Artigo 8 -->
+            <article class="guide-article" id="guide_fusos">
+                <h2>🕒 Fusos Horários, Horário UTC e Coordenação Global</h2>
+                <p>O Tempo Universal Coordenado (UTC) serve como referência neutra para sincronizar horários em diferentes regiões do planeta, evitando confusões causadas por deslocamentos regionais ou mudanças sazonais em determinados países.</p>
+                <p>Quando uma equipe, operação logística ou mesa de acompanhamento monitora cidades em continentes distintos, trabalhar com o relógio local de cada praça ao lado da referência UTC torna a leitura mais precisa.</p>
+                <h3>Boas Práticas em Agendas Multirregionais</h3>
+                <ul>
+                    <li><strong>Leitura dupla de horário:</strong> Compare o horário local exibido no topo do cartão com o fuso do seu próprio dispositivo antes de agendar compromissos.</li>
+                    <li><strong>Sequência de pregões:</strong> Ásia, Europa e Américas abrem e encerram em faixas distintas, criando janelas de transição com maior ou menor volume de notícias.</li>
+                    <li><strong>Planejamento operacional:</strong> Em entregas e viagens internacionais, considere tanto a diferença de horas quanto o ritmo diurno ou noturno da cidade de destino.</li>
+                </ul>
+            </article>
+
+            <!-- Artigo 9 -->
+            <article class="guide-article" id="guide_liquidez">
+                <h2>🛡️ Orçamento, Liquidez e Gestão de Risco no Planejamento</h2>
+                <p>A liquidez representa a facilidade e a rapidez com que um recurso pode ser utilizado para honrar compromissos sem perda relevante de valor ou necessidade de recorrer a crédito caro.</p>
+                <p>Um orçamento equilibrado separa os gastos essenciais previsíveis das despesas variáveis e define limites claros para compromissos de longo prazo, preservando margem de segurança.</p>
+                <h3>Pilares de Resiliência Financeira</h3>
+                <ul>
+                    <li><strong>Reserva de liquidez:</strong> Ter recursos acessíveis para emergências evita que imprevistos domésticos ou profissionais obriguem a desfazer posições em momentos desfavoráveis.</li>
+                    <li><strong>Comprometimento da renda:</strong> Somar parcelas de financiamentos e contas fixas ajuda a verificar se há folga suficiente para variações sazonais de despesas.</li>
+                    <li><strong>Horizonte de cada objetivo:</strong> Metas de curto prazo pedem maior estabilidade e disponibilidade imediata; objetivos de longo prazo comportam maior planejamento gradual.</li>
+                </ul>
+            </article>
+
+            <!-- Artigo 10 -->
+            <article class="guide-article" id="guide_inflacao">
+                <h2>📉 Inflação, Poder de Compra e Leitura de Indicadores Econômicos</h2>
+                <p>A inflação mede a variação geral dos preços de bens e serviços ao longo do tempo. Quando o nível de preços sobe, uma mesma quantia nominal compra menos itens do que comprava anteriormente, reduzindo o poder de compra.</p>
+                <p>Por isso, avaliar ganhos, custos ou metas apenas em valores nominais pode distorcer a percepção real: o ganho real considera o avanço do capital acima da perda inflacionária do período.</p>
+                <h3>Como Interpretar Indicadores no Cotidiano</h3>
+                <ul>
+                    <li><strong>Cesta de consumo individual:</strong> O impacto da inflação varia conforme o peso de itens como moradia, alimentação, energia e transporte no orçamento de cada pessoa ou família.</li>
+                    <li><strong>Juros e expectativas:</strong> Bancos centrais ajustam taxas básicas em resposta às pressões inflacionárias e ao ritmo da atividade econômica, influenciando crédito e câmbio.</li>
+                    <li><strong>Comparação internacional:</strong> Diferenças de inflação e de juros entre países ajudam a explicar parte da trajetória das taxas de câmbio ao longo do tempo.</li>
+                </ul>
             </article>
         </main>
     </div>
@@ -737,14 +821,6 @@
                 trigger.classList.toggle('active-trigger', vaiAbrir);
                 trigger.setAttribute('aria-expanded', vaiAbrir ? 'true' : 'false');
             }
-            if (vaiAbrir) {
-                const filterInput = document.getElementById('menuFilterInput');
-                if (filterInput) {
-                    filterInput.value = '';
-                    filtrarItensMenu('');
-                    setTimeout(() => filterInput.focus(), 50);
-                }
-            }
         }
 
         function fecharPainelMenu() {
@@ -754,25 +830,6 @@
             if (trigger) {
                 trigger.classList.remove('active-trigger');
                 trigger.setAttribute('aria-expanded', 'false');
-            }
-        }
-
-        function filtrarItensMenu(termo) {
-            const query = (termo || '').trim().toLowerCase();
-            const cards = document.querySelectorAll('#menuCardsGrid .menu-exp-card');
-            const emptyMsg = document.getElementById('menuEmptyMsg');
-            let visiveis = 0;
-
-            cards.forEach(card => {
-                const textoCard = (card.innerText || '').toLowerCase();
-                const keywords = (card.getAttribute('data-keywords') || '').toLowerCase();
-                const match = !query || textoCard.includes(query) || keywords.includes(query);
-                card.style.display = match ? 'flex' : 'none';
-                if (match) visiveis++;
-            });
-
-            if (emptyMsg) {
-                emptyMsg.style.display = visiveis === 0 ? 'block' : 'none';
             }
         }
 
@@ -841,13 +898,13 @@
                 }
             });
 
-            // 2. Guias editoriais
+            // 2. Guias e artigos editoriais
             document.querySelectorAll('#guidesWrapper .guide-article').forEach((art, idx) => {
                 const h2 = art.querySelector('h2');
-                const titulo = h2 ? h2.innerText.trim() : `Guia ${idx + 1}`;
+                const titulo = h2 ? h2.innerText.trim() : `Artigo ${idx + 1}`;
                 if (!art.id) art.id = `guideArticle_${idx + 1}`;
                 itens.push({
-                    categoria: 'Guia',
+                    categoria: 'Artigo',
                     titulo,
                     trecho: art.innerText.replace(/\s+/g, ' ').trim(),
                     tipo: 'scroll',
@@ -1061,88 +1118,6 @@
                 hubsStocksTitle: "📈 Hubs de Bolsas de Valores",
                 locatingText: "📍 Localizando GPS...",
                 gpsDenied: "Permita o acesso à localização nas configurações do navegador ou busque sua cidade manualmente.",
-                guidesHtml: `
-                    <article class="guide-article">
-                        <h2>🧭 Como Usar o Global Metis no Dia a Dia</h2>
-                        <p>Decisões cotidianas em logística, viagens, rotina urbana ou planejamento financeiro costumam depender de mais de um indicador ao mesmo tempo. Condições meteorológicas adversas alteram deslocamentos e prazos; diferenças de fuso horário afetam a coordenação entre mercados e equipes; simulações numéricas antecipadas ajudam a avaliar compromissos financeiros com maior clareza.</p>
-                        <p>O Global Metis centraliza previsão do tempo, horário local, cotações de referência, status de sessões de bolsas e calculadoras financeiras em uma estrutura simples e direta, reduzindo a necessidade de consultar várias fontes isoladas.</p>
-                        <p>Ao combinar dados ambientais de curto prazo com ferramentas de cálculo e referência de mercado, a plataforma apoia tanto consultas pontuais quanto o acompanhamento recorrente de cidades e moedas relevantes para o seu dia a dia.</p>
-                        <h3>Aplicações Práticas na Rotina e no Planejamento</h3>
-                        <ul>
-                            <li><strong>Rotina local e deslocamentos:</strong> A previsão por hora e a probabilidade de chuva auxiliam na programação de trajetos, entregas e compromissos externos.</li>
-                            <li><strong>Coordenação entre fusos horários:</strong> A comparação entre o relógio local da cidade consultada e o Radar de Sessões das Bolsas facilita o acompanhamento de agendas internacionais.</li>
-                            <li><strong>Simulação de cenários financeiros:</strong> As calculadoras de juros compostos e financiamentos permitem testar valores, prazos e taxas para compreender o impacto no orçamento.</li>
-                            <li><strong>Navegação por praças financeiras:</strong> Os hubs de câmbio e bolsas organizam o acesso a páginas temáticas por moeda e centro financeiro.</li>
-                        </ul>
-                        <div class="guide-highlight">
-                            <strong>Recurso de favoritos:</strong> Utilize o botão <strong>⭐</strong> para salvar até quatro cidades e alternar rapidamente entre localidades monitoradas com frequência.
-                        </div>
-                    </article>
-                    <article class="guide-article">
-                        <h2>📈 Guia Completo das Bolsas de Valores Globais e Sessões de Mercado</h2>
-                        <p>Os mercados acionários operam em sequência ao longo da semana útil conforme os diferentes fusos horários. O encerramento ou a perda de ritmo em uma região frequentemente coincide com a abertura ou o ganho de liquidez em outra, transmitindo dados macroeconômicos, resultados corporativos e percepção de risco em escala global.</p>
-                        <p>Compreender essa dinâmica ajuda a contextualizar oscilações intradiárias e a avaliar como notícias divulgadas em um continente podem repercutir horas depois em outras praças.</p>
-                        <p>Além da abertura e do fechamento formais, a transição entre sessões costuma trazer mudanças de volume, ajustes de posições e reação a indicadores divulgados antes ou durante os pregões.</p>
-                        <h3>Principais Centros Financeiros Globais</h3>
-                        <ul>
-                            <li><strong>Bolsa de Nova York (NYSE) e NASDAQ:</strong> Referência central do mercado acionário norte-americano, com elevada liquidez e ampla influência sobre ativos globais.</li>
-                            <li><strong>Bolsa de Londres (LSE):</strong> Praça relevante na transição entre os mercados asiáticos e norte-americanos, concentrando fluxos internacionais e pares de moedas.</li>
-                            <li><strong>Bolsa de Tóquio (TSE):</strong> Indicador relevante da atividade na Ásia, sensível a dados de exportação, política monetária do Japão e variações do iene.</li>
-                            <li><strong>B3 (Brasil, Bolsa, Balcão — São Paulo):</strong> Principal ambiente de negociação da América Latina, refletindo juros domésticos, fluxo de capital externo e desempenho de commodities.</li>
-                        </ul>
-                        <h3>Fatores Além da Variação Diária</h3>
-                        <p>Oscilações de curto prazo devem ser analisadas junto a fundamentos mais amplos, como inflação, trajetória das taxas de juros, balanços financeiros das empresas e condições globais de liquidez.</p>
-                        <div class="guide-highlight">
-                            <strong>Janela de sobreposição:</strong> O período de sobreposição entre Londres e Nova York (aproximadamente das 13h30 às 16h30 UTC) costuma concentrar maior volume de negociação e liquidez simultânea.
-                        </div>
-                    </article>
-                    <article class="guide-article">
-                        <h2>💱 Mercado de Câmbio (Forex) e Dinâmica Internacional das Moedas</h2>
-                        <p>O mercado de câmbio opera de forma descentralizada e contínua entre bancos, instituições financeiras, empresas e participantes globais, determinando a taxa de conversão entre moedas em tempo real.</p>
-                        <p>As taxas de câmbio refletem expectativas sobre juros, inflação, balança comercial, estabilidade institucional e fluxos internacionais de capital.</p>
-                        <p>Como moedas são negociadas em pares, uma variação observada em determinada cotação pode refletir tanto eventos na moeda base quanto mudanças na moeda de cotação.</p>
-                        <h3>Principais Determinantes das Taxas de Câmbio</h3>
-                        <ul>
-                            <li><strong>Política monetária e juros:</strong> Diferenciais de juros e sinalizações dos bancos centrais influenciam a atratividade relativa das moedas e o custo de financiamento.</li>
-                            <li><strong>Inflação e poder de compra:</strong> Taxas de inflação mais elevadas tendem a pressionar o valor real da moeda no médio e longo prazo em relação a economias com maior estabilidade de preços.</li>
-                            <li><strong>Comércio exterior e commodities:</strong> Preços internacionais de energia, metais e produtos agrícolas impactam os termos de troca de países exportadores e importadores.</li>
-                        </ul>
-                        <h3>Cotação de Referência e Custo Efetivo</h3>
-                        <p>As cotações exibidas em painéis e conversores servem como referência de mercado. Em operações reais — como compras internacionais, transferências ou viagens — o custo final pode incluir spread cambial, tarifas de intermediação e tributos aplicáveis.</p>
-                        <p>Recomenda-se utilizar a ferramenta para referência e comparação rápida, conferindo sempre as condições finais junto à instituição responsável pela operação.</p>
-                    </article>
-                    <article class="guide-article">
-                        <h2>💰 Saúde Financeira Pessoal e Resiliência Macroeconômica</h2>
-                        <p>A saúde financeira pessoal depende de organização orçamentária, controle do endividamento e previsibilidade diante de oscilações econômicas, como variações na inflação ou nos juros.</p>
-                        <p>Manter margem entre receitas e despesas e contar com reservas adequadas reduz a vulnerabilidade a imprevistos e melhora a capacidade de tomar decisões com critério.</p>
-                        <p>Planejar com antecedência ajuda a evitar decisões apressadas em momentos de aperto no crédito ou de maior pressão inflacionária sobre gastos essenciais.</p>
-                        <h3>Práticas Fundamentais de Organização Financeira</h3>
-                        <ul>
-                            <li><strong>Reserva de emergência e diversificação:</strong> Manter recursos líquidos equivalentes a vários meses de despesas essenciais ajuda a absorver imprevistos. Em cenários de variação cambial, a exposição a moedas de referência pode compor estratégias de preservação de poder de compra.</li>
-                            <li><strong>Controle e alocação do orçamento:</strong> Separar despesas fixas, custos variáveis e metas de poupança ou amortização contribui para evitar o comprometimento excessivo da renda mensal.</li>
-                            <li><strong>Preservação frente à inflação:</strong> A perda gradual do poder de compra exige atenção ao rendimento real das alternativas escolhidas, respeitando horizonte de tempo e perfil de risco.</li>
-                            <li><strong>Gestão de dívidas e risco:</strong> Linhas de crédito com juros elevados devem ser priorizadas na quitação, e ativos com maior volatilidade exigem compatibilidade com o prazo do objetivo.</li>
-                        </ul>
-                        <h3>Leitura de Simulações Financeiras</h3>
-                        <p>Na simulação de juros compostos, o prazo e a regularidade dos aportes ampliam o efeito da capitalização ao longo do tempo. Em financiamentos, comparar os sistemas Price (parcelas constantes) e SAC (amortização constante com parcelas decrescentes) permite avaliar a evolução do saldo devedor e o total de juros.</p>
-                    </article>
-                    <article class="guide-article">
-                        <h2>🌦️ Meteorologia de Alta Resolução e Impacto Econômico</h2>
-                        <p>As condições meteorológicas têm relação direta com a atividade econômica, influenciando demanda energética, transporte, cadeias de suprimento e produção agrícola. A plataforma utiliza dados de previsão do <strong>Instituto Meteorológico da Noruega (MET Norway)</strong>.</p>
-                        <p>Eventos térmicos extremos ou regimes atípicos de chuva afetam custos operacionais e preços em diferentes setores ao longo do ano.</p>
-                        <p>Para quem acompanha regiões distantes ou cadeias logísticas conectadas a outros países, cruzar o clima local com os horários de operação econômica ajuda a antecipar gargalos.</p>
-                        <h3>Setores Sensíveis às Condições Atmosféricas</h3>
-                        <ul>
-                            <li><strong>Energia e infraestrutura:</strong> Ondas de calor ou frio intenso elevam a demanda por refrigeração, aquecimento e geração de energia.</li>
-                            <li><strong>Agricultura e cadeias de abastecimento:</strong> Volume de chuvas, umidade do solo e temperatura afetam o desenvolvimento de safras e a logística de escoamento.</li>
-                            <li><strong>Transporte e logística:</strong> Chuvas intensas, neblina, neve ou ventos fortes podem impactar rotas rodoviárias, marítimas e aéreas.</li>
-                        </ul>
-                        <p>Em diferentes regiões do globo, variações climáticas influenciam tanto o consumo energético quanto a oferta de commodities agrícolas, tornando o acompanhamento meteorológico um complemento útil para a leitura do cenário econômico.</p>
-                        <div class="guide-highlight">
-                            <strong>Aviso informativo:</strong> Os conteúdos, cotações, previsões e simulações disponibilizados nesta plataforma têm finalidade exclusivamente informativa e educativa, não constituindo aconselhamento financeiro, jurídico, contábil ou meteorológico profissional.
-                        </div>
-                    </article>
-                `,
                 modals: {
                     about: { 
                         title: "Sobre o Global Weather & Markets Intelligence", 
@@ -1241,9 +1216,6 @@
             document.getElementById('btnAccept').innerText = t.accept;
             document.getElementById('txtLoadingMarkets').innerText = t.loadingMarkets;
             document.getElementById('footerCredits').innerHTML = t.credits;
-            if (t.guidesHtml) {
-                document.getElementById('guidesWrapper').innerHTML = t.guidesHtml;
-            }
 
             atualizarRadarBolsas();
             converterMoedas();
