@@ -101,15 +101,22 @@
         .temp-main { font-size: 72px; font-weight: 300; line-height: 1; margin-bottom: 5px; }
         .condition-text { font-size: 22px; font-weight: 500; margin-bottom: 12px; }
         .temp-min-max, .feels-like, .summary-box { font-size: 14px; color: rgba(255, 255, 255, 0.85); margin-bottom: 6px; line-height: 1.5; }
-        .hero-context-note { margin-top: 12px; padding: 11px 13px; border-radius: 14px; background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.1); font-size: 12.5px; line-height: 1.6; color: rgba(255, 255, 255, 0.88); }
+        .hero-context-note { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.1); font-size: 12.5px; line-height: 1.65; color: rgba(255, 255, 255, 0.88); }
+        .hero-context-note p + p { margin-top: 6px; }
         
-        .mascot-stage { width: 100%; height: 140px; display: flex; justify-content: center; align-items: center; position: relative; margin: 10px 0; }
-        .mascot-svg { width: 130px; height: 130px; animation: breathe 3s ease-in-out infinite; }
-        @keyframes breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+        /* Mascote Globinho Moderno */
+        .mascot-stage { width: 100%; height: 152px; display: flex; justify-content: center; align-items: center; position: relative; margin: 12px 0 6px 0; }
+        .mascot-svg { width: 144px; height: 144px; animation: globeFloat 3.4s ease-in-out infinite; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.28)); }
+        @keyframes globeFloat { 0%, 100% { transform: translateY(0px) rotate(-1deg); } 50% { transform: translateY(-7px) rotate(1.5deg); } }
+        .globe-orbit-ring { transform-origin: 60px 66px; animation: orbitTilt 7s ease-in-out infinite; }
+        @keyframes orbitTilt { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(-4deg); } }
+        .rain-drop-anim { animation: dropFall 1.3s linear infinite; }
+        .rain-drop-anim-delay { animation: dropFall 1.3s linear 0.65s infinite; }
+        @keyframes dropFall { 0% { transform: translateY(-4px); opacity: 0.95; } 100% { transform: translateY(10px); opacity: 0.15; } }
         
         .card-section { background: rgba(255, 255, 255, 0.12); margin: 10px 20px; border-radius: 20px; padding: 16px; overflow-wrap: break-word; scroll-margin-top: 20px; }
         .section-title { font-size: 15px; color: #fff; margin-bottom: 12px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
-        .section-lead { font-size: 12.5px; line-height: 1.6; color: rgba(255, 255, 255, 0.84); margin-bottom: 12px; }
+        .section-lead { font-size: 12.5px; line-height: 1.65; color: rgba(255, 255, 255, 0.85); margin-bottom: 12px; }
         
         /* Favoritos Chips com botão X para excluir */
         .favorites-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 5px; margin: 0 20px 10px 20px; scrollbar-width: none; }
@@ -225,8 +232,8 @@
             .search-box { grid-column: span 2; padding: 10px 0; }
             .favorites-bar { grid-column: span 2; margin: 0 0 10px 0; }
             .hero-section { grid-column: 1; padding: 10px; }
-            .mascot-stage { height: 160px; }
-            .mascot-svg { width: 150px; height: 150px; }
+            .mascot-stage { height: 170px; }
+            .mascot-svg { width: 160px; height: 160px; }
             .adsense-box { grid-column: span 2; margin: 10px 0; }
             .card-section { margin: 0; }
             .hubs-section { grid-column: span 2; margin: 10px 0; }
@@ -341,7 +348,8 @@
             <div class="feels-like" id="feelsLike">Sensação térmica de 21°</div>
             <div class="summary-box" id="summaryBox">Sincronizando previsão local...</div>
             <div class="hero-context-note" id="heroContextNote">
-                <strong>Visão geral da plataforma:</strong> O Global Metis reúne dados meteorológicos locais, fuso horário da cidade selecionada, cotações de referência, radar de bolsas e calculadoras financeiras em uma estrutura única para consulta rápida e acompanhamento diário.
+                <p><strong>Visão geral da plataforma:</strong> O Global Metis reúne dados meteorológicos locais, fuso horário da cidade selecionada, cotações de referência, radar de bolsas e calculadoras financeiras em uma estrutura única para consulta rápida e acompanhamento diário.</p>
+                <p><strong>Leitura integrada:</strong> Acompanhe as variações térmicas ao longo do dia enquanto compara janelas de negociação em diferentes regiões e simula cenários no seu orçamento.</p>
             </div>
             <div class="mascot-stage" id="mascotStage"></div>
         </div>
@@ -350,12 +358,12 @@
         
         <div class="card-section" id="cardHourlySection">
             <div class="section-title" id="titleHourly">Previsão Hora a Hora</div>
-            <p class="section-lead" id="leadHourly">Acompanhe a evolução da temperatura e a chance de chuva nas próximas horas para planejar deslocamentos, entregas e atividades externas.</p>
+            <p class="section-lead" id="leadHourly">Acompanhe a evolução da temperatura e a chance de chuva nas próximas horas para planejar deslocamentos, entregas e atividades externas. Mudanças bruscas de temperatura e umidade costumam exigir ajustes de rota e agenda ao longo do dia.</p>
             <div class="hourly-scroll" id="hourlyScroll"></div>
         </div>
         <div class="card-section" id="cardDailySection">
             <div class="section-title" id="titleDaily">Próximos Dias</div>
-            <p class="section-lead" id="leadDaily">Temperaturas máximas e mínimas esperadas para os próximos dias com base nos modelos atmosféricos disponíveis.</p>
+            <p class="section-lead" id="leadDaily">Temperaturas máximas e mínimas esperadas para os próximos dias com base nos modelos atmosféricos disponíveis, ajudando a antecipar semanas de maior calor, frio ou instabilidade.</p>
             <div id="dailyContainer"></div>
         </div>
 
@@ -377,12 +385,15 @@
         <!-- 2. Radar de Sessões das Bolsas Mundiais -->
         <div class="card-section" id="cardRadarSection">
             <div class="section-title" id="titleMarketsRadar">🌐 Radar de Sessões das Bolsas Globais</div>
-            <p class="section-lead" id="leadRadar">Situação operacional estimada das principais bolsas de valores de acordo com o horário UTC e dias úteis.</p>
+            <p class="section-lead" id="leadRadar">Situação operacional estimada das principais bolsas de valores de acordo com o horário UTC e dias úteis. Observar o encadeamento entre Ásia, Europa e Américas facilita o acompanhamento do ritmo global de liquidez.</p>
             <div class="markets-grid" id="marketsGrid">
                 <div class="market-status-card"><span id="txtNyse">NYSE (Nova York)</span><span id="statusNYSE">🟢 Aberta</span></div>
                 <div class="market-status-card"><span id="txtLse">LSE (Londres)</span><span id="statusLSE">🟢 Aberta</span></div>
                 <div class="market-status-card"><span id="txtTse">TSE (Tóquio)</span><span id="statusTSE">🔴 Fechada</span></div>
                 <div class="market-status-card"><span id="txtB3">B3 (São Paulo)</span><span id="statusB3">🟢 Aberta</span></div>
+            </div>
+            <div class="tool-info">
+                <p><strong>Referência de funcionamento:</strong> As janelas exibidas consideram pregões regulares de segunda a sexta-feira em UTC, sem descontar feriados locais específicos de cada país.</p>
             </div>
         </div>
 
@@ -475,7 +486,7 @@
         <!-- 5. Hubs Globais SEO (apontando para /pt/cambio/ e /pt/bolsas/) -->
         <nav class="hubs-section" aria-label="Hubs Financeiros e de Câmbio Globais">
             <h3 id="hubsMainTitle">🌍 Hubs Globais Financeiros e de Câmbio</h3>
-            <p class="hubs-intro">Cada hub reúne contexto local de moeda, horários de mercado e leitura econômica por centro financeiro. Utilize os links abaixo para navegar entre praças específicas e moedas de referência.</p>
+            <p class="hubs-intro">Cada hub reúne contexto local de moeda, horários de mercado e leitura econômica por centro financeiro. Utilize os links abaixo para navegar entre praças específicas, moedas de referência e sessões de negociação que conectam economias regionais ao cenário global.</p>
             <div class="hubs-grid">
                 <div class="hub-group">
                     <h4 id="hubsCurrencyTitle">💱 Hubs de Câmbio de Moedas</h4>
@@ -515,6 +526,7 @@
                 <h2>🧭 Como Usar o Global Metis no Dia a Dia</h2>
                 <p>Decisões cotidianas em logística, viagens, rotina urbana ou planejamento financeiro costumam depender de mais de um indicador ao mesmo tempo. Condições meteorológicas adversas alteram deslocamentos e prazos; diferenças de fuso horário afetam a coordenação entre mercados e equipes; simulações numéricas antecipadas ajudam a avaliar compromissos financeiros com maior clareza.</p>
                 <p>O Global Metis centraliza previsão do tempo, horário local, cotações de referência, status de sessões de bolsas e calculadoras financeiras em uma estrutura simples e direta, reduzindo a necessidade de consultar várias fontes isoladas.</p>
+                <p>Ao combinar dados ambientais de curto prazo com ferramentas de cálculo e referência de mercado, a plataforma apoia tanto consultas pontuais quanto o acompanhamento recorrente de cidades e moedas relevantes para o seu dia a dia.</p>
                 <h3>Aplicações Práticas na Rotina e no Planejamento</h3>
                 <ul>
                     <li><strong>Rotina local e deslocamentos:</strong> A previsão por hora e a probabilidade de chuva auxiliam na programação de trajetos, entregas e compromissos externos.</li>
@@ -530,6 +542,7 @@
                 <h2>📈 Guia Completo das Bolsas de Valores Globais e Sessões de Mercado</h2>
                 <p>Os mercados acionários operam em sequência ao longo da semana útil conforme os diferentes fusos horários. O encerramento ou a perda de ritmo em uma região frequentemente coincide com a abertura ou o ganho de liquidez em outra, transmitindo dados macroeconômicos, resultados corporativos e percepção de risco em escala global.</p>
                 <p>Compreender essa dinâmica ajuda a contextualizar oscilações intradiárias e a avaliar como notícias divulgadas em um continente podem repercutir horas depois em outras praças.</p>
+                <p>Além da abertura e do fechamento formais, a transição entre sessões costuma trazer mudanças de volume, ajustes de posições e reação a indicadores divulgados antes ou durante os pregões.</p>
                 <h3>Principais Centros Financeiros Globais</h3>
                 <ul>
                     <li><strong>Bolsa de Nova York (NYSE) e NASDAQ:</strong> Referência central do mercado acionário norte-americano, com elevada liquidez e ampla influência sobre ativos globais.</li>
@@ -547,6 +560,7 @@
                 <h2>💱 Mercado de Câmbio (Forex) e Dinâmica Internacional das Moedas</h2>
                 <p>O mercado de câmbio opera de forma descentralizada e contínua entre bancos, instituições financeiras, empresas e participantes globais, determinando a taxa de conversão entre moedas em tempo real.</p>
                 <p>As taxas de câmbio refletem expectativas sobre juros, inflação, balança comercial, estabilidade institucional e fluxos internacionais de capital.</p>
+                <p>Como moedas são negociadas em pares, uma variação observada em determinada cotação pode refletir tanto eventos na moeda base quanto mudanças na moeda de cotação.</p>
                 <h3>Principais Determinantes das Taxas de Câmbio</h3>
                 <ul>
                     <li><strong>Política monetária e juros:</strong> Diferenciais de juros e sinalizações dos bancos centrais influenciam a atratividade relativa das moedas e o custo de financiamento.</li>
@@ -561,6 +575,7 @@
                 <h2>💰 Saúde Financeira Pessoal e Resiliência Macroeconômica</h2>
                 <p>A saúde financeira pessoal depende de organização orçamentária, controle do endividamento e previsibilidade diante de oscilações econômicas, como variações na inflação ou nos juros.</p>
                 <p>Manter margem entre receitas e despesas e contar com reservas adequadas reduz a vulnerabilidade a imprevistos e melhora a capacidade de tomar decisões com critério.</p>
+                <p>Planejar com antecedência ajuda a evitar decisões apressadas em momentos de aperto no crédito ou de maior pressão inflacionária sobre gastos essenciais.</p>
                 <h3>Práticas Fundamentais de Organização Financeira</h3>
                 <ul>
                     <li><strong>Reserva de emergência e diversificação:</strong> Manter recursos líquidos equivalentes a vários meses de despesas essenciais ajuda a absorver imprevistos. Em cenários de variação cambial, a exposição a moedas de referência pode compor estratégias de preservação de poder de compra.</li>
@@ -575,6 +590,7 @@
                 <h2>🌦️ Meteorologia de Alta Resolução e Impacto Econômico</h2>
                 <p>As condições meteorológicas têm relação direta com a atividade econômica, influenciando demanda energética, transporte, cadeias de suprimento e produção agrícola. A plataforma utiliza dados de previsão do <strong>Instituto Meteorológico da Noruega (MET Norway)</strong>.</p>
                 <p>Eventos térmicos extremos ou regimes atípicos de chuva afetam custos operacionais e preços em diferentes setores ao longo do ano.</p>
+                <p>Para quem acompanha regiões distantes ou cadeias logísticas conectadas a outros países, cruzar o clima local com os horários de operação econômica ajuda a antecipar gargalos.</p>
                 <h3>Setores Sensíveis às Condições Atmosféricas</h3>
                 <ul>
                     <li><strong>Energia e infraestrutura:</strong> Ondas de calor ou frio intenso elevam a demanda por refrigeração, aquecimento e geração de energia.</li>
@@ -747,7 +763,7 @@
                 titleConv: "💱 Conversor de Moedas Instantâneo",
                 convInfoHtml: `
                     <p><strong>Finalidade:</strong> Comparar valores entre moedas para viagens, compras internacionais e acompanhamento de taxas de referência.</p>
-                    <p><strong>Como utilizar:</strong> Insira o montante, selecione a moeda base (USD, EUR ou BRL) e visualize os valores equivalentes.</p>
+                    <p><strong>Como utilizar:</strong> Insira o montante, selecione a moeda base (USD, EUR ou BRL) e visualize os valores equivalentes em tempo real.</p>
                     <p><strong>Observação:</strong> Cotações de referência periódicas; spreads bancários, tarifas e impostos podem alterar o valor final da operação.</p>
                 `,
                 titleMarketsRadar: "🌐 Radar de Sessões das Bolsas Globais",
@@ -801,6 +817,7 @@
                         <h2>🧭 Como Usar o Global Metis no Dia a Dia</h2>
                         <p>Decisões cotidianas em logística, viagens, rotina urbana ou planejamento financeiro costumam depender de mais de um indicador ao mesmo tempo. Condições meteorológicas adversas alteram deslocamentos e prazos; diferenças de fuso horário afetam a coordenação entre mercados e equipes; simulações numéricas antecipadas ajudam a avaliar compromissos financeiros com maior clareza.</p>
                         <p>O Global Metis centraliza previsão do tempo, horário local, cotações de referência, status de sessões de bolsas e calculadoras financeiras em uma estrutura simples e direta, reduzindo a necessidade de consultar várias fontes isoladas.</p>
+                        <p>Ao combinar dados ambientais de curto prazo com ferramentas de cálculo e referência de mercado, a plataforma apoia tanto consultas pontuais quanto o acompanhamento recorrente de cidades e moedas relevantes para o seu dia a dia.</p>
                         <h3>Aplicações Práticas na Rotina e no Planejamento</h3>
                         <ul>
                             <li><strong>Rotina local e deslocamentos:</strong> A previsão por hora e a probabilidade de chuva auxiliam na programação de trajetos, entregas e compromissos externos.</li>
@@ -816,6 +833,7 @@
                         <h2>📈 Guia Completo das Bolsas de Valores Globais e Sessões de Mercado</h2>
                         <p>Os mercados acionários operam em sequência ao longo da semana útil conforme os diferentes fusos horários. O encerramento ou a perda de ritmo em uma região frequentemente coincide com a abertura ou o ganho de liquidez em outra, transmitindo dados macroeconômicos, resultados corporativos e percepção de risco em escala global.</p>
                         <p>Compreender essa dinâmica ajuda a contextualizar oscilações intradiárias e a avaliar como notícias divulgadas em um continente podem repercutir horas depois em outras praças.</p>
+                        <p>Além da abertura e do fechamento formais, a transição entre sessões costuma trazer mudanças de volume, ajustes de posições e reação a indicadores divulgados antes ou durante os pregões.</p>
                         <h3>Principais Centros Financeiros Globais</h3>
                         <ul>
                             <li><strong>Bolsa de Nova York (NYSE) e NASDAQ:</strong> Referência central do mercado acionário norte-americano, com elevada liquidez e ampla influência sobre ativos globais.</li>
@@ -833,6 +851,7 @@
                         <h2>💱 Mercado de Câmbio (Forex) e Dinâmica Internacional das Moedas</h2>
                         <p>O mercado de câmbio opera de forma descentralizada e contínua entre bancos, instituições financeiras, empresas e participantes globais, determinando a taxa de conversão entre moedas em tempo real.</p>
                         <p>As taxas de câmbio refletem expectativas sobre juros, inflação, balança comercial, estabilidade institucional e fluxos internacionais de capital.</p>
+                        <p>Como moedas são negociadas em pares, uma variação observada em determinada cotação pode refletir tanto eventos na moeda base quanto mudanças na moeda de cotação.</p>
                         <h3>Principais Determinantes das Taxas de Câmbio</h3>
                         <ul>
                             <li><strong>Política monetária e juros:</strong> Diferenciais de juros e sinalizações dos bancos centrais influenciam a atratividade relativa das moedas e o custo de financiamento.</li>
@@ -847,6 +866,7 @@
                         <h2>💰 Saúde Financeira Pessoal e Resiliência Macroeconômica</h2>
                         <p>A saúde financeira pessoal depende de organização orçamentária, controle do endividamento e previsibilidade diante de oscilações econômicas, como variações na inflação ou nos juros.</p>
                         <p>Manter margem entre receitas e despesas e contar com reservas adequadas reduz a vulnerabilidade a imprevistos e melhora a capacidade de tomar decisões com critério.</p>
+                        <p>Planejar com antecedência ajuda a evitar decisões apressadas em momentos de aperto no crédito ou de maior pressão inflacionária sobre gastos essenciais.</p>
                         <h3>Práticas Fundamentais de Organização Financeira</h3>
                         <ul>
                             <li><strong>Reserva de emergência e diversificação:</strong> Manter recursos líquidos equivalentes a vários meses de despesas essenciais ajuda a absorver imprevistos. Em cenários de variação cambial, a exposição a moedas de referência pode compor estratégias de preservação de poder de compra.</li>
@@ -861,6 +881,7 @@
                         <h2>🌦️ Meteorologia de Alta Resolução e Impacto Econômico</h2>
                         <p>As condições meteorológicas têm relação direta com a atividade econômica, influenciando demanda energética, transporte, cadeias de suprimento e produção agrícola. A plataforma utiliza dados de previsão do <strong>Instituto Meteorológico da Noruega (MET Norway)</strong>.</p>
                         <p>Eventos térmicos extremos ou regimes atípicos de chuva afetam custos operacionais e preços em diferentes setores ao longo do ano.</p>
+                        <p>Para quem acompanha regiões distantes ou cadeias logísticas conectadas a outros países, cruzar o clima local com os horários de operação econômica ajuda a antecipar gargalos.</p>
                         <h3>Setores Sensíveis às Condições Atmosféricas</h3>
                         <ul>
                             <li><strong>Energia e infraestrutura:</strong> Ondas de calor ou frio intenso elevam a demanda por refrigeração, aquecimento e geração de energia.</li>
@@ -1253,12 +1274,85 @@
             const code = (symbolCode || '').toLowerCase();
             const isRain = code.includes('rain') || code.includes('showers');
             document.body.className = isRain ? 'rain-theme' : (isDay ? 'day-theme' : '');
+
+            const globeBase = `
+                <defs>
+                    <linearGradient id="globeSphereGrad" x1="18%" y1="12%" x2="85%" y2="90%">
+                        <stop offset="0%" stop-color="#74c0fc"/>
+                        <stop offset="52%" stop-color="#339af0"/>
+                        <stop offset="100%" stop-color="#1864ab"/>
+                    </linearGradient>
+                    <linearGradient id="glassShine" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                    </linearGradient>
+                </defs>
+                <g class="globe-orbit-ring">
+                    <ellipse cx="60" cy="68" rx="44" ry="12" fill="none" stroke="#ffd43b" stroke-width="2.2" stroke-dasharray="6 4" opacity="0.85"/>
+                </g>
+                <circle cx="60" cy="68" r="31" fill="url(#globeSphereGrad)" stroke="#a5d8ff" stroke-width="2"/>
+                <path d="M40,52 Q48,47 54,53 Q50,60 42,58 Z" fill="#69db7c" opacity="0.85"/>
+                <path d="M64,58 Q74,56 77,65 Q69,71 63,66 Z" fill="#51cf66" opacity="0.8"/>
+                <path d="M45,74 Q53,72 56,81 Q48,85 43,80 Z" fill="#40c057" opacity="0.78"/>
+                <ellipse cx="60" cy="68" rx="15" ry="31" fill="none" stroke="#e7f5ff" stroke-width="1.2" opacity="0.45"/>
+                <line x1="29" y1="68" x2="91" y2="68" stroke="#e7f5ff" stroke-width="1.2" opacity="0.45"/>
+                <path d="M38,45 A28,20 0 0,1 78,42" fill="none" stroke="url(#glassShine)" stroke-width="4" stroke-linecap="round"/>
+            `;
+
+            const modernFace = isRain
+                ? `
+                    <circle cx="49" cy="67" r="3" fill="#0b192c"/>
+                    <circle cx="71" cy="67" r="3" fill="#0b192c"/>
+                    <path d="M45,62 L53,64 M75,62 L67,64" stroke="#0b192c" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M54,77 Q60,73 66,77" stroke="#0b192c" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+                `
+                : `
+                    <circle cx="49" cy="67" r="3.2" fill="#0b192c"/>
+                    <circle cx="71" cy="67" r="3.2" fill="#0b192c"/>
+                    <circle cx="48" cy="65.8" r="1.1" fill="#ffffff"/>
+                    <circle cx="70" cy="65.8" r="1.1" fill="#ffffff"/>
+                    <path d="M53,75 Q60,81 67,75" stroke="#0b192c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                `;
+
+            const modernStand = `
+                <path d="M34,86 A29,29 0 0,0 86,86" fill="none" stroke="#ffd43b" stroke-width="3.2" stroke-linecap="round"/>
+                <line x1="60" y1="97" x2="60" y2="107" stroke="#ffd43b" stroke-width="3.2" stroke-linecap="round"/>
+                <rect x="46" y="107" width="28" height="5" rx="2.5" fill="#ffd43b"/>
+            `;
+
             if (isRain) {
-                stage.innerHTML = `<svg class="mascot-svg" viewBox="0 0 120 120"><path d="M20,55 Q60,15 100,55 Z" fill="#ff6b6b"/><line x1="60" y1="55" x2="60" y2="95" stroke="#fff" stroke-width="3"/><circle cx="52" cy="75" r="14" fill="#ffd43b"/><circle cx="48" cy="72" r="2" fill="#000"/><circle cx="56" cy="72" r="2" fill="#000"/><path d="M40,90 Q52,85 64,90 L64,110 L40,110 Z" fill="#339af0"/><line x1="25" y1="20" x2="20" y2="35" stroke="#74c0fc" stroke-width="2"/><line x1="95" y1="25" x2="90" y2="40" stroke="#74c0fc" stroke-width="2"/></svg>`;
+                stage.innerHTML = `
+                    <svg class="mascot-svg" viewBox="0 0 120 120">
+                        ${globeBase}
+                        ${modernFace}
+                        ${modernStand}
+                        <path d="M34,42 Q60,12 86,42 Z" fill="#ff6b6b" stroke="#ffa8a8" stroke-width="1.5"/>
+                        <line x1="60" y1="22" x2="60" y2="37" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle class="rain-drop-anim" cx="24" cy="48" r="2.6" fill="#74c0fc"/>
+                        <circle class="rain-drop-anim-delay" cx="96" cy="50" r="2.6" fill="#74c0fc"/>
+                    </svg>
+                `;
             } else if (isDay) {
-                stage.innerHTML = `<svg class="mascot-svg" viewBox="0 0 120 120"><circle cx="95" cy="25" r="14" fill="#fcc419"/><circle cx="60" cy="65" r="16" fill="#ffd43b"/><rect x="48" y="60" width="10" height="6" rx="2" fill="#212529"/><rect x="62" y="60" width="10" height="6" rx="2" fill="#212529"/><line x1="58" y1="62" x2="62" y2="62" stroke="#212529" stroke-width="2"/><path d="M55,72 Q60,77 65,72" stroke="#000" stroke-width="2" fill="none"/><path d="M45,83 Q60,78 75,83 L75,108 L45,108 Z" fill="#ff922b"/></svg>`;
+                stage.innerHTML = `
+                    <svg class="mascot-svg" viewBox="0 0 120 120">
+                        <circle cx="96" cy="24" r="11" fill="#ffd43b" opacity="0.95"/>
+                        <circle cx="96" cy="24" r="15" fill="none" stroke="#ffe066" stroke-width="1.8" stroke-dasharray="3 3"/>
+                        ${globeBase}
+                        ${modernFace}
+                        ${modernStand}
+                    </svg>
+                `;
             } else {
-                stage.innerHTML = `<svg class="mascot-svg" viewBox="0 0 120 120"><path d="M90,20 A12,12 0 1,0 102,32 A10,10 0 1,1 90,20 Z" fill="#fff3bf"/><circle cx="30" cy="25" r="2" fill="#fff"/><circle cx="75" cy="18" r="1.5" fill="#fff"/><circle cx="60" cy="65" r="16" fill="#ffe066"/><circle cx="55" cy="63" r="2" fill="#000"/><circle cx="65" cy="63" r="2" fill="#000"/><path d="M57,71 Q60,74 63,71" stroke="#000" stroke-width="2" fill="none"/><path d="M45,83 Q60,78 75,83 L75,108 L45,108 Z" fill="#5c7cfa"/></svg>`;
+                stage.innerHTML = `
+                    <svg class="mascot-svg" viewBox="0 0 120 120">
+                        <path d="M94,16 A10,10 0 1,0 103,26 A8,8 0 1,1 94,16 Z" fill="#fff3bf"/>
+                        <circle cx="26" cy="26" r="2" fill="#e7f5ff"/>
+                        <circle cx="76" cy="18" r="1.6" fill="#ffd43b"/>
+                        ${globeBase}
+                        ${modernFace}
+                        ${modernStand}
+                    </svg>
+                `;
             }
         }
 
