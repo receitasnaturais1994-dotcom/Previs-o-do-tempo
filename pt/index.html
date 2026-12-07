@@ -61,7 +61,7 @@
         .menu-filter-input { padding: 7px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(11, 25, 44, 0.75); color: #fff; font-size: 12.5px; outline: none; min-width: 210px; }
         .menu-filter-input::placeholder { color: rgba(255,255,255,0.6); }
         .menu-filter-input:focus { border-color: #74c0fc; }
-        .menu-explainer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+        .menu-explainer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
         .menu-exp-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 12px 14px; font-size: 12.5px; line-height: 1.55; color: rgba(255,255,255,0.88); display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.2s, background 0.2s; }
         .menu-exp-card:hover { border-color: rgba(116, 192, 252, 0.45); background: rgba(255,255,255,0.09); }
         .menu-exp-card strong { display: block; color: #ffd43b; font-size: 13px; margin-bottom: 4px; }
@@ -83,15 +83,29 @@
         .market-item span.down { color: #ff6b6b; font-weight: bold; }
 
         /* Container Principal */
-        .app-container { width: 100%; max-width: 480px; background: rgba(11, 25, 44, 0.45); backdrop-filter: blur(20px); border-radius: 30px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.4); display: flex; flex-direction: column; position: relative; padding-bottom: 20px; }
+        .app-container { width: 100%; max-width: 480px; background: rgba(11, 25, 44, 0.45); backdrop-filter: blur(20px); border-radius: 30px; overflow: visible; box-shadow: 0 10px 30px rgba(0,0,0,0.4); display: flex; flex-direction: column; position: relative; padding-bottom: 20px; }
         .app-container > *, .card-section, .calc-grid, .calc-row-2, .calc-field, .markets-grid, .market-status-card { min-width: 0; }
         
-        .search-box { padding: 20px 20px 10px 20px; display: flex; gap: 8px; z-index: 10; align-items: center; }
-        .search-box input { flex: 1; padding: 12px 16px; border-radius: 20px; border: none; background: rgba(255, 255, 255, 0.2); color: #fff; font-size: 15px; outline: none; min-width: 0; }
+        /* Barra de Pesquisa + Varredura em Tempo Real */
+        .search-wrapper { position: relative; padding: 20px 20px 10px 20px; z-index: 50; }
+        .search-box { display: flex; gap: 8px; align-items: center; }
+        .search-box input { flex: 1; padding: 12px 16px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255, 255, 255, 0.2); color: #fff; font-size: 15px; outline: none; min-width: 0; transition: border-color 0.2s, background 0.2s; }
+        .search-box input:focus { border-color: #74c0fc; background: rgba(255, 255, 255, 0.25); }
         .search-box input::placeholder { color: rgba(255, 255, 255, 0.7); }
         .search-box button { padding: 0 14px; height: 44px; border-radius: 20px; border: none; background: #fff; color: #0b192c; font-weight: bold; cursor: pointer; flex-shrink: 0; }
         .btn-gps { background: rgba(116, 192, 252, 0.25) !important; color: #74c0fc !important; font-size: 17px; border: 1px solid rgba(116, 192, 252, 0.4) !important; }
         .btn-fav { background: rgba(255,255,255,0.2) !important; color: #ffd43b !important; font-size: 17px; }
+
+        .search-scan-dropdown { display: none; position: absolute; top: calc(100% - 4px); left: 20px; right: 20px; background: rgba(10, 22, 40, 0.98); backdrop-filter: blur(18px); border: 1px solid rgba(116, 192, 252, 0.35); border-radius: 18px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65); max-height: 360px; overflow-y: auto; z-index: 60; padding: 8px; }
+        .search-scan-dropdown.open { display: block; }
+        .scan-group-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #74c0fc; padding: 8px 10px 4px 10px; }
+        .scan-result-item { width: 100%; text-align: left; background: transparent; border: none; border-radius: 12px; padding: 9px 12px; color: #fff; cursor: pointer; display: flex; flex-direction: column; gap: 2px; transition: background 0.15s; text-decoration: none; }
+        .scan-result-item:hover { background: rgba(77, 171, 247, 0.18); }
+        .scan-item-title { font-size: 13px; font-weight: 600; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .scan-item-tag { font-size: 10.5px; padding: 2px 7px; border-radius: 999px; background: rgba(255, 212, 59, 0.16); color: #ffd43b; font-weight: 600; white-space: nowrap; }
+        .scan-item-snippet { font-size: 11.5px; color: rgba(255, 255, 255, 0.72); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .scan-city-action { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 6px; padding-top: 6px; }
+        .scan-empty { padding: 14px 12px; font-size: 12.5px; color: rgba(255,255,255,0.78); }
         
         .hero-section { padding: 10px 20px 20px 20px; position: relative; text-align: left; }
         .location-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; gap: 10px; }
@@ -104,9 +118,9 @@
         .hero-context-note { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.1); font-size: 12.5px; line-height: 1.65; color: rgba(255, 255, 255, 0.88); }
         .hero-context-note p + p { margin-top: 6px; }
         
-        /* Mascote Globinho Moderno */
-        .mascot-stage { width: 100%; height: 152px; display: flex; justify-content: center; align-items: center; position: relative; margin: 12px 0 6px 0; }
-        .mascot-svg { width: 144px; height: 144px; animation: globeFloat 3.4s ease-in-out infinite; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.28)); }
+        /* Mascote Globinho Moderno (Ampliado) */
+        .mascot-stage { width: 100%; height: 184px; display: flex; justify-content: center; align-items: center; position: relative; margin: 14px 0 4px 0; }
+        .mascot-svg { width: 172px; height: 172px; animation: globeFloat 3.4s ease-in-out infinite; filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.3)); }
         @keyframes globeFloat { 0%, 100% { transform: translateY(0px) rotate(-1deg); } 50% { transform: translateY(-7px) rotate(1.5deg); } }
         .globe-orbit-ring { transform-origin: 60px 66px; animation: orbitTilt 7s ease-in-out infinite; }
         @keyframes orbitTilt { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(-4deg); } }
@@ -166,7 +180,7 @@
         .daily-row:last-child { border-bottom: none; }
 
         /* Hubs Globais SEO */
-        .hubs-section { background: rgba(255, 255, 255, 0.08); margin: 15px 20px; border-radius: 20px; padding: 20px; }
+        .hubs-section { background: rgba(255, 255, 255, 0.08); margin: 15px 20px; border-radius: 20px; padding: 20px; scroll-margin-top: 20px; }
         .hubs-section h3 { font-size: 16px; color: #74c0fc; margin-bottom: 10px; }
         .hubs-intro { font-size: 13px; line-height: 1.65; color: rgba(255,255,255,0.84); margin-bottom: 16px; }
         .hubs-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
@@ -184,8 +198,6 @@
         .guide-article ul { margin-left: 20px; margin-bottom: 14px; }
         .guide-article li { margin-bottom: 10px; }
         .guide-highlight { background: rgba(77, 171, 247, 0.12); border-left: 3px solid #4dabf7; padding: 13px 16px; border-radius: 0 12px 12px 0; margin: 16px 0; font-size: 13.5px; color: #e7f5ff; line-height: 1.65; }
-
-        .adsense-box { margin: 10px 20px; background: rgba(255, 255, 255, 0.03); border-radius: 12px; min-height: 50px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 
         /* Rodapé Profissional */
         footer { padding: 22px 20px; text-align: center; font-size: 12px; color: rgba(255, 255, 255, 0.7); border-top: 1px solid rgba(255, 255, 255, 0.12); margin-top: 20px; width: 100%; max-width: 480px; }
@@ -229,12 +241,12 @@
             .site-nav { max-width: 1100px; }
             .market-ticker { max-width: 1100px; }
             .app-container { max-width: 1100px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(340px, 1fr); gap: 20px; padding: 30px; border-radius: 35px; align-items: start; }
-            .search-box { grid-column: span 2; padding: 10px 0; }
+            .search-wrapper { grid-column: span 2; padding: 10px 0; }
+            .search-scan-dropdown { left: 0; right: 0; }
             .favorites-bar { grid-column: span 2; margin: 0 0 10px 0; }
             .hero-section { grid-column: 1; padding: 10px; }
-            .mascot-stage { height: 170px; }
-            .mascot-svg { width: 160px; height: 160px; }
-            .adsense-box { grid-column: span 2; margin: 10px 0; }
+            .mascot-stage { height: 204px; }
+            .mascot-svg { width: 192px; height: 192px; }
             .card-section { margin: 0; }
             .hubs-section { grid-column: span 2; margin: 10px 0; }
             .hubs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -266,13 +278,14 @@
 
         <div class="menu-explainer-panel" id="menuExplainerPanel">
             <div class="menu-top-bar">
-                <p class="menu-panel-lead">Selecione uma ferramenta, consulte centros de referência ou navegue direto para a seção desejada:</p>
-                <input type="search" id="menuFilterInput" class="menu-filter-input" placeholder="Filtrar seção no menu..." oninput="filtrarItensMenu(this.value)" aria-label="Filtrar seção no menu">
+                <p class="menu-panel-lead">Selecione uma guia, consulte centros de referência ou navegue direto para a seção desejada:</p>
+                <input type="search" id="menuFilterInput" class="menu-filter-input" placeholder="Filtrar guia no menu..." oninput="filtrarItensMenu(this.value)" aria-label="Filtrar guia no menu">
             </div>
             <div class="menu-explainer-grid" id="menuCardsGrid">
+                <!-- 1 -->
                 <div class="menu-exp-card" data-keywords="clima tempo hora dias previsao localidade gps">
                     <div>
-                        <strong>Clima e Horário Local</strong>
+                        <strong>1. Clima e Horário Local</strong>
                         Temperatura atual, sensação térmica, previsão hora a hora, próximos dias e relógio local da cidade selecionada.
                     </div>
                     <div class="menu-card-actions">
@@ -280,9 +293,10 @@
                         <a href="#cardDailySection" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu()">Próximos dias</a>
                     </div>
                 </div>
+                <!-- 2 -->
                 <div class="menu-exp-card" data-keywords="cambio moedas conversor bolsas mercado radar sessoes">
                     <div>
-                        <strong>Câmbio e Bolsas Globais</strong>
+                        <strong>2. Câmbio e Bolsas Globais</strong>
                         Conversor de moedas de referência, status das principais sessões de bolsas e hubs por cidade e moeda.
                     </div>
                     <div class="menu-card-actions">
@@ -290,9 +304,10 @@
                         <a href="#cardRadarSection" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu()">Radar de bolsas</a>
                     </div>
                 </div>
+                <!-- 3 -->
                 <div class="menu-exp-card" data-keywords="calculadoras juros compostos financiamento emprestimos parcelas price sac">
                     <div>
-                        <strong>Calculadoras Financeiras</strong>
+                        <strong>3. Calculadoras Financeiras</strong>
                         Projeções de juros compostos com aportes mensais e simulação de parcelas nos modelos Price e SAC.
                     </div>
                     <div class="menu-card-actions">
@@ -300,9 +315,10 @@
                         <a href="#cardLoanSection" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu()">Financiamento</a>
                     </div>
                 </div>
+                <!-- 4 -->
                 <div class="menu-exp-card" data-keywords="guias artigos sobre privacidade cookies termos aviso legal">
                     <div>
-                        <strong>Guias e Documentos Legais</strong>
+                        <strong>4. Guias e Documentos Legais</strong>
                         Artigos sobre bolsas, câmbio, finanças e clima, além de informações institucionais e políticas.
                     </div>
                     <div class="menu-card-actions">
@@ -310,8 +326,63 @@
                         <button type="button" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu(); abrirModal('disclaimer')">Aviso legal</button>
                     </div>
                 </div>
+                <!-- 5 (Nova guia adicionada) -->
+                <div class="menu-exp-card" data-keywords="favoritos gps localizacao salvar cidades atalhos">
+                    <div>
+                        <strong>5. Favoritos e Localização GPS</strong>
+                        Use o GPS para detectar sua posição exata, salve até 4 cidades favoritas e alterne entre elas com rapidez.
+                    </div>
+                    <div class="menu-card-actions">
+                        <button type="button" class="menu-choice-btn" onclick="fecharPainelMenu(); usarLocalizacaoGPS()">Usar GPS</button>
+                        <button type="button" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu(); salvarCidadeAtual()">Salvar atual</button>
+                    </div>
+                </div>
+                <!-- 6 (Nova guia adicionada) -->
+                <div class="menu-exp-card" data-keywords="hubs cambio moedas usd eur brl gbp jpy">
+                    <div>
+                        <strong>6. Hubs de Câmbio de Moedas</strong>
+                        Acesse páginas dedicadas de câmbio e contexto monetário por praça financeira internacional.
+                    </div>
+                    <div class="menu-card-actions">
+                        <a href="#hubsSection" class="menu-choice-btn" onclick="fecharPainelMenu()">Ver hubs de câmbio</a>
+                        <a href="/pt/cambio/saopaulo.html" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu()">BRL - São Paulo</a>
+                    </div>
+                </div>
+                <!-- 7 (Nova guia adicionada) -->
+                <div class="menu-exp-card" data-keywords="hubs bolsas acoes nyse lse tse b3 xetra hkex">
+                    <div>
+                        <strong>7. Hubs de Bolsas de Valores</strong>
+                        Explore centros acionários globais como NYSE, LSE, TSE, B3, Xetra, HKEX, SGX, Euronext, ASX e SIX.
+                    </div>
+                    <div class="menu-card-actions">
+                        <a href="#hubsSection" class="menu-choice-btn" onclick="fecharPainelMenu()">Ver bolsas</a>
+                        <a href="/pt/bolsas/newyork.html" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu()">NYSE - Nova York</a>
+                    </div>
+                </div>
+                <!-- 8 (Nova guia adicionada) -->
+                <div class="menu-exp-card" data-keywords="ticker cotacoes ao vivo bitcoin dolar euro">
+                    <div>
+                        <strong>8. Cotações e Ticker ao Vivo</strong>
+                        Acompanhe na faixa superior as cotações de referência de USD/BRL, EUR/USD e Bitcoin atualizadas periodicamente.
+                    </div>
+                    <div class="menu-card-actions">
+                        <a href="#marketTicker" class="menu-choice-btn" onclick="fecharPainelMenu()">Ir ao ticker</a>
+                        <button type="button" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu(); carregarMercados()">Atualizar agora</button>
+                    </div>
+                </div>
+                <!-- 9 (Nova guia adicionada) -->
+                <div class="menu-exp-card" data-keywords="privacidade cookies termos uso lgpd gdpr sobre">
+                    <div>
+                        <strong>9. Privacidade, Cookies e Termos</strong>
+                        Consulte como tratamos cookies, geolocalização, políticas de privacidade, termos de uso e instalação do app.
+                    </div>
+                    <div class="menu-card-actions">
+                        <button type="button" class="menu-choice-btn" onclick="fecharPainelMenu(); abrirModal('privacy')">Privacidade</button>
+                        <button type="button" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu(); abrirModal('cookies')">Cookies</button>
+                    </div>
+                </div>
             </div>
-            <p class="menu-empty-msg" id="menuEmptyMsg">Nenhuma seção encontrada para o termo digitado.</p>
+            <p class="menu-empty-msg" id="menuEmptyMsg">Nenhuma guia encontrada para o termo digitado.</p>
             <div class="menu-quick-cities">
                 <span>Consulta rápida de cidade:</span>
                 <button type="button" class="menu-city-chip" onclick="selecionarCidadeRapida(-23.5505, -46.6333, 'São Paulo, SP', 'America/Sao_Paulo')">São Paulo</button>
@@ -331,12 +402,16 @@
     <div class="favorites-bar" id="favoritesBar" style="display:none;"></div>
 
     <div class="app-container">
-        <div class="search-box">
-            <input type="text" id="searchInput" placeholder="Digite cidade, país ou região..." onkeypress="if(event.key==='Enter') buscarCidade()">
-            <button onclick="buscarCidade()" title="Buscar">🔍</button>
-            <button class="btn-gps" onclick="usarLocalizacaoGPS()" title="Usar Minha Localização Exata 🎯">🎯</button>
-            <button class="btn-fav" onclick="salvarCidadeAtual()" title="Salvar Cidade ⭐">⭐</button>
+        <div class="search-wrapper" id="searchWrapper">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar no site ou digitar cidade..." autocomplete="off" oninput="varrerSiteAoDigitar(this.value)" onfocus="varrerSiteAoDigitar(this.value)" onkeypress="if(event.key==='Enter') buscarCidade()">
+                <button onclick="buscarCidade()" title="Buscar cidade">🔍</button>
+                <button class="btn-gps" onclick="usarLocalizacaoGPS()" title="Usar Minha Localização Exata 🎯">🎯</button>
+                <button class="btn-fav" onclick="salvarCidadeAtual()" title="Salvar Cidade ⭐">⭐</button>
+            </div>
+            <div class="search-scan-dropdown" id="searchScanDropdown" role="region" aria-label="Resultados da varredura no site"></div>
         </div>
+
         <div class="hero-section">
             <div class="location-header">
                 <div class="location-name" id="locationName">📍 Nova York, NY</div>
@@ -353,8 +428,6 @@
             </div>
             <div class="mascot-stage" id="mascotStage"></div>
         </div>
-        
-        <div class="adsense-box" id="adsenseBox"></div>
         
         <div class="card-section" id="cardHourlySection">
             <div class="section-title" id="titleHourly">Previsão Hora a Hora</div>
@@ -484,7 +557,7 @@
         </div>
 
         <!-- 5. Hubs Globais SEO (apontando para /pt/cambio/ e /pt/bolsas/) -->
-        <nav class="hubs-section" aria-label="Hubs Financeiros e de Câmbio Globais">
+        <nav class="hubs-section" id="hubsSection" aria-label="Hubs Financeiros e de Câmbio Globais">
             <h3 id="hubsMainTitle">🌍 Hubs Globais Financeiros e de Câmbio</h3>
             <p class="hubs-intro">Cada hub reúne contexto local de moeda, horários de mercado e leitura econômica por centro financeiro. Utilize os links abaixo para navegar entre praças específicas, moedas de referência e sessões de negociação que conectam economias regionais ao cenário global.</p>
             <div class="hubs-grid">
@@ -713,12 +786,188 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        /* Varredura em Tempo Real na Barra de Pesquisa */
+        function fecharDropdownBusca() {
+            const dd = document.getElementById('searchScanDropdown');
+            if (dd) dd.classList.remove('open');
+        }
+
+        document.addEventListener('click', (e) => {
+            const wrapper = document.getElementById('searchWrapper');
+            if (wrapper && !wrapper.contains(e.target)) {
+                fecharDropdownBusca();
+            }
+        });
+
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 fecharPainelMenu();
                 fecharModal();
+                fecharDropdownBusca();
             }
         });
+
+        function normalizarTextoBusca(str) {
+            return (str || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '');
+        }
+
+        function coletarItensVarreduraSite() {
+            const itens = [];
+
+            // 1. Seções e ferramentas da página
+            const secoes = [
+                { id: 'cardHourlySection', titulo: 'Previsão Hora a Hora', categoria: 'Clima' },
+                { id: 'cardDailySection', titulo: 'Próximos Dias', categoria: 'Clima' },
+                { id: 'cardConverterSection', titulo: 'Conversor de Moedas Instantâneo', categoria: 'Câmbio' },
+                { id: 'cardRadarSection', titulo: 'Radar de Sessões das Bolsas Globais', categoria: 'Bolsas' },
+                { id: 'cardCompoundSection', titulo: 'Calculadora de Juros Compostos', categoria: 'Calculadora' },
+                { id: 'cardLoanSection', titulo: 'Calculadora de Financiamento e Empréstimos', categoria: 'Calculadora' },
+                { id: 'hubsSection', titulo: 'Hubs Globais Financeiros e de Câmbio', categoria: 'Hubs' }
+            ];
+
+            secoes.forEach(s => {
+                const el = document.getElementById(s.id);
+                if (el) {
+                    itens.push({
+                        categoria: s.categoria,
+                        titulo: s.titulo,
+                        trecho: el.innerText.replace(/\s+/g, ' ').trim(),
+                        tipo: 'scroll',
+                        alvo: s.id
+                    });
+                }
+            });
+
+            // 2. Guias editoriais
+            document.querySelectorAll('#guidesWrapper .guide-article').forEach((art, idx) => {
+                const h2 = art.querySelector('h2');
+                const titulo = h2 ? h2.innerText.trim() : `Guia ${idx + 1}`;
+                if (!art.id) art.id = `guideArticle_${idx + 1}`;
+                itens.push({
+                    categoria: 'Guia',
+                    titulo,
+                    trecho: art.innerText.replace(/\s+/g, ' ').trim(),
+                    tipo: 'scroll',
+                    alvo: art.id
+                });
+            });
+
+            // 3. Links de Hubs de Câmbio e Bolsas
+            document.querySelectorAll('#hubsSection .hub-links a').forEach(a => {
+                const ehCambio = (a.getAttribute('href') || '').includes('/cambio/');
+                itens.push({
+                    categoria: ehCambio ? 'Hub Câmbio' : 'Hub Bolsa',
+                    titulo: a.innerText.trim(),
+                    trecho: `Página dedicada: ${a.innerText.trim()} (${a.getAttribute('href')})`,
+                    tipo: 'link',
+                    href: a.getAttribute('href')
+                });
+            });
+
+            // 4. Documentos e modais
+            const docs = [
+                { key: 'about', titulo: 'Sobre o Global Weather & Markets Intelligence' },
+                { key: 'privacy', titulo: 'Política de Privacidade (GDPR, LGPD e AdSense)' },
+                { key: 'cookies', titulo: 'Política de Cookies e Tecnologias de Rastreamento' },
+                { key: 'terms', titulo: 'Termos de Uso e Acordo da Plataforma' },
+                { key: 'disclaimer', titulo: 'Aviso Legal e Isenção de Responsabilidade Financeira' }
+            ];
+            docs.forEach(d => {
+                const modalInfo = t && t.modals && t.modals[d.key];
+                const rawText = modalInfo ? modalInfo.content.replace(/<[^>]+>/g, ' ') : d.titulo;
+                itens.push({
+                    categoria: 'Institucional',
+                    titulo: d.titulo,
+                    trecho: rawText.replace(/\s+/g, ' ').trim(),
+                    tipo: 'modal',
+                    modalKey: d.key
+                });
+            });
+
+            return itens;
+        }
+
+        function gerarTrechoDestaque(textoCompleto, termoNorm) {
+            const limpo = textoCompleto.replace(/\s+/g, ' ').trim();
+            const limpoNorm = normalizarTextoBusca(limpo);
+            const pos = limpoNorm.indexOf(termoNorm);
+            if (pos === -1) return limpo.slice(0, 120) + (limpo.length > 120 ? '...' : '');
+            const inicio = Math.max(0, pos - 38);
+            const fim = Math.min(limpo.length, pos + termoNorm.length + 72);
+            return (inicio > 0 ? '...' : '') + limpo.slice(inicio, fim) + (fim < limpo.length ? '...' : '');
+        }
+
+        function executarAcaoResultado(tipo, alvo, href, modalKey) {
+            fecharDropdownBusca();
+            if (tipo === 'modal' && modalKey) {
+                abrirModal(modalKey);
+                return;
+            }
+            if (tipo === 'link' && href) {
+                window.location.href = href;
+                return;
+            }
+            if (tipo === 'scroll' && alvo) {
+                const el = document.getElementById(alvo);
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function varrerSiteAoDigitar(valor) {
+            const dd = document.getElementById('searchScanDropdown');
+            if (!dd) return;
+            const query = (valor || '').trim();
+            if (!query) {
+                dd.classList.remove('open');
+                dd.innerHTML = '';
+                return;
+            }
+
+            const qNorm = normalizarTextoBusca(query);
+            const todosItens = coletarItensVarreduraSite();
+            const matches = todosItens.filter(item =>
+                normalizarTextoBusca(item.titulo).includes(qNorm) ||
+                normalizarTextoBusca(item.categoria).includes(qNorm) ||
+                normalizarTextoBusca(item.trecho).includes(qNorm)
+            ).slice(0, 8);
+
+            let html = `<div class="scan-group-label">🔎 Varredura no site para "${query.replace(/</g, '&lt;')}"</div>`;
+
+            if (matches.length > 0) {
+                matches.forEach(m => {
+                    const snippet = gerarTrechoDestaque(m.trecho, qNorm);
+                    html += `
+                        <button type="button" class="scan-result-item" onclick="executarAcaoResultado('${m.tipo}', '${m.alvo || ''}', '${m.href || ''}', '${m.modalKey || ''}')">
+                            <span class="scan-item-title">
+                                <span>${m.titulo}</span>
+                                <span class="scan-item-tag">${m.categoria}</span>
+                            </span>
+                            <span class="scan-item-snippet">${snippet}</span>
+                        </button>
+                    `;
+                });
+            } else {
+                html += `<div class="scan-empty">Nenhum trecho ou seção encontrada com esse termo no site.</div>`;
+            }
+
+            html += `
+                <div class="scan-city-action">
+                    <button type="button" class="scan-result-item" onclick="fecharDropdownBusca(); buscarCidade()">
+                        <span class="scan-item-title">
+                            <span>🌍 Buscar clima para a cidade "${query.replace(/</g, '&lt;')}"</span>
+                            <span class="scan-item-tag">Clima</span>
+                        </span>
+                        <span class="scan-item-snippet">Consultar previsão meteorológica e fuso horário desta localização.</span>
+                    </button>
+                </div>
+            `;
+
+            dd.innerHTML = html;
+            dd.classList.add('open');
+        }
 
         const CONDITIONS_MAP = {
             "Clear Sky": { en: "Clear Sky", pt: "Céu Limpo", es: "Cielo Despejado", ja: "快晴" },
@@ -742,7 +991,7 @@
         const UI_TEXTS = {
             pt: {
                 locale: "pt-BR",
-                searchPlace: "Digite cidade, país ou região...",
+                searchPlace: "Buscar no site ou digitar cidade...",
                 navWhatIsSite: "Menu",
                 navGuides: "Guias e Artigos",
                 navAbout: "Sobre",
