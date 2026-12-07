@@ -38,18 +38,62 @@
 
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        html { scroll-behavior: smooth; }
         body { background: linear-gradient(135deg, #0b192c, #1e3e62); color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 15px 15px 90px 15px; transition: background 0.8s ease; overflow-x: hidden; }
         body.day-theme { background: linear-gradient(135deg, #1c7ed6, #4dabf7); }
         body.rain-theme { background: linear-gradient(135deg, #2b303a, #495057); }
         
-        /* Menu de Navegação Superior SEO */
-        .site-nav { width: 100%; max-width: 1100px; display: flex; justify-content: space-between; align-items: center; background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(10px); padding: 12px 20px; border-radius: 16px; margin-bottom: 15px; border: 1px solid rgba(255,255,255,0.1); gap: 12px; flex-wrap: wrap; }
+        /* 上部ナビゲーションメニュー */
+        .site-nav { width: 100%; max-width: 1100px; display: flex; justify-content: space-between; align-items: center; background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(10px); padding: 12px 20px; border-radius: 16px; margin-bottom: 15px; border: 1px solid rgba(255,255,255,0.1); gap: 12px; flex-wrap: wrap; position: relative; }
         .site-logo { font-size: 16px; font-weight: bold; color: #74c0fc; text-decoration: none; }
         .nav-right { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
-        .nav-links { display: flex; gap: 15px; font-size: 13px; }
-        .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500; cursor: pointer; transition: color 0.2s; }
-        .nav-links a:hover { color: #74c0fc; }
+        .nav-links { display: flex; gap: 15px; font-size: 13px; flex-wrap: wrap; align-items: center; }
+        .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500; cursor: pointer; transition: color 0.2s, background 0.2s; padding: 4px 8px; border-radius: 8px; }
+        .nav-links a:hover, .nav-links a.active-trigger { color: #74c0fc; background: rgba(116, 192, 252, 0.12); }
         .lang-select { padding: 5px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(11, 25, 44, 0.75); color: #fff; font-size: 12px; cursor: pointer; outline: none; }
+
+        /* メニュー内インタラクティブパネル */
+        .menu-explainer-panel { display: none; width: 100%; margin-top: 10px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.12); }
+        .menu-explainer-panel.open { display: block; animation: fadeMenu 0.2s ease; }
+        @keyframes fadeMenu { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+        .menu-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+        .menu-panel-lead { font-size: 13px; color: rgba(255,255,255,0.88); line-height: 1.55; font-weight: 500; }
+
+        /* メニュー内虫眼鏡付きサイト内検索バー */
+        .menu-search-wrapper { position: relative; margin-bottom: 14px; z-index: 60; }
+        .menu-search-box { display: flex; gap: 8px; align-items: center; }
+        .menu-search-input-shell { flex: 1; position: relative; display: flex; align-items: center; min-width: 0; }
+        .menu-search-lupa-icon { position: absolute; left: 15px; width: 17px; height: 17px; color: rgba(255, 255, 255, 0.78); pointer-events: none; transition: color 0.2s; }
+        .menu-search-input-shell input { width: 100%; height: 44px; padding: 0 16px 0 42px; border-radius: 13px; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(9, 20, 36, 0.65); color: #fff; font-size: 14px; outline: none; min-width: 0; transition: border-color 0.2s, background 0.2s, box-shadow 0.2s; }
+        .menu-search-input-shell input:focus { border-color: #74c0fc; background: rgba(9, 20, 36, 0.85); box-shadow: 0 0 0 3px rgba(116, 192, 252, 0.16); }
+        .menu-search-input-shell:focus-within .menu-search-lupa-icon { color: #74c0fc; }
+        .menu-search-input-shell input::placeholder { color: rgba(255, 255, 255, 0.65); }
+        .menu-search-clear { padding: 0 14px; height: 44px; border-radius: 13px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.1); color: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer; flex-shrink: 0; transition: background 0.2s; }
+        .menu-search-clear:hover { background: rgba(255,255,255,0.2); }
+
+        .search-scan-dropdown { display: none; position: absolute; top: calc(100% + 6px); left: 0; right: 0; background: rgba(10, 22, 40, 0.98); backdrop-filter: blur(18px); border: 1px solid rgba(116, 192, 252, 0.35); border-radius: 16px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65); max-height: 360px; overflow-y: auto; z-index: 70; padding: 8px; }
+        .search-scan-dropdown.open { display: block; }
+        .scan-group-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #74c0fc; padding: 8px 10px 4px 10px; }
+        .scan-result-item { width: 100%; text-align: left; background: transparent; border: none; border-radius: 12px; padding: 9px 12px; color: #fff; cursor: pointer; display: flex; flex-direction: column; gap: 2px; transition: background 0.15s; text-decoration: none; }
+        .scan-result-item:hover { background: rgba(77, 171, 247, 0.18); }
+        .scan-item-title { font-size: 13px; font-weight: 600; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .scan-item-tag { font-size: 10.5px; padding: 2px 7px; border-radius: 999px; background: rgba(255, 212, 59, 0.16); color: #ffd43b; font-weight: 600; white-space: nowrap; }
+        .scan-item-snippet { font-size: 11.5px; color: rgba(255, 255, 255, 0.72); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .scan-city-action { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 6px; padding-top: 6px; }
+        .scan-empty { padding: 14px 12px; font-size: 12.5px; color: rgba(255,255,255,0.78); }
+
+        .menu-explainer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 12px; }
+        .menu-exp-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 12px 14px; font-size: 12.5px; line-height: 1.55; color: rgba(255,255,255,0.88); display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.2s, background 0.2s; }
+        .menu-exp-card:hover { border-color: rgba(116, 192, 252, 0.45); background: rgba(255,255,255,0.09); }
+        .menu-exp-card strong { display: block; color: #ffd43b; font-size: 13px; margin-bottom: 4px; }
+        .menu-card-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+        .menu-choice-btn { display: inline-block; padding: 6px 11px; border-radius: 9px; background: rgba(77, 171, 247, 0.2); border: 1px solid rgba(116, 192, 252, 0.4); color: #74c0fc; text-decoration: none; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+        .menu-choice-btn:hover { background: #4dabf7; color: #0b192c; }
+        .menu-choice-secondary { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: rgba(255,255,255,0.9); }
+        .menu-choice-secondary:hover { background: rgba(255,255,255,0.2); color: #fff; }
+        .menu-quick-cities { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.12); font-size: 12px; color: rgba(255,255,255,0.78); }
+        .menu-city-chip { padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: rgba(0,0,0,0.22); color: #e7f5ff; font-size: 11.5px; cursor: pointer; transition: all 0.2s; }
+        .menu-city-chip:hover { background: #4dabf7; color: #0b192c; font-weight: 600; }
 
         /* Ticker Financeiro Dinâmico Global */
         .market-ticker { width: 100%; max-width: 1100px; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(10px); border-radius: 14px; padding: 10px 15px; margin-bottom: 15px; display: flex; gap: 20px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; font-size: 13px; border: 1px solid rgba(255,255,255,0.1); }
@@ -62,6 +106,7 @@
         .app-container { width: 100%; max-width: 480px; background: rgba(11, 25, 44, 0.45); backdrop-filter: blur(20px); border-radius: 30px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.4); display: flex; flex-direction: column; position: relative; padding-bottom: 20px; }
         .app-container > *, .card-section, .calc-grid, .calc-row-2, .calc-field, .markets-grid, .market-status-card { min-width: 0; }
         
+        /* 初期画面の都市・国・地域検索バー */
         .search-box { padding: 20px 20px 10px 20px; display: flex; gap: 8px; z-index: 10; align-items: center; }
         .search-box input { flex: 1; padding: 12px 16px; border-radius: 20px; border: none; background: rgba(255, 255, 255, 0.2); color: #fff; font-size: 15px; outline: none; min-width: 0; }
         .search-box input::placeholder { color: rgba(255, 255, 255, 0.7); }
@@ -76,14 +121,23 @@
         
         .temp-main { font-size: 72px; font-weight: 300; line-height: 1; margin-bottom: 5px; }
         .condition-text { font-size: 22px; font-weight: 500; margin-bottom: 12px; }
-        .temp-min-max, .feels-like, .summary-box { font-size: 14px; color: rgba(255, 255, 255, 0.85); margin-bottom: 6px; }
+        .temp-min-max, .feels-like, .summary-box { font-size: 14px; color: rgba(255, 255, 255, 0.85); margin-bottom: 6px; line-height: 1.5; }
+        .hero-context-note { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.1); font-size: 12.5px; line-height: 1.65; color: rgba(255, 255, 255, 0.88); }
+        .hero-context-note p + p { margin-top: 6px; }
         
-        .mascot-stage { width: 100%; height: 140px; display: flex; justify-content: center; align-items: center; position: relative; margin: 10px 0; }
-        .mascot-svg { width: 130px; height: 130px; animation: breathe 3s ease-in-out infinite; }
-        @keyframes breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+        /* モダンな地球儀マスコット */
+        .mascot-stage { width: 100%; height: 184px; display: flex; justify-content: center; align-items: center; position: relative; margin: 14px 0 4px 0; }
+        .mascot-svg { width: 172px; height: 172px; animation: globeFloat 3.4s ease-in-out infinite; filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.3)); }
+        @keyframes globeFloat { 0%, 100% { transform: translateY(0px) rotate(-1deg); } 50% { transform: translateY(-7px) rotate(1.5deg); } }
+        .globe-orbit-ring { transform-origin: 60px 66px; animation: orbitTilt 7s ease-in-out infinite; }
+        @keyframes orbitTilt { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(-4deg); } }
+        .rain-drop-anim { animation: dropFall 1.3s linear infinite; }
+        .rain-drop-anim-delay { animation: dropFall 1.3s linear 0.65s infinite; }
+        @keyframes dropFall { 0% { transform: translateY(-4px); opacity: 0.95; } 100% { transform: translateY(10px); opacity: 0.15; } }
         
-        .card-section { background: rgba(255, 255, 255, 0.12); margin: 10px 20px; border-radius: 20px; padding: 16px; overflow-wrap: break-word; }
+        .card-section { background: rgba(255, 255, 255, 0.12); margin: 10px 20px; border-radius: 20px; padding: 16px; overflow-wrap: break-word; scroll-margin-top: 20px; }
         .section-title { font-size: 15px; color: #fff; margin-bottom: 12px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+        .section-lead { font-size: 12.5px; line-height: 1.65; color: rgba(255, 255, 255, 0.85); margin-bottom: 12px; }
         
         /* Favoritos Chips com botão X para excluir */
         .favorites-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 5px; margin: 0 20px 10px 20px; scrollbar-width: none; }
@@ -114,7 +168,7 @@
         .calc-result-detail { color: rgba(255, 255, 255, 0.9); }
 
         /* Texto Informativo nas Ferramentas */
-        .tool-info { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.14); font-size: 12.5px; line-height: 1.6; color: rgba(255, 255, 255, 0.86); }
+        .tool-info { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.14); font-size: 12.5px; line-height: 1.65; color: rgba(255, 255, 255, 0.86); }
         .tool-info p { margin-bottom: 8px; }
         .tool-info p:last-child { margin-bottom: 0; }
         .tool-info strong { color: #ffd43b; }
@@ -133,8 +187,9 @@
         .daily-row:last-child { border-bottom: none; }
 
         /* Hubs Globais SEO */
-        .hubs-section { background: rgba(255, 255, 255, 0.08); margin: 15px 20px; border-radius: 20px; padding: 20px; }
-        .hubs-section h3 { font-size: 16px; color: #74c0fc; margin-bottom: 14px; }
+        .hubs-section { background: rgba(255, 255, 255, 0.08); margin: 15px 20px; border-radius: 20px; padding: 20px; scroll-margin-top: 20px; }
+        .hubs-section h3 { font-size: 16px; color: #74c0fc; margin-bottom: 10px; }
+        .hubs-intro { font-size: 13px; line-height: 1.65; color: rgba(255,255,255,0.84); margin-bottom: 16px; }
         .hubs-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
         .hub-group h4 { font-size: 13px; color: rgba(255,255,255,0.75); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
         .hub-links { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -142,14 +197,14 @@
         .hub-links a:hover { background: #4dabf7; color: #0b192c; font-weight: 600; }
         
         /* Guias Completos & Inteligência Editorial */
-        .guides-wrapper { margin: 15px 20px; display: flex; flex-direction: column; gap: 18px; }
-        .guide-article { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 22px; padding: 24px; font-size: 14px; line-height: 1.75; color: rgba(255, 255, 255, 0.9); text-align: left; }
-        .guide-article h2 { font-size: 18px; color: #74c0fc; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
-        .guide-article h3 { font-size: 15px; color: #ffd43b; margin-top: 16px; margin-bottom: 8px; }
-        .guide-article p { margin-bottom: 12px; }
-        .guide-article ul { margin-left: 20px; margin-bottom: 12px; }
-        .guide-article li { margin-bottom: 8px; }
-        .guide-highlight { background: rgba(77, 171, 247, 0.12); border-left: 3px solid #4dabf7; padding: 12px 15px; border-radius: 0 12px 12px 0; margin: 14px 0; font-size: 13.5px; color: #e7f5ff; }
+        .guides-wrapper { margin: 15px 20px; display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 20px; }
+        .guide-article { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 22px; padding: 26px; font-size: 14.5px; line-height: 1.8; color: rgba(255, 255, 255, 0.92); text-align: left; scroll-margin-top: 20px; }
+        .guide-article h2 { font-size: 19px; color: #74c0fc; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+        .guide-article h3 { font-size: 15.5px; color: #ffd43b; margin-top: 18px; margin-bottom: 8px; }
+        .guide-article p { margin-bottom: 14px; }
+        .guide-article ul { margin-left: 20px; margin-bottom: 14px; }
+        .guide-article li { margin-bottom: 10px; }
+        .guide-highlight { background: rgba(77, 171, 247, 0.12); border-left: 3px solid #4dabf7; padding: 13px 16px; border-radius: 0 12px 12px 0; margin: 16px 0; font-size: 13.5px; color: #e7f5ff; line-height: 1.65; }
 
         .adsense-box { margin: 10px 20px; background: rgba(255, 255, 255, 0.03); border-radius: 12px; min-height: 50px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 
@@ -198,8 +253,8 @@
             .search-box { grid-column: span 2; padding: 10px 0; }
             .favorites-bar { grid-column: span 2; margin: 0 0 10px 0; }
             .hero-section { grid-column: 1; padding: 10px; }
-            .mascot-stage { height: 160px; }
-            .mascot-svg { width: 150px; height: 150px; }
+            .mascot-stage { height: 204px; }
+            .mascot-svg { width: 192px; height: 192px; }
             .adsense-box { grid-column: span 2; margin: 10px 0; }
             .card-section { margin: 0; }
             .hubs-section { grid-column: span 2; margin: 10px 0; }
@@ -212,11 +267,12 @@
     </style>
 </head>
 <body>
-    <!-- Menu de Navegação Superior SEO -->
+    <!-- 上部ナビゲーションメニュー -->
     <nav class="site-nav" aria-label="メインナビゲーション">
         <a href="https://globalmetis.com/ja/" class="site-logo">🌍 Global Metis</a>
         <div class="nav-right">
             <div class="nav-links">
+                <a href="#menuExplainerPanel" onclick="event.preventDefault(); alternarPainelMenu()" id="navWhatIsSite" aria-expanded="false">メニュー</a>
                 <a href="#guidesWrapper" id="navGuides">ガイド・記事</a>
                 <a href="#infoModal" onclick="event.preventDefault(); abrirModal('about')" id="navAbout">運営情報</a>
                 <a href="#infoModal" onclick="event.preventDefault(); abrirModal('privacy')" id="navPrivacy">プライバシーポリシー</a>
@@ -227,6 +283,142 @@
                 <option value="ja">🇯🇵 JA</option>
                 <option value="es">🇪🇸 ES</option>
             </select>
+        </div>
+
+        <div class="menu-explainer-panel" id="menuExplainerPanel">
+            <div class="menu-top-bar">
+                <p class="menu-panel-lead">サイト内のセクション・記事・ツールを検索するか、ショートカットから直接移動できます:</p>
+            </div>
+
+            <!-- メニュー内 虫眼鏡付きサイト内検索バー -->
+            <div class="menu-search-wrapper" id="menuSearchWrapper">
+                <div class="menu-search-box">
+                    <div class="menu-search-input-shell">
+                        <input type="text" id="menuSearchInput" placeholder="サイト内を検索..." autocomplete="off" oninput="varrerSiteAoDigitar(this.value)" onfocus="varrerSiteAoDigitar(this.value)">
+                        <svg class="menu-search-lupa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7.5"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </div>
+                    <button type="button" class="menu-search-clear" onclick="limparBuscaMenu()">クリア</button>
+                </div>
+                <div class="search-scan-dropdown" id="searchScanDropdown" role="region" aria-label="サイト内検索結果"></div>
+            </div>
+
+            <div class="menu-explainer-grid" id="menuCardsGrid">
+                <!-- 1 -->
+                <div class="menu-exp-card">
+                    <div>
+                        <strong>1. 天気予報と現地時刻</strong>
+                        現在の気温、体感温度、時間ごとの予報、数日間の予報、選択都市の現地時計を確認できます。
+                    </div>
+                    <div class="menu-card-actions">
+                        <a href="#cardHourlySection" class="menu-choice-btn" onclick="fecharPainelMenu()">時間ごと</a>
+                        <a href="#cardDailySection" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu()">数日間</a>
+                    </div>
+                </div>
+                <!-- 2 -->
+                <div class="menu-exp-card">
+                    <div>
+                        <strong>2. 通貨換算と世界の株式市場</strong>
+                        参考為替レートでの通貨換算、主要取引所の稼働状況レーダー、各都市・通貨ハブへ進めます。
+                    </div>
+                    <div class="menu-card-actions">
+                        <a href="#cardConverterSection" class="menu-choice-btn" onclick="fecharPainelMenu()">通貨換算</a>
+                        <a href="#cardRadarSection" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu()">市場レーダー</a>
+                    </div>
+                </div>
+                <!-- 3 -->
+                <div class="menu-exp-card">
+                    <div>
+                        <strong>3. 金融シミュレーション計算機</strong>
+                        毎月の積立を考慮した複利計算と、元利均等返済・元金均等返済のローン試算を行えます。
+                    </div>
+                    <div class="menu-card-actions">
+                        <a href="#cardCompoundSection" class="menu-choice-btn" onclick="fecharPainelMenu()">複利計算</a>
+                        <a href="#cardLoanSection" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu()">ローン計算</a>
+                    </div>
+                </div>
+                <!-- 4 -->
+                <div class="menu-exp-card">
+                    <div>
+                        <strong>4. お気に入り都市とGPS測位</strong>
+                        GPSで現在地を取得したり、お気に入り都市を最大4件まで保存してワンタップで切り替えられます。
+                    </div>
+                    <div class="menu-card-actions">
+                        <button type="button" class="menu-choice-btn" onclick="fecharPainelMenu(); usarLocalizacaoGPS()">GPS取得</button>
+                        <button type="button" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu(); salvarCidadeAtual()">現在地を保存</button>
+                    </div>
+                </div>
+                <!-- 5 -->
+                <div class="menu-exp-card">
+                    <div>
+                        <strong>5. 世界の金融・為替ハブ</strong>
+                        NYSE、LSE、TSE、B3、Xetra、HKEX などの株式市場ハブや各通貨ハブへアクセスできます。
+                    </div>
+                    <div class="menu-card-actions">
+                        <a href="#hubsSection" class="menu-choice-btn" onclick="fecharPainelMenu()">為替ハブ</a>
+                        <a href="#hubsSection" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu()">株式市場ハブ</a>
+                    </div>
+                </div>
+                <!-- 6 -->
+                <div class="menu-exp-card">
+                    <div>
+                        <strong>6. 記事: 複利と積立による資産形成</strong>
+                        運用期間、積立の継続性、実効金利が長期の資産推移に与える仕組みを解説します。
+                    </div>
+                    <div class="menu-card-actions">
+                        <a href="#guide_compostos" class="menu-choice-btn" onclick="fecharPainelMenu()">記事を読む</a>
+                    </div>
+                </div>
+                <!-- 7 -->
+                <div class="menu-exp-card">
+                    <div>
+                        <strong>7. 記事: 元利均等返済と元金均等返済</strong>
+                        毎月の返済額・利息負担・残高推移の違いを実務的な視点で比較します。
+                    </div>
+                    <div class="menu-card-actions">
+                        <a href="#guide_amortizacao" class="menu-choice-btn" onclick="fecharPainelMenu()">記事を読む</a>
+                    </div>
+                </div>
+                <!-- 8 -->
+                <div class="menu-exp-card">
+                    <div>
+                        <strong>8. 記事: 協定世界時（UTC）とタイムゾーン</strong>
+                        世界の市場時間帯、物流、スケジュール調整におけるUTC基準の役割を整理します。
+                    </div>
+                    <div class="menu-card-actions">
+                        <a href="#guide_fusos" class="menu-choice-btn" onclick="fecharPainelMenu()">記事を読む</a>
+                    </div>
+                </div>
+                <!-- 9 -->
+                <div class="menu-exp-card">
+                    <div>
+                        <strong>9. 記事: 家計予算・流動性とリスク管理</strong>
+                        生活防衛資金、固定費の余裕、期間に応じた資金配分の考え方をまとめます。
+                    </div>
+                    <div class="menu-card-actions">
+                        <a href="#guide_liquidez" class="menu-choice-btn" onclick="fecharPainelMenu()">記事を読む</a>
+                    </div>
+                </div>
+                <!-- 10 -->
+                <div class="menu-exp-card">
+                    <div>
+                        <strong>10. 記事: インフレと実質購買力</strong>
+                        物価変動が名目金額や金利水準、為替レートの見方に及ぼす影響を解説します。
+                    </div>
+                    <div class="menu-card-actions">
+                        <a href="#guide_inflacao" class="menu-choice-btn" onclick="fecharPainelMenu()">記事を読む</a>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-quick-cities">
+                <span>クイック都市切替:</span>
+                <button type="button" class="menu-city-chip" onclick="selecionarCidadeRapida(35.6762, 139.6503, '東京', 'Asia/Tokyo')">東京</button>
+                <button type="button" class="menu-city-chip" onclick="selecionarCidadeRapida(40.7128, -74.0060, 'ニューヨーク', 'America/New_York')">ニューヨーク</button>
+                <button type="button" class="menu-city-chip" onclick="selecionarCidadeRapida(51.5074, -0.1278, 'ロンドン', 'Europe/London')">ロンドン</button>
+                <button type="button" class="menu-city-chip" onclick="selecionarCidadeRapida(-23.5505, -46.6333, 'サンパウロ', 'America/Sao_Paulo')">サンパウロ</button>
+            </div>
         </div>
     </nav>
 
@@ -255,22 +447,28 @@
             <div class="temp-min-max" id="tempMinMax">↑ 24° / ↓ 15°</div>
             <div class="feels-like" id="feelsLike">体感温度 21°</div>
             <div class="summary-box" id="summaryBox">現地の予報を同期中...</div>
+            <div class="hero-context-note" id="heroContextNote">
+                <p><strong>プラットフォームの概要:</strong> Global Metis は、現地の天気予報や選択都市の時刻、参考為替レート、市場セッションレーダー、各種金融計算機を1つの画面構成にまとめ、日常の確認や計画立案を支えます。</p>
+                <p><strong>統合的な見方:</strong> 日中の気温や降水確率の推移を確認しながら、世界各地の取引時間帯や家計・資産のシミュレーションを合わせて比較できます。</p>
+            </div>
             <div class="mascot-stage" id="mascotStage"></div>
         </div>
         
         <div class="adsense-box" id="adsenseBox"></div>
         
-        <div class="card-section">
+        <div class="card-section" id="cardHourlySection">
             <div class="section-title" id="titleHourly">時間ごとの予報</div>
+            <p class="section-lead" id="leadHourly">今後数時間の気温推移と降水確率を確認でき、外出や移動、配送スケジュールなどの調整に役立ちます。時間帯による気温差や天候変化を早めに把握しましょう。</p>
             <div class="hourly-scroll" id="hourlyScroll"></div>
         </div>
-        <div class="card-section">
+        <div class="card-section" id="cardDailySection">
             <div class="section-title" id="titleDaily">数日間の予報</div>
+            <p class="section-lead" id="leadDaily">気象モデルに基づく今後数日間の最高・最低気温の目安です。寒暖差や天候の変化を数日単位で見通すことで、予定や準備を立てやすくなります。</p>
             <div id="dailyContainer"></div>
         </div>
 
         <!-- 1. Conversor de Moedas Instantâneo + Texto Informativo -->
-        <div class="card-section">
+        <div class="card-section" id="cardConverterSection">
             <div class="section-title" id="titleConv">💱 通貨換算ツール</div>
             <div class="converter-box">
                 <input type="number" id="convInput" value="100" step="any" oninput="converterMoedas()">
@@ -285,18 +483,22 @@
         </div>
 
         <!-- 2. Radar de Sessões das Bolsas Mundiais -->
-        <div class="card-section">
+        <div class="card-section" id="cardRadarSection">
             <div class="section-title" id="titleMarketsRadar">🌐 世界の市場セッションレーダー</div>
+            <p class="section-lead" id="leadRadar">協定世界時（UTC）と平日の稼働スケジュールに基づく主要株式市場の目安ステータスです。アジア・欧州・米州のつながりを把握することで、市場全体の動きを追いやすくなります。</p>
             <div class="markets-grid" id="marketsGrid">
                 <div class="market-status-card"><span id="txtNyse">NYSE（ニューヨーク）</span><span id="statusNYSE">🟢 取引中</span></div>
                 <div class="market-status-card"><span id="txtLse">LSE（ロンドン）</span><span id="statusLSE">🟢 取引中</span></div>
                 <div class="market-status-card"><span id="txtTse">TSE（東京）</span><span id="statusTSE">🔴 時間外</span></div>
                 <div class="market-status-card"><span id="txtB3">B3（サンパウロ）</span><span id="statusB3">🟢 取引中</span></div>
             </div>
+            <div class="tool-info">
+                <p><strong>稼働時間の目安:</strong> 月曜〜金曜の通常セッション基準（UTC）で判定しており、各国・地域の祝祭日や短縮取引日は反映していません。</p>
+            </div>
         </div>
 
         <!-- 3. Calculadora de Juros Compostos + Texto Informativo -->
-        <div class="card-section">
+        <div class="card-section" id="cardCompoundSection">
             <div class="section-title" id="titleCompound">📈 複利計算シミュレーション</div>
             <div class="calc-grid">
                 <div class="calc-row-2">
@@ -342,7 +544,7 @@
         </div>
 
         <!-- 4. Calculadora de Financiamento / Empréstimos + Texto Informativo -->
-        <div class="card-section">
+        <div class="card-section" id="cardLoanSection">
             <div class="section-title" id="titleLoan">🏦 ローン・返済シミュレーション</div>
             <div class="calc-grid">
                 <div class="calc-field">
@@ -382,8 +584,9 @@
         </div>
 
         <!-- 5. Hubs Globais SEO (apontando para /ja/cambio/ e /ja/bolsas/) -->
-        <nav class="hubs-section" aria-label="世界の金融・為替ハブ">
+        <nav class="hubs-section" id="hubsSection" aria-label="世界の金融・為替ハブ">
             <h3 id="hubsMainTitle">🌍 世界の金融・為替ハブ</h3>
+            <p class="hubs-intro">各ハブページでは、対象都市・通貨に関わる為替背景や取引時間帯、市場の特徴をまとめています。世界の金融拠点と各地域の動向をつなぐ参考リンクとしてご活用ください。</p>
             <div class="hubs-grid">
                 <div class="hub-group">
                     <h4 id="hubsCurrencyTitle">💱 為替マーケットハブ</h4>
@@ -417,9 +620,9 @@
             </div>
         </nav>
 
-        <!-- 6. Guias Completos & Inteligência Editorial (Renderizados já no HTML para SEO & AdSense) -->
+        <!-- 6. Guias Completos & Inteligência Editorial (全10記事をHTMLに収録) -->
         <main class="guides-wrapper" id="guidesWrapper">
-            <article class="guide-article">
+            <article class="guide-article" id="guide_uso">
                 <h2>🧭 Global Metis が気象・為替・株式市場を一つにまとめる理由</h2>
                 <p>旅行の計画、家計管理、海外での支払い、マーケット動向の確認など、日常の判断では複数の要素が交差します。日本語版の <strong>Global Metis</strong> トップページでは、地域ごとの天気予報、参考為替レート、主要取引所のセッション状況、各種金融シミュレーションを1つの流れで確認できます。</p>
                 <p>気象条件は移動や物流、エネルギー需要、農産物の生育に影響を与え、為替レートや金利は購買力や輸入コスト、グローバル資産の動きに反映されます。関連する情報をまとめて把握することで、いくつものタブを行き来する手間を減らし、素早く状況を整理できます。</p>
@@ -433,7 +636,8 @@
                     <strong>組み合わせて見るポイント:</strong> 画面上の数値で「今日・今週どう動くか」という直近の目安をつかみ、為替・株式の各ハブページでその金融拠点のより広い背景を確認するのが効果的です。
                 </div>
             </article>
-            <article class="guide-article">
+
+            <article class="guide-article" id="guide_bolsas">
                 <h2>📈 世界の株式市場と取引セッション完全ガイド</h2>
                 <p>異なるタイムゾーンで稼働する世界の株式市場の仕組みを理解することは、国際的な資金フローを追う投資家や企業にとって重要です。金融市場は平日に連続的なサイクルを描き、アジア太平洋から欧州、そして米州へと流動性が移り変わります。</p>
                 <h3>主要なグローバル金融センター</h3>
@@ -447,7 +651,8 @@
                     <strong>取引時間の重複（オーバーラップ）:</strong> 1日のうち流動性や値動きが高まりやすいのは、ロンドンとニューヨークの取引時間が重なる時間帯（13:30〜16:30 UTC）で、両地域の機関投資家によるポートフォリオ調整が活発化します。
                 </div>
             </article>
-            <article class="guide-article">
+
+            <article class="guide-article" id="guide_cambio">
                 <h2>💱 外国為替市場（FX）と国際通貨の動向</h2>
                 <p>外国為替市場は1日の取引高が数兆ドル規模に達する世界最大かつ最も流動性の高い金融市場です。中央集権的な取引所だけでなく、世界中の銀行ネットワークを通じた相対取引（OTC）を中心に行われます。</p>
                 <h3>為替レートを動かす主な要因</h3>
@@ -458,7 +663,8 @@
                 </ul>
                 <p>リアルタイムの通貨換算ツールを活用することで、旅行者、リモートワーカー、輸入業者、投資家がレート変動を把握し、外貨両替や国際送金のタイミングを検討しやすくなります。</p>
             </article>
-            <article class="guide-article">
+
+            <article class="guide-article" id="guide_saude">
                 <h2>💰 個人の金融健全性とマクロ経済への備え</h2>
                 <p>健全な家計と資産形成を維持するには、インフレや為替変動、景気後退局面への備えが欠かせません。主要金融都市であっても新興国であっても、計画的な習慣が長期的な安定につながります。</p>
                 <h3>金融健全性を支える4つの柱</h3>
@@ -469,7 +675,8 @@
                     <li><strong>4. 継続的なリスク管理:</strong> 高金利の消費者ローンを避け、短期の生活防衛資金を暗号資産やレバレッジ取引など価格変動の大きい資産に投じないことが基本です。</li>
                 </ul>
             </article>
-            <article class="guide-article">
+
+            <article class="guide-article" id="guide_clima">
                 <h2>🌦️ 高精度気象モデルと経済への影響</h2>
                 <p>Global Metis は、<strong>ノルウェー気象研究所（MET Norway）</strong>が提供する数値気象予報モデルを組み込んでいます。日々の外出や予定だけでなく、気象情報はサプライチェーン、エネルギー需要、航空物流、農産物価格などとも深く関わっています。</p>
                 <p>北米や欧州における気温変動は天然ガスや電力の需要に影響し、南米の降水パターンは大豆・コーヒー・砂糖などの収穫見通しに影響を与えるため、リアルタイムの気象情報がマーケット分析の参考にもなります。</p>
@@ -477,6 +684,75 @@
                 <ul>
                     <li><strong>参考レートと実際の取引条件の違い:</strong> 表示される為替レートは情報提供用の参考値です。実際の両替や海外決済では、金融機関のスプレッド、現地の税金・手数料、送金コスト、市場の営業時間をご確認ください。</li>
                     <li><strong>シミュレーションの前提条件:</strong> 複利計算やローン返済の試算では、実質金利や返済期間、付帯費用のわずかな違いが最終結果に影響します。契約や投資を行う際は、必ず公式な条件や専門家への確認を行ってください。</li>
+                </ul>
+            </article>
+
+            <!-- 記事 6 -->
+            <article class="guide-article" id="guide_compostos">
+                <h2>📊 複利と積立の仕組み：運用期間・継続性・実効金利</h2>
+                <p>複利効果とは、元本だけでなく各期間で生じた利息にも次の利息が付く仕組みのことです。短期間では単利との差は小さく見えますが、期間が延びるほど累積利息の割合が大きくなります。</p>
+                <p>実際の資産形成では、わずかな金利差を追う以上に、毎月の積立を無理なく続け、想定した期間をやり抜く継続性が結果に大きく影響します。</p>
+                <h3>資産推移を左右する主な要素</h3>
+                <ul>
+                    <li><strong>複利の期間（回数）:</strong> 運用期間が長いほど、利息が利息を生むサイクルが積み重なります。</li>
+                    <li><strong>定期的な積立額:</strong> 毎月の積立を加えることで、初期資金が多くなくても金利が働くベースを段階的に広げられます。</li>
+                    <li><strong>年利と月利の考え方:</strong> 金利を比較する際は、年利・月利といった表記の基準をそろえ、複利前提での換算を確認することが大切です。</li>
+                </ul>
+                <div class="guide-highlight">
+                    <strong>シミュレーションの活用法:</strong> 複利計算シミュレーションで金利を固定したまま「運用期間」や「毎月の積立額」を変えてみると、時間と積立が最終残高に与える影響を直感的に把握できます。
+                </div>
+            </article>
+
+            <!-- 記事 7 -->
+            <article class="guide-article" id="guide_amortizacao">
+                <h2>🏦 元利均等返済と元金均等返済の違い：毎月の支払額と総利息</h2>
+                <p>ローンや分割払いの返済額は、主に「元金の返済分」と「残高に対する利息分」で構成されます。返済方式によってこの内訳と毎月の支払額の推移が異なります。</p>
+                <p>代表的な元利均等返済（定額）と元金均等返済（逓減）の特性を理解しておくと、家計への負担や総返済額の目安を比較しやすくなります。</p>
+                <h3>元利均等返済と元金均等返済の比較</h3>
+                <ul>
+                    <li><strong>元利均等返済（定額）:</strong> 毎回の返済額が一定になる方式です。当初は返済額に占める利息の割合が大きく、元金の減り方は緩やかになります。</li>
+                    <li><strong>元金均等返済（逓減）:</strong> 毎回返済する元金部分が一定で、残高が減るにつれて利息も減っていくため、返済額は徐々に少なくなります。</li>
+                    <li><strong>家計計画との相性:</strong> 毎月の支出を平準化したい場合は定額方式、当初の支払いに余裕があり総利息を抑えたい場合は逓減方式が検討されます。</li>
+                </ul>
+                <p>実際の借入や融資を比較する際は、金利だけでなく手数料、保証料、保険料、諸税などの付帯費用を含めた条件で確認することが重要です。</p>
+            </article>
+
+            <!-- 記事 8 -->
+            <article class="guide-article" id="guide_fusos">
+                <h2>🕒 協定世界時（UTC）とタイムゾーン：グローバルな時間調整</h2>
+                <p>協定世界時（UTC）は、世界各地の時刻を基準化するための共通の時計です。国や地域ごとの時差やサマータイムの有無にかかわらず、同一の時点を正確に共有できます。</p>
+                <p>異なる地域の市場時間帯や業務スケジュール、移動計画を確認する際は、現地の時計とUTC基準を合わせて見ることで混乱を防げます。</p>
+                <h3>複数地域を扱う際の確認ポイント</h3>
+                <ul>
+                    <li><strong>現地時刻と自国時刻の対比:</strong> 画面上部の現地時計と手元の端末時刻を見比べ、連絡や手続きのタイミングを確認します。</li>
+                    <li><strong>市場セッションの移り変わり:</strong> アジア・欧州・米州の市場は時間帯をずらして動くため、取引の活発さやニュースの出方が時間帯によって変化します。</li>
+                    <li><strong>渡航・物流スケジュール:</strong> 到着地や中継地の昼夜や営業時間帯を考慮して、余裕のある日程を組むことが役立ちます。</li>
+                </ul>
+            </article>
+
+            <!-- 記事 9 -->
+            <article class="guide-article" id="guide_liquidez">
+                <h2>🛡️ 家計予算・流動性とリスク管理の基本</h2>
+                <p>流動性とは、必要なときに価値を大きく損なわず、また過度な借入に頼らずに資金を現金化・利用できる度合いを指します。</p>
+                <p>日常の支出と将来の目標を分けて管理し、突発的な出費や収入変動に耐えられる余白を残しておくことが、安定した計画につながります。</p>
+                <h3>リスクを抑えるための視点</h3>
+                <ul>
+                    <li><strong>手元流動性の確保:</strong> 急な出費や環境変化に備えてすぐ使える資金を確保しておくことで、不利なタイミングでの資産売却を避けやすくなります。</li>
+                    <li><strong>固定費と返済負担のバランス:</strong> 毎月の返済額や固定費が収入に対して過重になっていないか、余裕をもって点検します。</li>
+                    <li><strong>目標に応じた期間設定:</strong> 近い将来に使う資金は安全重視・短期流動性重視、長期の目標は時間をかけた計画立案と、目的に合わせて整理します。</li>
+                </ul>
+            </article>
+
+            <!-- 記事 10 -->
+            <article class="guide-article" id="guide_inflacao">
+                <h2>📉 インフレと実質購買力：経済指標を読むときの視点</h2>
+                <p>インフレは、モノやサービスの一般的な物価水準が持続的に上昇する現象です。物価が上がると、同じ金額で買える量やサービスの価値は相対的に小さくなり、購買力に影響します。</p>
+                <p>預金残高や利回り、価格の変化を見るときは、額面（名目）だけでなく、物価変動を踏まえた「実質」の感覚を合わせて持つことが大切です。</p>
+                <h3>日々の判断に活かすポイント</h3>
+                <ul>
+                    <li><strong>自分の支出構成への影響:</strong> 食料品、エネルギー、住居、交通など、どの項目の価格が動くかによって家計への実感は異なります。</li>
+                    <li><strong>金利と中央銀行の判断:</strong> 物価動向や景気情勢に応じて金利政策が見直されると、借入金利や為替市場にも波及します。</li>
+                    <li><strong>国・通貨間の比較:</strong> インフレ率や金利水準の違いは、中長期的な為替レートの動きを背景から理解する手がかりになります。</li>
                 </ul>
             </article>
         </main>
@@ -531,6 +807,231 @@
 
         let idiomaUsuario = detectarIdiomaInicial();
 
+        function alternarPainelMenu() {
+            const panel = document.getElementById('menuExplainerPanel');
+            const trigger = document.getElementById('navWhatIsSite');
+            if (!panel) return;
+            const vaiAbrir = !panel.classList.contains('open');
+            panel.classList.toggle('open', vaiAbrir);
+            if (trigger) {
+                trigger.classList.toggle('active-trigger', vaiAbrir);
+                trigger.setAttribute('aria-expanded', vaiAbrir ? 'true' : 'false');
+            }
+            if (vaiAbrir) {
+                setTimeout(() => {
+                    const inp = document.getElementById('menuSearchInput');
+                    if (inp) inp.focus();
+                }, 60);
+            } else {
+                fecharDropdownBusca();
+            }
+        }
+
+        function fecharPainelMenu() {
+            const panel = document.getElementById('menuExplainerPanel');
+            const trigger = document.getElementById('navWhatIsSite');
+            if (panel) panel.classList.remove('open');
+            if (trigger) {
+                trigger.classList.remove('active-trigger');
+                trigger.setAttribute('aria-expanded', 'false');
+            }
+            fecharDropdownBusca();
+        }
+
+        function selecionarCidadeRapida(lat, lon, nome, tz) {
+            if (tz) {
+                fusoHorarioAtual = tz;
+                atualizarRelogio();
+            }
+            fecharPainelMenu();
+            carregarClima(lat, lon, nome);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* メニュー内検索バーのリアルタイムサイト内検索 */
+        function fecharDropdownBusca() {
+            const dd = document.getElementById('searchScanDropdown');
+            if (dd) dd.classList.remove('open');
+        }
+
+        function limparBuscaMenu() {
+            const inp = document.getElementById('menuSearchInput');
+            if (inp) inp.value = '';
+            fecharDropdownBusca();
+        }
+
+        document.addEventListener('click', (e) => {
+            const wrapper = document.getElementById('menuSearchWrapper');
+            if (wrapper && !wrapper.contains(e.target)) {
+                fecharDropdownBusca();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                fecharPainelMenu();
+                fecharModal();
+                fecharDropdownBusca();
+            }
+        });
+
+        function normalizarTextoBusca(str) {
+            return (str || '')
+                .toLowerCase()
+                .normalize('NFKC');
+        }
+
+        function coletarItensVarreduraSite() {
+            const itens = [];
+
+            const secoes = [
+                { id: 'cardHourlySection', titulo: '時間ごとの予報', categoria: '気象' },
+                { id: 'cardDailySection', titulo: '数日間の予報', categoria: '気象' },
+                { id: 'cardConverterSection', titulo: '通貨換算ツール', categoria: '為替' },
+                { id: 'cardRadarSection', titulo: '世界の市場セッションレーダー', categoria: '株式市場' },
+                { id: 'cardCompoundSection', titulo: '複利計算シミュレーション', categoria: '計算機' },
+                { id: 'cardLoanSection', titulo: 'ローン・返済シミュレーション', categoria: '計算機' },
+                { id: 'hubsSection', titulo: '世界の金融・為替ハブ', categoria: 'ハブ' }
+            ];
+
+            secoes.forEach(s => {
+                const el = document.getElementById(s.id);
+                if (el) {
+                    itens.push({
+                        categoria: s.categoria,
+                        titulo: s.titulo,
+                        trecho: el.innerText.replace(/\s+/g, ' ').trim(),
+                        tipo: 'scroll',
+                        alvo: s.id
+                    });
+                }
+            });
+
+            document.querySelectorAll('#guidesWrapper .guide-article').forEach((art, idx) => {
+                const h2 = art.querySelector('h2');
+                const titulo = h2 ? h2.innerText.trim() : `記事 ${idx + 1}`;
+                if (!art.id) art.id = `guideArticle_${idx + 1}`;
+                itens.push({
+                    categoria: '記事',
+                    titulo,
+                    trecho: art.innerText.replace(/\s+/g, ' ').trim(),
+                    tipo: 'scroll',
+                    alvo: art.id
+                });
+            });
+
+            document.querySelectorAll('#hubsSection .hub-links a').forEach(a => {
+                const ehCambio = (a.getAttribute('href') || '').includes('/cambio/');
+                itens.push({
+                    categoria: ehCambio ? '為替ハブ' : '株式ハブ',
+                    titulo: a.innerText.trim(),
+                    trecho: `専用ページ: ${a.innerText.trim()} (${a.getAttribute('href')})`,
+                    tipo: 'link',
+                    href: a.getAttribute('href')
+                });
+            });
+
+            const docs = [
+                { key: 'about', titulo: 'Global Weather & Markets Intelligence について' },
+                { key: 'privacy', titulo: 'プライバシーポリシー（GDPR・LGPD・AdSense準拠）' },
+                { key: 'cookies', titulo: 'クッキーポリシーとトラッキング技術' },
+                { key: 'terms', titulo: '利用規約' },
+                { key: 'disclaimer', titulo: '免責事項・金融情報に関するご注意' }
+            ];
+            docs.forEach(d => {
+                const modalInfo = t && t.modals && t.modals[d.key];
+                const rawText = modalInfo ? modalInfo.content.replace(/<[^>]+>/g, ' ') : d.titulo;
+                itens.push({
+                    categoria: '案内',
+                    titulo: d.titulo,
+                    trecho: rawText.replace(/\s+/g, ' ').trim(),
+                    tipo: 'modal',
+                    modalKey: d.key
+                });
+            });
+
+            return itens;
+        }
+
+        function gerarTrechoDestaque(textoCompleto, termoNorm) {
+            const limpo = textoCompleto.replace(/\s+/g, ' ').trim();
+            const limpoNorm = normalizarTextoBusca(limpo);
+            const pos = limpoNorm.indexOf(termoNorm);
+            if (pos === -1) return limpo.slice(0, 120) + (limpo.length > 120 ? '...' : '');
+            const inicio = Math.max(0, pos - 36);
+            const fim = Math.min(limpo.length, pos + termoNorm.length + 68);
+            return (inicio > 0 ? '...' : '') + limpo.slice(inicio, fim) + (fim < limpo.length ? '...' : '');
+        }
+
+        function executarAcaoResultado(tipo, alvo, href, modalKey) {
+            fecharPainelMenu();
+            if (tipo === 'modal' && modalKey) {
+                abrirModal(modalKey);
+                return;
+            }
+            if (tipo === 'link' && href) {
+                window.location.href = href;
+                return;
+            }
+            if (tipo === 'scroll' && alvo) {
+                const el = document.getElementById(alvo);
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function varrerSiteAoDigitar(valor) {
+            const dd = document.getElementById('searchScanDropdown');
+            if (!dd) return;
+            const query = (valor || '').trim();
+            if (!query) {
+                dd.classList.remove('open');
+                dd.innerHTML = '';
+                return;
+            }
+
+            const qNorm = normalizarTextoBusca(query);
+            const todosItens = coletarItensVarreduraSite();
+            const matches = todosItens.filter(item =>
+                normalizarTextoBusca(item.titulo).includes(qNorm) ||
+                normalizarTextoBusca(item.categoria).includes(qNorm) ||
+                normalizarTextoBusca(item.trecho).includes(qNorm)
+            ).slice(0, 8);
+
+            let html = `<div class="scan-group-label">🔎 サイト内検索結果: "${query.replace(/</g, '&lt;')}"</div>`;
+
+            if (matches.length > 0) {
+                matches.forEach(m => {
+                    const snippet = gerarTrechoDestaque(m.trecho, qNorm);
+                    html += `
+                        <button type="button" class="scan-result-item" onclick="executarAcaoResultado('${m.tipo}', '${m.alvo || ''}', '${m.href || ''}', '${m.modalKey || ''}')">
+                            <span class="scan-item-title">
+                                <span>${m.titulo}</span>
+                                <span class="scan-item-tag">${m.categoria}</span>
+                            </span>
+                            <span class="scan-item-snippet">${snippet}</span>
+                        </button>
+                    `;
+                });
+            } else {
+                html += `<div class="scan-empty">該当するセクションや記事は見つかりませんでした。</div>`;
+            }
+
+            html += `
+                <div class="scan-city-action">
+                    <button type="button" class="scan-result-item" onclick="fecharPainelMenu(); document.getElementById('searchInput').value = ${JSON.stringify(query)}; buscarCidade()">
+                        <span class="scan-item-title">
+                            <span>🌍 都市・地域「${query.replace(/</g, '&lt;')}」の天気を検索</span>
+                            <span class="scan-item-tag">気象</span>
+                        </span>
+                        <span class="scan-item-snippet">この場所の天気予報と現地時刻を表示します。</span>
+                    </button>
+                </div>
+            `;
+
+            dd.innerHTML = html;
+            dd.classList.add('open');
+        }
+
         const CONDITIONS_MAP = {
             "Clear Sky": { en: "Clear Sky", pt: "Céu Limpo", es: "Cielo Despejado", ja: "快晴" },
             "Clear Night": { en: "Clear Night", pt: "Noite Limpa", es: "Noche Despejada", ja: "晴れ（夜）" },
@@ -554,6 +1055,8 @@
             ja: {
                 locale: "ja-JP",
                 searchPlace: "都市、国、または地域を入力...",
+                menuSearchPlace: "サイト内を検索...",
+                navWhatIsSite: "メニュー",
                 navGuides: "ガイド・記事",
                 navAbout: "運営情報",
                 navPrivacy: "プライバシーポリシー",
@@ -622,68 +1125,6 @@
                 hubsStocksTitle: "📈 株式市場ハブ",
                 locatingText: "📍 GPSで現在地を取得中...",
                 gpsDenied: "ブラウザの設定で位置情報の利用を許可するか、都市名を手動で検索してください。",
-                guidesHtml: `
-                    <article class="guide-article">
-                        <h2>🧭 Global Metis が気象・為替・株式市場を一つにまとめる理由</h2>
-                        <p>旅行の計画、家計管理、海外での支払い、マーケット動向の確認など、日常の判断では複数の要素が交差します。日本語版の <strong>Global Metis</strong> トップページでは、地域ごとの天気予報、参考為替レート、主要取引所のセッション状況、各種金融シミュレーションを1つの流れで確認できます。</p>
-                        <p>気象条件は移動や物流、エネルギー需要、農産物の生育に影響を与え、為替レートや金利は購買力や輸入コスト、グローバル資産の動きに反映されます。関連する情報をまとめて把握することで、いくつものタブを行き来する手間を減らし、素早く状況を整理できます。</p>
-                        <h3>各ツールの実践的な使い方</h3>
-                        <ul>
-                            <li><strong>検索・GPS・お気に入り都市:</strong> 検索バーから任意の都市を調べられるほか、GPSボタンで現在地を取得したり、星アイコンでお気に入り都市を最大4件まで保存して、自宅・職場・出張先などをワンタップで切り替えられます。</li>
-                            <li><strong>現地時刻と階層的な天気予報:</strong> 選択した都市のタイムゾーンに同期した時計を確認しながら、現在の気温と最高・最低気温や体感温度を比較し、時間ごとの推移と数日間の予報を合わせてチェックできます。</li>
-                            <li><strong>通貨換算ツールと各種計算機:</strong> ドル・ユーロ・レアルなどの支払い前に換算目安を確認したり、毎月の積立を加味した複利推移や、元利均等返済（定額）・元金均等返済（逓減）の違いを比較したりできます。</li>
-                        </ul>
-                        <div class="guide-highlight">
-                            <strong>組み合わせて見るポイント:</strong> 画面上の数値で「今日・今週どう動くか」という直近の目安をつかみ、為替・株式の各ハブページでその金融拠点のより広い背景を確認するのが効果的です。
-                        </div>
-                    </article>
-                    <article class="guide-article">
-                        <h2>📈 世界の株式市場と取引セッション完全ガイド</h2>
-                        <p>異なるタイムゾーンで稼働する世界の株式市場の仕組みを理解することは、国際的な資金フローを追う投資家や企業にとって重要です。金融市場は平日に連続的なサイクルを描き、アジア太平洋から欧州、そして米州へと流動性が移り変わります。</p>
-                        <h3>主要なグローバル金融センター</h3>
-                        <ul>
-                            <li><strong>ニューヨーク証券取引所（NYSE）とNASDAQ:</strong> 時価総額で世界最大級の株式市場であり、テクノロジー、産業、大型株の評価基準となります。</li>
-                            <li><strong>ロンドン証券取引所（LSE）:</strong> 欧州の主要な流動性ハブであり、アジア市場の引けと米国市場の寄り付きをつなぎ、活発な取引量を生み出します。</li>
-                            <li><strong>東京証券取引所（TSE）:</strong> アジアを代表する株式市場の一つであり、輸出関連企業、日本銀行の金融政策、USD/JPYの為替動向の影響を大きく受けます。</li>
-                            <li><strong>B3（サンパウロ証券取引所）:</strong> 中南米を代表する取引所であり、コモディティサイクル、新興国への資金流入、金利差などを反映します。</li>
-                        </ul>
-                        <div class="guide-highlight">
-                            <strong>取引時間の重複（オーバーラップ）:</strong> 1日のうち流動性や値動きが高まりやすいのは、ロンドンとニューヨークの取引時間が重なる時間帯（13:30〜16:30 UTC）で、両地域の機関投資家によるポートフォリオ調整が活発化します。
-                        </div>
-                    </article>
-                    <article class="guide-article">
-                        <h2>💱 外国為替市場（FX）と国際通貨の動向</h2>
-                        <p>外国為替市場は1日の取引高が数兆ドル規模に達する世界最大かつ最も流動性の高い金融市場です。中央集権的な取引所だけでなく、世界中の銀行ネットワークを通じた相対取引（OTC）を中心に行われます。</p>
-                        <h3>為替レートを動かす主な要因</h3>
-                        <ul>
-                            <li><strong>中央銀行の金利政策:</strong> 米連邦準備制度理事会（FRB）、欧州中央銀行（ECB）、日本銀行（BoJ）、ブラジル中央銀行（BCB）などの政策金利は、金利差や資金移動に直接影響します。</li>
-                            <li><strong>インフレ率と購買力:</strong> 消費者物価指数（CPI）は実質利回りを左右し、物価の安定が保たれる通貨は長期的な購買力を維持しやすくなります。</li>
-                            <li><strong>貿易収支とコモディティ:</strong> 資源や農産物を輸出する国（ブラジルやオーストラリアなど）では、原材料やエネルギー、食料への世界的な需要が高まる際に通貨高要因となり得ます。</li>
-                        </ul>
-                        <p>リアルタイムの通貨換算ツールを活用することで、旅行者、リモートワーカー、輸入業者、投資家がレート変動を把握し、外貨両替や国際送金のタイミングを検討しやすくなります。</p>
-                    </article>
-                    <article class="guide-article">
-                        <h2>💰 個人の金融健全性とマクロ経済への備え</h2>
-                        <p>健全な家計と資産形成を維持するには、インフレや為替変動、景気後退局面への備えが欠かせません。主要金融都市であっても新興国であっても、計画的な習慣が長期的な安定につながります。</p>
-                        <h3>金融健全性を支える4つの柱</h3>
-                        <ul>
-                            <li><strong>1. 生活防衛資金と通貨分散:</strong> 流動性が高くリスクを抑えた形で、生活費の6〜12か月分を目安に備えることが重要です。一部を主要通貨（USD、EUR、CHFなど）に分散することで、自国通貨の下落リスクを緩和できます。</li>
-                            <li><strong>2. 計画的な予算配分:</strong> 基礎的な生活費に50%、自己投資やライフスタイルに30%、借入返済や資産形成に20%以上を充てるなど、無理のない枠組みを持つことが役立ちます。</li>
-                            <li><strong>3. インフレへの対策:</strong> 利息やリターンを生まない現金のまま放置すると、物価上昇によって実質的な購買力が目減りします。リスク許容度に合わせ、インフレ連動債や配当株、分散型インデックスファンドなどを検討します。</li>
-                            <li><strong>4. 継続的なリスク管理:</strong> 高金利の消費者ローンを避け、短期の生活防衛資金を暗号資産やレバレッジ取引など価格変動の大きい資産に投じないことが基本です。</li>
-                        </ul>
-                    </article>
-                    <article class="guide-article">
-                        <h2>🌦️ 高精度気象モデルと経済への影響</h2>
-                        <p>Global Metis は、<strong>ノルウェー気象研究所（MET Norway）</strong>が提供する数値気象予報モデルを組み込んでいます。日々の外出や予定だけでなく、気象情報はサプライチェーン、エネルギー需要、航空物流、農産物価格などとも深く関わっています。</p>
-                        <p>北米や欧州における気温変動は天然ガスや電力の需要に影響し、南米の降水パターンは大豆・コーヒー・砂糖などの収穫見通しに影響を与えるため、リアルタイムの気象情報がマーケット分析の参考にもなります。</p>
-                        <h3>データ・シミュレーション利用時の留意点</h3>
-                        <ul>
-                            <li><strong>参考レートと実際の取引条件の違い:</strong> 表示される為替レートは情報提供用の参考値です。実際の両替や海外決済では、金融機関のスプレッド、現地の税金・手数料、送金コスト、市場の営業時間をご確認ください。</li>
-                            <li><strong>シミュレーションの前提条件:</strong> 複利計算やローン返済の試算では、実質金利や返済期間、付帯費用のわずかな違いが最終結果に影響します。契約や投資を行う際は、必ず公式な条件や専門家への確認を行ってください。</li>
-                        </ul>
-                    </article>
-                `,
                 modals: {
                     about: { 
                         title: "Global Weather & Markets Intelligence について", 
@@ -695,15 +1136,15 @@
                     },
                     privacy: { 
                         title: "プライバシーポリシー（GDPR・LGPD・AdSense準拠）", 
-                        content: `<p><b>施行日:</b> 2026年11月<br><b>プラットフォーム:</b> globalmetis.com<br><b>連絡先メール:</b> globalmetis.contato@gmail.com</p><h4>1. プライバシー保護への取り組み</h4><p>Global Metis は利用者のプライバシーを尊重し、EU一般データ保護規則（GDPR）、ブラジル一般データ保護法（LGPD）、および Google AdSense のパブリッシャー要件に配慮して情報を取り扱います。</p><h4>2. 取得する情報</h4><ul><li><b>リアルタイム位置情報:</b> 現地の天気を表示する目的で、ブラウザの位置情報またはIPアドレスに基づく推定位置をリアルタイムに処理します。正確な物理的位置の履歴を永続的にデータベースへ保存することはありません。</li><li><b>ローカルストレージデータ:</b> お気に入り登録した都市やクッキー同意の選択内容は、利用者の端末内（LocalStorage）に保存されます。</li><li><b>アクセスログ・運用データ:</b> セキュリティ確保や品質向上のため、一般的な接続ログ、ブラウザ情報、アクセス日時が処理される場合があります。</li></ul><h4>3. 第三者による広告配信（Google AdSense）</h4><p>当サイトでは Google を含む第三者配信事業者がクッキーを使用して、過去のアクセス情報に基づいた広告を配信します。利用者は Google の広告設定ページからパーソナライズ広告の設定を確認できます。</p><h4>4. お問い合わせ</h4><p>プライバシーに関するご質問やご要望は、以下の連絡先までお問い合わせください: <b>globalmetis.contato@gmail.com</b>。</p>` 
+                        content: `<p><b>施行日:</b> 2026年12月<br><b>プラットフォーム:</b> globalmetis.com<br><b>連絡先メール:</b> globalmetis.contato@gmail.com</p><h4>1. プライバシー保護への取り組み</h4><p>Global Metis は利用者のプライバシーを尊重し、EU一般データ保護規則（GDPR）、ブラジル一般データ保護法（LGPD）、および Google AdSense のパブリッシャー要件に配慮して情報を取り扱います。</p><h4>2. 取得する情報</h4><ul><li><b>リアルタイム位置情報:</b> 現地の天気を表示する目的で、ブラウザの位置情報またはIPアドレスに基づく推定位置をリアルタイムに処理します。正確な物理的位置の履歴を永続的にデータベースへ保存することはありません。</li><li><b>ローカルストレージデータ:</b> お気に入り登録した都市やクッキー同意の選択内容は、利用者の端末内（LocalStorage）に保存されます。</li><li><b>アクセスログ・運用データ:</b> セキュリティ確保や品質向上のため、一般的な接続ログ、ブラウザ情報、アクセス日時が処理される場合があります。</li></ul><h4>3. 第三者による広告配信（Google AdSense）</h4><p>当サイトでは Google を含む第三者配信事業者がクッキーを使用して、過去のアクセス情報に基づいた広告を配信します。利用者は Google の広告設定ページからパーソナライズ広告の設定を確認できます。</p><h4>4. お問い合わせ</h4><p>プライバシーに関するご質問やご要望は、以下の連絡先までお問い合わせください: <b>globalmetis.contato@gmail.com</b>。</p>` 
                     },
                     terms: {
                         title: "利用規約",
-                        content: `<p><b>施行日:</b> 2026年11月<br><b>プラットフォーム:</b> globalmetis.com</p><h4>1. 利用規約への同意</h4><p><b>globalmetis.com</b> にアクセスまたは利用することで、本利用規約に同意したものとみなされます。同意されない場合は当サイトのご利用をお控えください。</p><h4>2. 知的財産権とデータライセンス</h4><p>気象データはノルウェー気象研究所（MET Norway）の Creative Commons Attribution 4.0 International（CC BY 4.0）ライセンスに基づき提供されています。金融データフィードやサイトデザインの要素は Global Metis に帰属します。</p><h4>3. 免責事項</h4><p>当サイトは情報提供および学習・参考を目的としてリアルタイム情報を提供します。外部データの常時稼働を保証するものではなく、表示される数値や計算結果に基づく投資・契約等の判断については利用者ご自身の責任で行ってください。</p>`
+                        content: `<p><b>施行日:</b> 2026年12月<br><b>プラットフォーム:</b> globalmetis.com</p><h4>1. 利用規約への同意</h4><p><b>globalmetis.com</b> にアクセスまたは利用することで、本利用規約に同意したものとみなされます。同意されない場合は当サイトのご利用をお控えください。</p><h4>2. 知的財産権とデータライセンス</h4><p>気象データはノルウェー気象研究所（MET Norway）の Creative Commons Attribution 4.0 International（CC BY 4.0）ライセンスに基づき提供されています。金融データフィードやサイトデザインの要素は Global Metis に帰属します。</p><h4>3. 免責事項</h4><p>当サイトは情報提供および学習・参考を目的としてリアルタイム情報を提供します。外部データの常時稼働を保証するものではなく、表示される数値や計算結果に基づく投資・契約等の判断については利用者ご自身の責任で行ってください。</p>`
                     },
                     disclaimer: {
                         title: "免責事項・金融情報に関するご注意",
-                        content: `<p><b>最終更新日:</b> 2026年11月<br><b>プラットフォーム:</b> globalmetis.com</p><h4>1. 情報提供および学習目的での利用</h4><p><b>globalmetis.com</b> に掲載されるすべての金融マーケット指標、為替レート、世界の取引所セッション情報、金融計算機（複利計算・ローン返済シミュレーション）、解説記事、気象予報は、情報提供および学習・参考のみを目的としています。</p><h4>2. 投資助言・金融・法務・税務アドバイスではありません</h4><p>当サイト上のいかなるコンテンツも、金融商品取引の勧誘、投資助言、投資推奨、あるいは法務・税務・会計上の専門的助言を構成するものではありません。計算機や通貨換算ツールの結果は入力値や参照データに基づく参考シミュレーションであり、実際の金融機関のレート、スプレッド、手数料、税金、約定条件とは異なる場合があります。</p><h4>3. リアルタイム性および正確性の非保証</h4><p>当サイトは情報の分かりやすさや更新性の維持に努めていますが、外部の金融・為替データや気象モデルには遅延、丸め誤差、一時的な通信・提供停止が生じる可能性があります。重要な金融・投資・契約上の判断を行う際は、必ず一次情報や有資格の専門家にご確認ください。</p><h4>4. 利用者の責任および第三者データソース</h4><p>当サイトの情報を利用して行われた取引や意思決定の結果については、利用者ご自身の責任となります。気象データは <i>ノルウェー気象研究所（MET Norway）</i> より CC BY 4.0 ライセンスで提供されており、各種レートや市場情報は第三者提供元に基づくものです。</p>`
+                        content: `<p><b>最終更新日:</b> 2026年12月<br><b>プラットフォーム:</b> globalmetis.com</p><h4>1. 情報提供および学習目的での利用</h4><p><b>globalmetis.com</b> に掲載されるすべての金融マーケット指標、為替レート、世界の取引所セッション情報、金融計算機（複利計算・ローン返済シミュレーション）、解説記事、気象予報は、情報提供および学習・参考のみを目的としています。</p><h4>2. 投資助言・金融・法務・税務アドバイスではありません</h4><p>当サイト上のいかなるコンテンツも、金融商品取引の勧誘、投資助言、投資推奨、あるいは法務・税務・会計上の専門的助言を構成するものではありません。計算機や通貨換算ツールの結果は入力値や参照データに基づく参考シミュレーションであり、実際の金融機関のレート、スプレッド、手数料、税金、約定条件とは異なる場合があります。</p><h4>3. リアルタイム性および正確性の非保証</h4><p>当サイトは情報の分かりやすさや更新性の維持に努めていますが、外部の金融・為替データや気象モデルには遅延、丸め誤差、一時的な通信・提供停止が生じる可能性があります。重要な金融・投資・契約上の判断を行う際は、必ず一次情報や有資格の専門家にご確認ください。</p><h4>4. 利用者の責任および第三者データソース</h4><p>当サイトの情報を利用して行われた取引や意思決定の結果については、利用者ご自身の責任となります。気象データは <i>ノルウェー気象研究所（MET Norway）</i> より CC BY 4.0 ライセンスで提供されており、各種レートや市場情報は第三者提供元に基づくものです。</p>`
                     }
                 }
             }
@@ -726,6 +1167,8 @@
             if (langSel) langSel.value = idiomaUsuario;
 
             document.getElementById('searchInput').placeholder = t.searchPlace;
+            document.getElementById('menuSearchInput').placeholder = t.menuSearchPlace;
+            document.getElementById('navWhatIsSite').innerText = t.navWhatIsSite;
             document.getElementById('navGuides').innerText = t.navGuides;
             document.getElementById('navAbout').innerText = t.navAbout;
             document.getElementById('navPrivacy').innerText = t.navPrivacy;
@@ -735,7 +1178,7 @@
             document.getElementById('convInfoBox').innerHTML = t.convInfoHtml;
             document.getElementById('titleMarketsRadar').innerText = t.titleMarketsRadar;
 
-            // Calculadora de Juros Compostos
+            // 複利計算シミュレーション
             document.getElementById('titleCompound').innerText = t.titleCompound;
             document.getElementById('lblCiInitial').innerText = t.lblCiInitial;
             document.getElementById('lblCiMonthly').innerText = t.lblCiMonthly;
@@ -750,7 +1193,7 @@
             document.getElementById('btnCalcCompound').innerText = t.btnCalcCompound;
             document.getElementById('ciInfoBox').innerHTML = t.ciInfoHtml;
 
-            // Calculadora de Financiamento / Empréstimos
+            // ローン・返済シミュレーション
             document.getElementById('titleLoan').innerText = t.titleLoan;
             document.getElementById('lblLoanAmount').innerText = t.lblLoanAmount;
             document.getElementById('lblLoanRate').innerText = t.lblLoanRate;
@@ -764,7 +1207,7 @@
             document.getElementById('btnCalcLoan').innerText = t.btnCalcLoan;
             document.getElementById('loanInfoBox').innerHTML = t.loanInfoHtml;
 
-            // Hubs e Rodapé
+            // ハブとフッター
             document.getElementById('hubsMainTitle').innerText = t.hubsMainTitle;
             document.getElementById('hubsCurrencyTitle').innerText = t.hubsCurrencyTitle;
             document.getElementById('hubsStocksTitle').innerText = t.hubsStocksTitle;
@@ -781,9 +1224,6 @@
             document.getElementById('btnAccept').innerText = t.accept;
             document.getElementById('txtLoadingMarkets').innerText = t.loadingMarkets;
             document.getElementById('footerCredits').innerHTML = t.credits;
-            if (t.guidesHtml) {
-                document.getElementById('guidesWrapper').innerHTML = t.guidesHtml;
-            }
 
             atualizarRadarBolsas();
             converterMoedas();
@@ -1063,12 +1503,85 @@
             const code = (symbolCode || '').toLowerCase();
             const isRain = code.includes('rain') || code.includes('showers');
             document.body.className = isRain ? 'rain-theme' : (isDay ? 'day-theme' : '');
+
+            const globeBase = `
+                <defs>
+                    <linearGradient id="globeSphereGrad" x1="18%" y1="12%" x2="85%" y2="90%">
+                        <stop offset="0%" stop-color="#74c0fc"/>
+                        <stop offset="52%" stop-color="#339af0"/>
+                        <stop offset="100%" stop-color="#1864ab"/>
+                    </linearGradient>
+                    <linearGradient id="glassShine" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                    </linearGradient>
+                </defs>
+                <g class="globe-orbit-ring">
+                    <ellipse cx="60" cy="68" rx="44" ry="12" fill="none" stroke="#ffd43b" stroke-width="2.2" stroke-dasharray="6 4" opacity="0.85"/>
+                </g>
+                <circle cx="60" cy="68" r="31" fill="url(#globeSphereGrad)" stroke="#a5d8ff" stroke-width="2"/>
+                <path d="M40,52 Q48,47 54,53 Q50,60 42,58 Z" fill="#69db7c" opacity="0.85"/>
+                <path d="M64,58 Q74,56 77,65 Q69,71 63,66 Z" fill="#51cf66" opacity="0.8"/>
+                <path d="M45,74 Q53,72 56,81 Q48,85 43,80 Z" fill="#40c057" opacity="0.78"/>
+                <ellipse cx="60" cy="68" rx="15" ry="31" fill="none" stroke="#e7f5ff" stroke-width="1.2" opacity="0.45"/>
+                <line x1="29" y1="68" x2="91" y2="68" stroke="#e7f5ff" stroke-width="1.2" opacity="0.45"/>
+                <path d="M38,45 A28,20 0 0,1 78,42" fill="none" stroke="url(#glassShine)" stroke-width="4" stroke-linecap="round"/>
+            `;
+
+            const modernFace = isRain
+                ? `
+                    <circle cx="49" cy="67" r="3" fill="#0b192c"/>
+                    <circle cx="71" cy="67" r="3" fill="#0b192c"/>
+                    <path d="M45,62 L53,64 M75,62 L67,64" stroke="#0b192c" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M54,77 Q60,73 66,77" stroke="#0b192c" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+                `
+                : `
+                    <circle cx="49" cy="67" r="3.2" fill="#0b192c"/>
+                    <circle cx="71" cy="67" r="3.2" fill="#0b192c"/>
+                    <circle cx="48" cy="65.8" r="1.1" fill="#ffffff"/>
+                    <circle cx="70" cy="65.8" r="1.1" fill="#ffffff"/>
+                    <path d="M53,75 Q60,81 67,75" stroke="#0b192c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                `;
+
+            const modernStand = `
+                <path d="M34,86 A29,29 0 0,0 86,86" fill="none" stroke="#ffd43b" stroke-width="3.2" stroke-linecap="round"/>
+                <line x1="60" y1="97" x2="60" y2="107" stroke="#ffd43b" stroke-width="3.2" stroke-linecap="round"/>
+                <rect x="46" y="107" width="28" height="5" rx="2.5" fill="#ffd43b"/>
+            `;
+
             if (isRain) {
-                stage.innerHTML = `<svg class="mascot-svg" viewBox="0 0 120 120"><path d="M20,55 Q60,15 100,55 Z" fill="#ff6b6b"/><line x1="60" y1="55" x2="60" y2="95" stroke="#fff" stroke-width="3"/><circle cx="52" cy="75" r="14" fill="#ffd43b"/><circle cx="48" cy="72" r="2" fill="#000"/><circle cx="56" cy="72" r="2" fill="#000"/><path d="M40,90 Q52,85 64,90 L64,110 L40,110 Z" fill="#339af0"/><line x1="25" y1="20" x2="20" y2="35" stroke="#74c0fc" stroke-width="2"/><line x1="95" y1="25" x2="90" y2="40" stroke="#74c0fc" stroke-width="2"/></svg>`;
+                stage.innerHTML = `
+                    <svg class="mascot-svg" viewBox="0 0 120 120">
+                        ${globeBase}
+                        ${modernFace}
+                        ${modernStand}
+                        <path d="M34,42 Q60,12 86,42 Z" fill="#ff6b6b" stroke="#ffa8a8" stroke-width="1.5"/>
+                        <line x1="60" y1="22" x2="60" y2="37" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle class="rain-drop-anim" cx="24" cy="48" r="2.6" fill="#74c0fc"/>
+                        <circle class="rain-drop-anim-delay" cx="96" cy="50" r="2.6" fill="#74c0fc"/>
+                    </svg>
+                `;
             } else if (isDay) {
-                stage.innerHTML = `<svg class="mascot-svg" viewBox="0 0 120 120"><circle cx="95" cy="25" r="14" fill="#fcc419"/><circle cx="60" cy="65" r="16" fill="#ffd43b"/><rect x="48" y="60" width="10" height="6" rx="2" fill="#212529"/><rect x="62" y="60" width="10" height="6" rx="2" fill="#212529"/><line x1="58" y1="62" x2="62" y2="62" stroke="#212529" stroke-width="2"/><path d="M55,72 Q60,77 65,72" stroke="#000" stroke-width="2" fill="none"/><path d="M45,83 Q60,78 75,83 L75,108 L45,108 Z" fill="#ff922b"/></svg>`;
+                stage.innerHTML = `
+                    <svg class="mascot-svg" viewBox="0 0 120 120">
+                        <circle cx="96" cy="24" r="11" fill="#ffd43b" opacity="0.95"/>
+                        <circle cx="96" cy="24" r="15" fill="none" stroke="#ffe066" stroke-width="1.8" stroke-dasharray="3 3"/>
+                        ${globeBase}
+                        ${modernFace}
+                        ${modernStand}
+                    </svg>
+                `;
             } else {
-                stage.innerHTML = `<svg class="mascot-svg" viewBox="0 0 120 120"><path d="M90,20 A12,12 0 1,0 102,32 A10,10 0 1,1 90,20 Z" fill="#fff3bf"/><circle cx="30" cy="25" r="2" fill="#fff"/><circle cx="75" cy="18" r="1.5" fill="#fff"/><circle cx="60" cy="65" r="16" fill="#ffe066"/><circle cx="55" cy="63" r="2" fill="#000"/><circle cx="65" cy="63" r="2" fill="#000"/><path d="M57,71 Q60,74 63,71" stroke="#000" stroke-width="2" fill="none"/><path d="M45,83 Q60,78 75,83 L75,108 L45,108 Z" fill="#5c7cfa"/></svg>`;
+                stage.innerHTML = `
+                    <svg class="mascot-svg" viewBox="0 0 120 120">
+                        <path d="M94,16 A10,10 0 1,0 103,26 A8,8 0 1,1 94,16 Z" fill="#fff3bf"/>
+                        <circle cx="26" cy="26" r="2" fill="#e7f5ff"/>
+                        <circle cx="76" cy="18" r="1.6" fill="#ffd43b"/>
+                        ${globeBase}
+                        ${modernFace}
+                        ${modernStand}
+                    </svg>
+                `;
             }
         }
 
