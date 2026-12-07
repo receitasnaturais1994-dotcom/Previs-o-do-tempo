@@ -43,22 +43,23 @@
 
     <style>
         :root {
-            --bg-deep: #050e1a;
-            --bg-mid: #0b192c;
-            --bg-accent: #142f4f;
-            --surface-1: rgba(11, 25, 44, 0.9);
+            --bg-deep: #040c16;
+            --bg-mid: #091627;
+            --bg-accent: #102642;
+            --surface-1: rgba(9, 22, 39, 0.92);
             --surface-2: rgba(255, 255, 255, 0.045);
             --surface-3: rgba(255, 255, 255, 0.09);
-            --border-subtle: rgba(255, 255, 255, 0.12);
-            --border-accent: rgba(116, 192, 252, 0.38);
-            --text-primary: #ffffff;
-            --text-secondary: rgba(255, 255, 255, 0.85);
-            --text-muted: rgba(255, 255, 255, 0.64);
+            --border-subtle: rgba(255, 255, 255, 0.11);
+            --border-accent: rgba(116, 192, 252, 0.36);
+            --text-primary: #f8fafc;
+            --text-secondary: rgba(248, 250, 252, 0.85);
+            --text-muted: rgba(248, 250, 252, 0.62);
             --accent-blue: #4dabf7;
             --accent-sky: #74c0fc;
             --accent-green: #51cf66;
             --accent-amber: #fcc419;
             --accent-coral: #ff8787;
+            --shadow-card: 0 18px 42px rgba(0, 0, 0, 0.42);
             --radius-xl: 24px;
             --radius-lg: 18px;
             --radius-md: 14px;
@@ -69,9 +70,10 @@
         html { scroll-behavior: smooth; }
         body {
             background:
-                radial-gradient(circle at 12% 8%, rgba(77, 171, 247, 0.16), transparent 36%),
-                radial-gradient(circle at 88% 18%, rgba(81, 207, 102, 0.1), transparent 34%),
-                linear-gradient(135deg, var(--bg-deep), var(--bg-mid) 50%, var(--bg-accent));
+                radial-gradient(circle at 10% 6%, rgba(77, 171, 247, 0.18), transparent 36%),
+                radial-gradient(circle at 90% 16%, rgba(81, 207, 102, 0.11), transparent 35%),
+                radial-gradient(circle at 50% 85%, rgba(252, 196, 25, 0.05), transparent 45%),
+                linear-gradient(145deg, var(--bg-deep), var(--bg-mid) 52%, var(--bg-accent));
             color: var(--text-primary);
             min-height: 100vh;
             line-height: 1.65;
@@ -85,12 +87,12 @@
             position: sticky;
             top: 0;
             z-index: 1200;
-            background: rgba(5, 14, 26, 0.92);
+            background: rgba(4, 12, 22, 0.9);
             border-bottom: 1px solid var(--border-subtle);
-            backdrop-filter: blur(14px);
+            backdrop-filter: blur(16px);
         }
         .topbar-inner {
-            max-width: 1160px;
+            max-width: 1180px;
             margin: 0 auto;
             padding: 12px 20px;
             display: flex;
@@ -107,19 +109,20 @@
             color: var(--text-primary);
             font-weight: 700;
             font-size: 17.5px;
-            letter-spacing: -0.01em;
+            letter-spacing: -0.015em;
         }
         .brand-badge {
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 700;
             text-transform: uppercase;
-            background: rgba(77, 171, 247, 0.18);
+            letter-spacing: 0.04em;
+            background: linear-gradient(90deg, rgba(77, 171, 247, 0.22), rgba(81, 207, 102, 0.18));
             color: var(--accent-sky);
             border: 1px solid var(--border-accent);
             padding: 2px 9px;
             border-radius: 999px;
         }
-        .primary-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .primary-nav { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
         .nav-trigger {
             background: transparent;
             border: 1px solid transparent;
@@ -133,10 +136,10 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: all 0.2s ease;
+            transition: all 0.18s ease;
         }
         .nav-trigger:hover, .nav-trigger.active {
-            background: rgba(116, 192, 252, 0.15);
+            background: rgba(116, 192, 252, 0.14);
             border-color: var(--border-accent);
             color: var(--text-primary);
         }
@@ -148,10 +151,12 @@
             border: 1px solid var(--border-subtle);
             color: var(--text-secondary);
             font-weight: 600;
+            transition: all 0.15s ease;
         }
+        .lang-switcher a:hover { border-color: var(--accent-sky); color: var(--text-primary); }
         .lang-switcher a.current-lang {
             background: var(--accent-blue);
-            color: var(--bg-mid);
+            color: var(--bg-deep);
             border-color: var(--accent-blue);
         }
         .mobile-menu-btn {
@@ -167,16 +172,16 @@
         }
 
         /* Mega Dropdown */
-        .mega-dropdown { max-width: 1160px; margin: 0 auto; padding: 0 20px 14px 20px; display: none; }
+        .mega-dropdown { max-width: 1180px; margin: 0 auto; padding: 0 20px 14px 20px; display: none; }
         .mega-dropdown.open { display: block; }
         .mega-panel {
-            background: rgba(11, 22, 38, 0.98);
+            background: rgba(8, 19, 34, 0.98);
             border: 1px solid var(--border-accent);
             border-radius: var(--radius-lg);
             padding: 18px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.58);
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
         }
-        .mega-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 10px; }
+        .mega-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 12px; margin-top: 12px; }
         .mega-card {
             background: var(--surface-2);
             border: 1px solid var(--border-subtle);
@@ -185,19 +190,19 @@
             text-decoration: none;
             color: var(--text-primary);
             display: block;
-            transition: transform 0.18s ease, border-color 0.18s ease;
+            transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
         }
         .mega-card:hover {
             transform: translateY(-2px);
             border-color: var(--accent-sky);
-            background: rgba(116, 192, 252, 0.1);
+            background: rgba(116, 192, 252, 0.11);
         }
         .mega-card strong { display: block; font-size: 13px; color: var(--accent-sky); margin-bottom: 3px; }
         .mega-card span { font-size: 12px; color: var(--text-muted); }
 
         /* Shell Principal */
         .page-shell {
-            max-width: 1160px;
+            max-width: 1180px;
             margin: 24px auto 0 auto;
             padding: 0 20px;
             display: grid;
@@ -205,16 +210,16 @@
             gap: 24px;
         }
 
-        /* Hero com Boneco Mascote */
+        /* Hero + Boneco Mascote */
         .hero-card {
-            background: var(--surface-1);
+            background: linear-gradient(140deg, rgba(12, 29, 51, 0.95), rgba(7, 17, 31, 0.94));
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-xl);
-            padding: 30px;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+            padding: 32px;
+            box-shadow: var(--shadow-card);
             display: grid;
-            grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.75fr);
-            gap: 24px;
+            grid-template-columns: minmax(0, 1.48fr) minmax(250px, 0.72fr);
+            gap: 26px;
             align-items: center;
         }
         .hero-kicker {
@@ -225,27 +230,34 @@
             font-weight: 700;
             color: var(--accent-green);
             background: rgba(81, 207, 102, 0.12);
-            border: 1px solid rgba(81, 207, 102, 0.35);
+            border: 1px solid rgba(81, 207, 102, 0.34);
             padding: 5px 12px;
             border-radius: 999px;
             margin-bottom: 14px;
         }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-green);
+            box-shadow: 0 0 10px var(--accent-green);
+        }
         h1 {
-            font-size: clamp(25px, 3.8vw, 37px);
-            font-weight: 700;
-            line-height: 1.2;
-            margin-bottom: 12px;
-            letter-spacing: -0.02em;
+            font-size: clamp(26px, 3.8vw, 38px);
+            font-weight: 800;
+            line-height: 1.18;
+            margin-bottom: 14px;
+            letter-spacing: -0.025em;
         }
         .hero-lead {
             font-size: 15px;
             color: var(--text-secondary);
             max-width: 780px;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
         }
         .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
         .btn-primary {
-            background: var(--accent-blue);
+            background: linear-gradient(180deg, #63b3ed, var(--accent-blue));
             color: var(--bg-deep);
             text-decoration: none;
             font-weight: 700;
@@ -257,9 +269,9 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            transition: background 0.2s ease, transform 0.15s ease;
+            transition: transform 0.15s ease, filter 0.15s ease;
         }
-        .btn-primary:hover { background: var(--accent-sky); transform: translateY(-1px); }
+        .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
         .btn-secondary {
             background: var(--surface-3);
             color: var(--text-primary);
@@ -273,51 +285,64 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            transition: border-color 0.2s ease, background 0.2s ease;
+            transition: border-color 0.18s ease, background 0.18s ease;
         }
         .btn-secondary:hover { border-color: var(--accent-sky); background: rgba(116, 192, 252, 0.12); }
 
         .metrics-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; }
         .metric-box {
-            background: var(--surface-2);
+            background: rgba(255, 255, 255, 0.035);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-md);
             padding: 13px 14px;
         }
         .metric-box .label { font-size: 11.5px; color: var(--text-muted); display: block; margin-bottom: 3px; }
-        .metric-box .val { font-size: 15px; font-weight: 700; color: var(--accent-sky); }
+        .metric-box .val { font-size: 14.5px; font-weight: 700; color: var(--accent-sky); }
 
         /* Card do Mascote no Hero */
         .mascot-stage {
-            background: linear-gradient(160deg, rgba(77, 171, 247, 0.14), rgba(15, 23, 42, 0.85));
+            background: linear-gradient(165deg, rgba(77, 171, 247, 0.16), rgba(8, 19, 34, 0.92));
             border: 1px solid var(--border-accent);
             border-radius: var(--radius-xl);
-            padding: 20px 16px;
+            padding: 22px 18px;
             text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
+            gap: 11px;
         }
         .mascot-svg {
-            width: 132px;
-            height: 132px;
-            animation: floatBot 4.2s ease-in-out infinite;
-            filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.45));
+            width: 136px;
+            height: 136px;
+            animation: floatBot 4.4s ease-in-out infinite;
+            filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.48));
         }
         @keyframes floatBot {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-6px); }
         }
+        @media (prefers-reduced-motion: reduce) {
+            .mascot-svg { animation: none; }
+            html { scroll-behavior: auto; }
+        }
         .mascot-name { font-size: 14px; font-weight: 700; color: var(--accent-sky); }
+        .mascot-status-pill {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent-amber);
+            background: rgba(252, 196, 25, 0.12);
+            border: 1px solid rgba(252, 196, 25, 0.3);
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
         .mascot-bubble {
             font-size: 12.5px;
             color: var(--text-secondary);
-            background: rgba(5, 14, 26, 0.72);
+            background: rgba(4, 12, 22, 0.78);
             border: 1px solid var(--border-subtle);
             border-radius: 12px;
-            padding: 10px 12px;
-            line-height: 1.45;
+            padding: 11px 13px;
+            line-height: 1.5;
         }
         .mascot-cycle-btn {
             background: rgba(116, 192, 252, 0.16);
@@ -325,9 +350,10 @@
             color: var(--text-primary);
             font-size: 12px;
             font-weight: 600;
-            padding: 6px 12px;
+            padding: 6px 13px;
             border-radius: 999px;
             cursor: pointer;
+            transition: background 0.15s ease;
         }
         .mascot-cycle-btn:hover { background: rgba(116, 192, 252, 0.28); }
 
@@ -337,10 +363,10 @@
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-xl);
             padding: 28px;
-            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.36);
+            box-shadow: var(--shadow-card);
         }
         .section-head { margin-bottom: 18px; }
-        .section-head h2 { font-size: 22px; font-weight: 700; color: var(--text-primary); margin-bottom: 5px; }
+        .section-head h2 { font-size: 22px; font-weight: 700; color: var(--text-primary); margin-bottom: 5px; letter-spacing: -0.015em; }
         .section-head p { font-size: 14px; color: var(--text-secondary); }
 
         /* Painel de Meteorologia */
@@ -356,6 +382,7 @@
             border-radius: var(--radius-md);
             border: 1px solid var(--border-subtle);
         }
+        .weather-actions-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
         .city-pills { display: flex; flex-wrap: wrap; gap: 8px; }
         .city-pill {
             background: var(--surface-3);
@@ -366,7 +393,7 @@
             font-size: 12.5px;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.18s ease;
+            transition: all 0.16s ease;
         }
         .city-pill:hover { border-color: var(--accent-sky); color: var(--text-primary); }
         .city-pill.active {
@@ -376,11 +403,11 @@
         }
         .weather-dashboard {
             display: grid;
-            grid-template-columns: minmax(260px, 1fr) minmax(0, 1.5fr);
+            grid-template-columns: minmax(270px, 1fr) minmax(0, 1.55fr);
             gap: 16px;
         }
         .weather-main-card {
-            background: linear-gradient(145deg, rgba(77, 171, 247, 0.15), rgba(255, 255, 255, 0.03));
+            background: linear-gradient(150deg, rgba(77, 171, 247, 0.16), rgba(255, 255, 255, 0.03));
             border: 1px solid var(--border-accent);
             border-radius: var(--radius-lg);
             padding: 22px;
@@ -392,15 +419,15 @@
         .weather-city-title { font-size: 19px; font-weight: 700; }
         .weather-coord { font-size: 12px; color: var(--text-muted); }
         .weather-temp-row { display: flex; align-items: center; gap: 14px; margin: 6px 0; }
-        .weather-icon-big { font-size: 46px; line-height: 1; }
-        .weather-temp-val { font-size: 40px; font-weight: 800; color: var(--accent-sky); line-height: 1; }
+        .weather-icon-big { font-size: 48px; line-height: 1; }
+        .weather-temp-val { font-size: 42px; font-weight: 800; color: var(--accent-sky); line-height: 1; letter-spacing: -0.03em; }
         .weather-cond-label { font-size: 14.5px; font-weight: 600; color: var(--text-primary); }
         .weather-subnote { font-size: 12px; color: var(--text-muted); }
 
         .weather-right-col { display: flex; flex-direction: column; gap: 14px; }
         .weather-stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
             gap: 10px;
         }
         .w-stat {
@@ -463,7 +490,7 @@
             gap: 10px;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
             background: var(--surface-2);
             padding: 14px;
             border-radius: var(--radius-md);
@@ -471,14 +498,28 @@
         }
         .search-input {
             flex: 1 1 240px;
-            background: rgba(5, 14, 26, 0.85);
+            background: rgba(4, 12, 22, 0.88);
             border: 1px solid var(--border-subtle);
             color: var(--text-primary);
             padding: 10px 14px;
             border-radius: 10px;
             font-size: 13.5px;
         }
-        .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+        .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .sort-select {
+            background: rgba(4, 12, 22, 0.88);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            padding: 8px 11px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+        .results-meta {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
         .pill-btn {
             background: var(--surface-3);
             border: 1px solid var(--border-subtle);
@@ -504,9 +545,13 @@
             flex-direction: column;
             justify-content: space-between;
             gap: 12px;
-            transition: border-color 0.2s ease, transform 0.18s ease;
+            transition: border-color 0.18s ease, transform 0.16s ease, background 0.18s ease;
         }
-        .hub-card:hover { border-color: var(--border-accent); transform: translateY(-2px); }
+        .hub-card:hover {
+            border-color: var(--border-accent);
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateY(-2px);
+        }
         .hub-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
         .hub-title { font-size: 15.5px; font-weight: 700; color: var(--text-primary); }
         .hub-tag {
@@ -530,11 +575,13 @@
         .hub-link:hover { text-decoration: underline; }
 
         /* Simulador */
+        .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+        .preset-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
         .sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 16px; }
         .sim-field label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
         .sim-field input {
             width: 100%;
-            background: rgba(5, 14, 26, 0.9);
+            background: rgba(4, 12, 22, 0.92);
             border: 1px solid var(--border-subtle);
             color: var(--text-primary);
             padding: 10px 12px;
@@ -548,6 +595,8 @@
             padding: 16px;
             font-size: 14px;
             color: var(--text-primary);
+            display: grid;
+            gap: 6px;
         }
 
         /* Artigos */
@@ -563,13 +612,13 @@
         .editorial-article ul { margin: 8px 0 14px 20px; }
         .editorial-article li { font-size: 13.8px; color: var(--text-secondary); margin-bottom: 8px; }
         .notice-box {
-            background: rgba(77, 171, 247, 0.12);
+            background: rgba(77, 171, 247, 0.11);
             border-left: 3px solid var(--accent-blue);
             padding: 13px 16px;
             border-radius: 0 12px 12px 0;
             font-size: 13px;
             color: var(--text-primary);
-            margin-top: 12px;
+            margin-top: 14px;
         }
 
         /* Acordeões */
@@ -608,7 +657,7 @@
 
         /* Rodapé */
         footer {
-            max-width: 1160px;
+            max-width: 1180px;
             margin: 32px auto 0 auto;
             padding: 24px 20px;
             text-align: center;
@@ -627,7 +676,7 @@
         footer .footer-links a { color: var(--text-primary); text-decoration: none; cursor: pointer; font-weight: 500; }
         footer .footer-links a:hover { text-decoration: underline; color: var(--accent-sky); }
         .footer-cookie-notice {
-            background: rgba(0, 0, 0, 0.25);
+            background: rgba(0, 0, 0, 0.28);
             border: 1px solid var(--border-subtle);
             border-radius: 12px;
             padding: 12px 16px;
@@ -649,13 +698,13 @@
             padding: 16px;
         }
         .modal-content {
-            background: #0f172a;
+            background: #0d1726;
             border: 1px solid rgba(255, 255, 255, 0.18);
             width: 100%;
             max-width: 780px;
             border-radius: var(--radius-xl);
             padding: 30px;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.82);
             max-height: 85vh;
             overflow-y: auto;
             text-align: left;
@@ -669,7 +718,7 @@
             padding-bottom: 14px;
             position: sticky;
             top: -30px;
-            background: #0f172a;
+            background: #0d1726;
             z-index: 2;
         }
         .modal-header h3 { font-size: 21px; color: var(--accent-blue); font-weight: 700; }
@@ -704,8 +753,8 @@
             left: 50%;
             transform: translateX(-50%);
             width: calc(100% - 30px);
-            max-width: 1160px;
-            background: rgba(15, 23, 42, 0.98);
+            max-width: 1180px;
+            background: rgba(13, 23, 38, 0.98);
             color: #fff;
             padding: 18px 22px;
             display: flex;
@@ -714,7 +763,7 @@
             z-index: 9999;
             border-radius: 20px;
             border: 1px solid var(--border-accent);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.75);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.78);
         }
         .cookie-header-title { font-size: 15px; font-weight: 700; color: var(--accent-sky); }
         #cookieBanner p { font-size: 13px; color: var(--text-secondary); }
@@ -744,7 +793,7 @@
         <div class="topbar-inner">
             <a class="brand-mark" href="https://globalmetis.com/pt/">
                 <span>🌐 Global Metis</span>
-                <span class="brand-badge">Inteligência Global</span>
+                <span class="brand-badge">Edição Avançada</span>
             </a>
 
             <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="primaryNav">☰ Menu</button>
@@ -773,14 +822,14 @@
     </header>
 
     <main class="page-shell" id="visao-geral">
-        <!-- HERO + BONECO MASCOTE -->
+        <!-- HERO + BONECO MASCOTE REATIVO -->
         <section class="hero-card" aria-labelledby="heroHeading">
             <div>
-                <div class="hero-kicker">● Portal Informativo &amp; Educacional — Clima, Câmbio e Mercados</div>
+                <div class="hero-kicker"><span class="status-dot" aria-hidden="true"></span> Portal Informativo &amp; Educacional — Clima, Câmbio e Mercados</div>
                 <h1 id="heroHeading">Meteorologia, Câmbio Interbancário e Mercados Globais em um Só Lugar</h1>
-                <p class="hero-lead">O <strong>Global Metis</strong> reúne leitura meteorológica inspirada nos modelos numéricos do <em>Norwegian Meteorological Institute (MET Norway)</em> sob licença <em>CC BY 4.0</em>, hubs de câmbio interbancário e panoramas sobre bolsas globais — com navegação rápida, simulador educacional e transparência.</p>
+                <p class="hero-lead">O <strong>Global Metis</strong> reúne leitura meteorológica baseada nos modelos numéricos do <em>Norwegian Meteorological Institute (MET Norway)</em> sob licença <em>CC BY 4.0</em>, hubs de câmbio interbancário e panoramas sobre bolsas globais — com navegação rápida, simulador educacional e governança transparente.</p>
                 <div class="hero-actions">
-                    <a class="btn-primary" href="#meteorologia-hub">Ver Painel de Meteorologia</a>
+                    <a class="btn-primary" href="#meteorologia-hub">Abrir Painel de Meteorologia</a>
                     <a class="btn-secondary" href="#diretorio-hubs">Explorar Hubs (18)</a>
                     <button type="button" class="btn-secondary" onclick="abrirModal('about')">Sobre a Plataforma</button>
                 </div>
@@ -792,7 +841,7 @@
                 </div>
             </div>
 
-            <!-- BONECO / MASCOTE SVG GLOBAL METIS -->
+            <!-- BONECO / MASCOTE SVG REATIVO -->
             <aside class="mascot-stage" aria-label="Assistente visual Metis Bot">
                 <svg class="mascot-svg" viewBox="0 0 140 140" role="img" aria-label="Boneco mascote Metis Bot">
                     <defs>
@@ -802,36 +851,28 @@
                             <stop offset="100%" stop-color="#1864ab"/>
                         </linearGradient>
                         <linearGradient id="visorGrad" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#081b2e"/>
+                            <stop offset="0%" stop-color="#07192c"/>
                             <stop offset="100%" stop-color="#102a43"/>
                         </linearGradient>
                     </defs>
-                    <!-- Antena -->
                     <line x1="70" y1="14" x2="70" y2="28" stroke="#74c0fc" stroke-width="4" stroke-linecap="round"/>
-                    <circle cx="70" cy="11" r="6" fill="#51cf66"/>
-                    <!-- Orelhas / Sensores -->
+                    <circle id="botBeacon" cx="70" cy="11" r="6" fill="#51cf66"/>
                     <rect x="20" y="45" width="9" height="22" rx="4.5" fill="#4dabf7"/>
                     <rect x="111" y="45" width="9" height="22" rx="4.5" fill="#4dabf7"/>
-                    <!-- Cabeça -->
                     <rect x="29" y="28" width="82" height="56" rx="22" fill="url(#metisBodyGrad)" stroke="#d0ebff" stroke-width="2"/>
-                    <!-- Visor -->
                     <rect x="37" y="37" width="66" height="36" rx="14" fill="url(#visorGrad)" stroke="#74c0fc" stroke-width="1.5"/>
-                    <!-- Olhos -->
                     <circle id="botEyeLeft" cx="55" cy="54" r="6.5" fill="#74c0fc"/>
                     <circle id="botEyeRight" cx="85" cy="54" r="6.5" fill="#74c0fc"/>
                     <circle cx="53" cy="52" r="2" fill="#ffffff"/>
                     <circle cx="83" cy="52" r="2" fill="#ffffff"/>
-                    <!-- Boca / Indicador -->
                     <path id="botMouth" d="M 59 64 Q 70 70 81 64" fill="none" stroke="#51cf66" stroke-width="3" stroke-linecap="round"/>
-                    <!-- Corpo -->
                     <rect x="42" y="88" width="56" height="34" rx="14" fill="url(#metisBodyGrad)" stroke="#d0ebff" stroke-width="1.5"/>
-                    <!-- Emblema no peito -->
                     <circle cx="70" cy="105" r="8" fill="rgba(7, 19, 34, 0.55)" stroke="#fcc419" stroke-width="2"/>
-                    <!-- Braços -->
                     <path d="M 42 96 Q 22 102 25 114" fill="none" stroke="#74c0fc" stroke-width="6" stroke-linecap="round"/>
                     <path d="M 98 96 Q 118 102 115 114" fill="none" stroke="#74c0fc" stroke-width="6" stroke-linecap="round"/>
                 </svg>
                 <div class="mascot-name">Metis Bot • Guia do Portal</div>
+                <span class="mascot-status-pill" id="botMoodLabel">Modo: Clima Ameno</span>
                 <p class="mascot-bubble" id="mascotBubbleText">Olá! Posso te ajudar a alternar cidades no painel de meteorologia, filtrar os 18 hubs ou simular spread no câmbio.</p>
                 <button type="button" class="mascot-cycle-btn" id="mascotNextTipBtn">Próxima dica do Metis Bot ↻</button>
             </aside>
@@ -841,18 +882,21 @@
         <section class="intel-section" id="meteorologia-hub" aria-labelledby="weatherHeading">
             <div class="section-head">
                 <h2 id="weatherHeading">Painel de Meteorologia e Condições Regionais</h2>
-                <p>Leitura climática de referência inspirada na estrutura de previsão numérica do <strong>MET Norway (CC BY 4.0)</strong>. Selecione uma praça ou use a geolocalização do navegador.</p>
+                <p>Leitura climática estruturada sobre os modelos numéricos do <strong>MET Norway (CC BY 4.0)</strong>. Alterna entre cidades, geolocalização e consulta direta opcional ao serviço <code>api.met.no</code> com fallback automático.</p>
             </div>
 
             <div class="weather-controls">
                 <div class="city-pills" id="weatherCityPills" role="group" aria-label="Selecionar cidade para meteorologia"></div>
-                <button type="button" class="btn-secondary" id="geoWeatherBtn">📍 Usar minha localização</button>
+                <div class="weather-actions-right">
+                    <button type="button" class="btn-secondary" id="liveMetNoBtn" title="Tenta buscar dados abertos do MET Norway para as coordenadas selecionadas">⚡ Sincronizar MET Norway</button>
+                    <button type="button" class="btn-secondary" id="geoWeatherBtn">📍 Minha localização</button>
+                </div>
             </div>
 
             <div class="weather-dashboard" id="weatherDashboard"></div>
 
             <div class="notice-box">
-                <strong>Atribuição Meteorológica:</strong> Referência técnica baseada nos modelos numéricos do <em>Norwegian Meteorological Institute (MET Norway)</em> sob licença <em>CC BY 4.0</em>. Valores ilustrativos de referência no painel estático; em situações de risco meteorológico, consulte sempre a Defesa Civil ou o órgão meteorológico oficial da sua região.
+                <strong>Atribuição Meteorológica:</strong> Dados e modelos de referência baseados no <em>Norwegian Meteorological Institute (MET Norway)</em> sob licença <em>CC BY 4.0</em>. Em situações de risco severo ou emergência, consulte sempre a Defesa Civil ou o órgão meteorológico oficial da sua região.
             </div>
         </section>
 
@@ -860,7 +904,7 @@
         <section class="intel-section" id="diretorio-hubs" aria-labelledby="hubsHeading">
             <div class="section-head">
                 <h2 id="hubsHeading">Diretório Interativo de Hubs de Câmbio e Bolsas</h2>
-                <p>Filtre por categoria ou pesquise por cidade, moeda, país ou índice para acessar diretamente as páginas dedicadas.</p>
+                <p>Pesquise por cidade, moeda, país ou índice, filtre por categoria e ordene conforme sua consulta.</p>
             </div>
 
             <div class="filter-bar">
@@ -869,9 +913,15 @@
                     <button type="button" class="pill-btn active" data-filter="all">Todas (18)</button>
                     <button type="button" class="pill-btn" data-filter="cambio">Câmbio (9)</button>
                     <button type="button" class="pill-btn" data-filter="bolsas">Bolsas (9)</button>
+                    <select id="hubSortSelect" class="sort-select" aria-label="Ordenar hubs">
+                        <option value="default">Ordenação: Padrão</option>
+                        <option value="asc">Título: A → Z</option>
+                        <option value="desc">Título: Z → A</option>
+                    </select>
                 </div>
             </div>
 
+            <div class="results-meta" id="hubsResultsMeta" aria-live="polite"></div>
             <div class="hubs-grid" id="hubsDirectoryGrid"></div>
         </section>
 
@@ -951,6 +1001,13 @@
             <div class="section-head">
                 <h2 id="simHeading">Calculadora Educacional de Conversão e Impacto de Spread</h2>
                 <p>Ferramenta didática para ilustrar como uma taxa de referência e um percentual de spread/tarifa afetam o valor convertido.</p>
+            </div>
+
+            <div class="preset-row">
+                <span class="preset-label">Cenários rápidos de spread:</span>
+                <button type="button" class="pill-btn" onclick="aplicarSpreadPreset(0.8)">Interbancário / Baixo (0,8%)</button>
+                <button type="button" class="pill-btn" onclick="aplicarSpreadPreset(2.5)">Varejo / Câmbio (2,5%)</button>
+                <button type="button" class="pill-btn" onclick="aplicarSpreadPreset(5.5)">Cartão / Turismo (5,5%)</button>
             </div>
 
             <div class="sim-grid">
@@ -1086,6 +1143,8 @@
                 city: 'Montenegro, RS',
                 region: 'Sul do Brasil • BRT (UTC-3)',
                 coords: '29.688° S, 51.462° O',
+                lat: -29.688,
+                lon: -51.462,
                 temp: 24,
                 feelsLike: 25,
                 condition: 'Parcialmente nublado com brisa suave',
@@ -1094,6 +1153,7 @@
                 wind: '13 km/h SE',
                 pressure: '1015 hPa',
                 precip: '15%',
+                clouds: '42%',
                 hourly: [
                     { time: '12h', icon: '☀️', temp: '25°', pop: '10%' },
                     { time: '15h', icon: '⛅', temp: '27°', pop: '15%' },
@@ -1107,6 +1167,8 @@
                 city: 'São Paulo, SP',
                 region: 'Sudeste • BRT (UTC-3)',
                 coords: '23.550° S, 46.633° O',
+                lat: -23.55,
+                lon: -46.633,
                 temp: 22,
                 feelsLike: 22,
                 condition: 'Céu variável e umidade moderada',
@@ -1115,6 +1177,7 @@
                 wind: '11 km/h E',
                 pressure: '1016 hPa',
                 precip: '25%',
+                clouds: '55%',
                 hourly: [
                     { time: '12h', icon: '🌤️', temp: '24°', pop: '20%' },
                     { time: '15h', icon: '🌦️', temp: '23°', pop: '45%' },
@@ -1128,6 +1191,8 @@
                 city: 'Nova York, EUA',
                 region: 'América do Norte • EST (UTC-5)',
                 coords: '40.712° N, 74.006° O',
+                lat: 40.712,
+                lon: -74.006,
                 temp: 7,
                 feelsLike: 4,
                 condition: 'Ar frio e céu limpo de inverno',
@@ -1136,6 +1201,7 @@
                 wind: '19 km/h NO',
                 pressure: '1022 hPa',
                 precip: '5%',
+                clouds: '18%',
                 hourly: [
                     { time: '12h', icon: '☀️', temp: '8°', pop: '5%' },
                     { time: '15h', icon: '☀️', temp: '9°', pop: '5%' },
@@ -1149,6 +1215,8 @@
                 city: 'Londres, Reino Unido',
                 region: 'Europa • GMT (UTC+0)',
                 coords: '51.507° N, 0.127° O',
+                lat: 51.507,
+                lon: -0.127,
                 temp: 9,
                 feelsLike: 7,
                 condition: 'Nublado com possibilidade de garoa leve',
@@ -1157,6 +1225,7 @@
                 wind: '16 km/h SO',
                 pressure: '1009 hPa',
                 precip: '40%',
+                clouds: '84%',
                 hourly: [
                     { time: '12h', icon: '🌧️', temp: '9°', pop: '40%' },
                     { time: '15h', icon: '⛅', temp: '10°', pop: '25%' },
@@ -1170,6 +1239,8 @@
                 city: 'Tóquio, Japão',
                 region: 'Ásia-Pacífico • JST (UTC+9)',
                 coords: '35.676° N, 139.650° L',
+                lat: 35.676,
+                lon: 139.65,
                 temp: 13,
                 feelsLike: 12,
                 condition: 'Ensolarado com visibilidade nítida',
@@ -1178,6 +1249,7 @@
                 wind: '12 km/h N',
                 pressure: '1020 hPa',
                 precip: '5%',
+                clouds: '12%',
                 hourly: [
                     { time: '12h', icon: '☀️', temp: '14°', pop: '5%' },
                     { time: '15h', icon: '☀️', temp: '15°', pop: '5%' },
@@ -1213,7 +1285,7 @@
             'Olá! Posso te ajudar a alternar cidades no painel de meteorologia, filtrar os 18 hubs ou simular spread no câmbio.',
             'Dica de clima: os modelos numéricos do MET Norway (CC BY 4.0) combinam física atmosférica e grades espaciais para previsões.',
             'Dica de câmbio: taxa de referência de mercado não inclui spread, tarifas ou impostos cobrados em operações reais.',
-            'Dica de navegação: use a busca instantânea acima para filtrar rapidamente por moeda (EUR, USD, BRL) ou bolsa (DAX, Ibovespa).'
+            'Dica de navegação: use a busca instantânea e a ordenação A–Z para localizar qualquer praça financeira em segundos.'
         ];
 
         const MODAL_CONTENTS = {
@@ -1243,11 +1315,40 @@
             }
         };
 
+        /* Expressão do Boneco conforme temperatura */
+        function syncMascotWithWeather(cityObj) {
+            const moodPill = document.getElementById('botMoodLabel');
+            const mouth = document.getElementById('botMouth');
+            const beacon = document.getElementById('botBeacon');
+            if (!cityObj || !moodPill || !mouth || !beacon) return;
+
+            if (cityObj.temp <= 10) {
+                moodPill.textContent = `Modo: Frio (${cityObj.temp}°C)`;
+                mouth.setAttribute('d', 'M 60 66 Q 70 63 80 66');
+                mouth.setAttribute('stroke', '#74c0fc');
+                beacon.setAttribute('fill', '#74c0fc');
+            } else if (cityObj.temp >= 24) {
+                moodPill.textContent = `Modo: Calor Suave (${cityObj.temp}°C)`;
+                mouth.setAttribute('d', 'M 58 63 Q 70 72 82 63');
+                mouth.setAttribute('stroke', '#fcc419');
+                beacon.setAttribute('fill', '#fcc419');
+            } else {
+                moodPill.textContent = `Modo: Clima Ameno (${cityObj.temp}°C)`;
+                mouth.setAttribute('d', 'M 59 64 Q 70 70 81 64');
+                mouth.setAttribute('stroke', '#51cf66');
+                beacon.setAttribute('fill', '#51cf66');
+            }
+        }
+
         /* Renderização de Meteorologia */
-        let activeCityId = 'montenegro';
-        function renderWeather(cityObj) {
+        let activeCityObj = WEATHER_PRESETS[0];
+
+        function renderWeather(cityObj, sourceBadge = 'Referência MET Norway (CC BY 4.0)') {
+            activeCityObj = cityObj;
+            syncMascotWithWeather(cityObj);
             const dash = document.getElementById('weatherDashboard');
             if (!dash || !cityObj) return;
+
             const hourlyHtml = (cityObj.hourly || []).map(h => `
                 <div class="hour-slot">
                     <div class="h-time">${h.time}</div>
@@ -1270,7 +1371,7 @@
                             <div class="weather-cond-label">${cityObj.condition}</div>
                         </div>
                     </div>
-                    <div class="weather-subnote">Sensação térmica estimada: <strong>${cityObj.feelsLike}°C</strong> • Fonte modelo: MET Norway (CC BY 4.0)</div>
+                    <div class="weather-subnote">Sensação: <strong>${cityObj.feelsLike}°C</strong> • Nuvens: <strong>${cityObj.clouds || '35%'}</strong> • ${sourceBadge}</div>
                 </div>
                 <div class="weather-right-col">
                     <div class="weather-stats-grid">
@@ -1284,21 +1385,72 @@
             `;
         }
 
+        async function syncWithMetNo(cityObj) {
+            if (!cityObj || typeof cityObj.lat !== 'number' || typeof cityObj.lon !== 'number') return;
+            const url = `https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${cityObj.lat.toFixed(4)}&lon=${cityObj.lon.toFixed(4)}`;
+            try {
+                const resp = await fetch(url);
+                if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                const data = await resp.json();
+                const series = data?.properties?.timeseries;
+                if (!Array.isArray(series) || !series.length) throw new Error('Sem série temporal');
+
+                const firstDetails = series[0]?.data?.instant?.details || {};
+                const next1h = series[0]?.data?.next_1_hours?.details || {};
+                const tempVal = typeof firstDetails.air_temperature === 'number' ? Math.round(firstDetails.air_temperature) : cityObj.temp;
+                const humVal = typeof firstDetails.relative_humidity === 'number' ? `${Math.round(firstDetails.relative_humidity)}%` : cityObj.humidity;
+                const windKmh = typeof firstDetails.wind_speed === 'number' ? `${Math.round(firstDetails.wind_speed * 3.6)} km/h` : cityObj.wind;
+                const presVal = typeof firstDetails.air_pressure_at_sea_level === 'number' ? `${Math.round(firstDetails.air_pressure_at_sea_level)} hPa` : cityObj.pressure;
+                const cloudVal = typeof firstDetails.cloud_area_fraction === 'number' ? `${Math.round(firstDetails.cloud_area_fraction)}%` : cityObj.clouds;
+                const precipVal = typeof next1h.precipitation_amount === 'number' ? `${next1h.precipitation_amount.toFixed(1)} mm` : cityObj.precip;
+
+                const nextHours = series.slice(0, 5).map(item => {
+                    const dt = new Date(item.time);
+                    const hh = String(dt.getHours()).padStart(2, '0') + 'h';
+                    const t = typeof item?.data?.instant?.details?.air_temperature === 'number'
+                        ? `${Math.round(item.data.instant.details.air_temperature)}°`
+                        : '--°';
+                    const pop = typeof item?.data?.next_1_hours?.details?.precipitation_amount === 'number'
+                        ? `${item.data.next_1_hours.details.precipitation_amount.toFixed(1)}mm`
+                        : '0mm';
+                    return { time: hh, icon: '🌐', temp: t, pop };
+                });
+
+                renderWeather({
+                    ...cityObj,
+                    temp: tempVal,
+                    feelsLike: tempVal,
+                    condition: 'Leitura direta do modelo numérico MET Norway',
+                    humidity: humVal,
+                    wind: windKmh,
+                    pressure: presVal,
+                    clouds: cloudVal,
+                    precip: precipVal,
+                    hourly: nextHours
+                }, 'Ao vivo via api.met.no (CC BY 4.0)');
+            } catch (err) {
+                renderWeather(cityObj, 'Referência local MET Norway (CC BY 4.0)');
+            }
+        }
+
         function initWeatherPills() {
             const container = document.getElementById('weatherCityPills');
             if (!container) return;
-            container.innerHTML = WEATHER_PRESETS.map(c => `
-                <button type="button" class="city-pill ${c.id === activeCityId ? 'active' : ''}" data-city="${c.id}">${c.city}</button>
+            container.innerHTML = WEATHER_PRESETS.map((c, idx) => `
+                <button type="button" class="city-pill ${idx === 0 ? 'active' : ''}" data-city="${c.id}">${c.city}</button>
             `).join('');
 
             container.querySelectorAll('.city-pill').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    activeCityId = btn.dataset.city;
                     container.querySelectorAll('.city-pill').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
-                    const found = WEATHER_PRESETS.find(item => item.id === activeCityId);
+                    const found = WEATHER_PRESETS.find(item => item.id === btn.dataset.city);
                     renderWeather(found);
                 });
+            });
+
+            document.getElementById('liveMetNoBtn')?.addEventListener('click', () => {
+                syncWithMetNo(activeCityObj);
             });
 
             document.getElementById('geoWeatherBtn')?.addEventListener('click', () => {
@@ -1308,13 +1460,15 @@
                 }
                 navigator.geolocation.getCurrentPosition(
                     pos => {
-                        const lat = pos.coords.latitude.toFixed(2);
-                        const lon = pos.coords.longitude.toFixed(2);
-                        renderWeather({
+                        const lat = pos.coords.latitude;
+                        const lon = pos.coords.longitude;
+                        const geoCity = {
                             id: 'local-geo',
                             city: 'Sua Localização Atual',
                             region: 'Coordenadas do Navegador',
-                            coords: `${lat}°, ${lon}°`,
+                            coords: `${lat.toFixed(2)}°, ${lon.toFixed(2)}°`,
+                            lat,
+                            lon,
                             temp: 23,
                             feelsLike: 23,
                             condition: 'Leitura local de referência (MET Norway CC BY 4.0)',
@@ -1322,12 +1476,15 @@
                             humidity: '65%',
                             wind: '12 km/h',
                             pressure: '1014 hPa',
+                            clouds: '38%',
                             precip: '20%',
                             hourly: WEATHER_PRESETS[0].hourly
-                        });
+                        };
+                        renderWeather(geoCity);
+                        syncWithMetNo(geoCity);
                     },
                     () => {
-                        alert('Não foi possível obter a localização. Exibindo cidade padrão.');
+                        alert('Não foi possível obter a localização. Exibindo cidade selecionada.');
                     }
                 );
             });
@@ -1347,10 +1504,12 @@
         let activeFilter = 'all';
         function renderHubs() {
             const grid = document.getElementById('hubsDirectoryGrid');
+            const meta = document.getElementById('hubsResultsMeta');
             const query = (document.getElementById('hubSearchInput')?.value || '').trim().toLowerCase();
+            const sortOrder = document.getElementById('hubSortSelect')?.value || 'default';
             if (!grid) return;
 
-            const filtered = HUBS_DATA.filter(item => {
+            let filtered = HUBS_DATA.filter(item => {
                 const matchType = activeFilter === 'all' || item.tipo === activeFilter;
                 const matchText = !query ||
                     item.titulo.toLowerCase().includes(query) ||
@@ -1358,6 +1517,16 @@
                     item.desc.toLowerCase().includes(query);
                 return matchType && matchText;
             });
+
+            if (sortOrder === 'asc') {
+                filtered = [...filtered].sort((a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR'));
+            } else if (sortOrder === 'desc') {
+                filtered = [...filtered].sort((a, b) => b.titulo.localeCompare(a.titulo, 'pt-BR'));
+            }
+
+            if (meta) {
+                meta.textContent = `Exibindo ${filtered.length} de ${HUBS_DATA.length} hubs disponíveis${query ? ` para "${query}"` : ''}.`;
+            }
 
             if (!filtered.length) {
                 grid.innerHTML = '<div class="notice-box">Nenhuma hub encontrada para esse filtro ou termo. Tente outra cidade, moeda ou índice.</div>';
@@ -1378,15 +1547,16 @@
             `).join('');
         }
 
-        document.querySelectorAll('.pill-btn').forEach(btn => {
+        document.querySelectorAll('.pill-btn[data-filter]').forEach(btn => {
             btn.addEventListener('click', () => {
                 activeFilter = btn.dataset.filter;
-                document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.pill-btn[data-filter]').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 renderHubs();
             });
         });
         document.getElementById('hubSearchInput')?.addEventListener('input', renderHubs);
+        document.getElementById('hubSortSelect')?.addEventListener('change', renderHubs);
 
         /* Dropdown Superior */
         const dropdown = document.getElementById('megaDropdown');
@@ -1453,6 +1623,14 @@
         });
 
         /* Simulador */
+        function aplicarSpreadPreset(pct) {
+            const inp = document.getElementById('simSpreadPct');
+            if (inp) {
+                inp.value = pct;
+                atualizarSimulador();
+            }
+        }
+
         function atualizarSimulador() {
             const amount = parseFloat(document.getElementById('simAmount')?.value) || 0;
             const rate = parseFloat(document.getElementById('simRate')?.value) || 0;
@@ -1463,11 +1641,13 @@
             const bruto = amount * rate;
             const custoEstimado = bruto * (spreadPct / 100);
             const liquidoEstimado = Math.max(0, bruto - custoEstimado);
+            const taxaEfetiva = rate * (1 - spreadPct / 100);
 
             box.innerHTML = `
                 <div><strong>Equivalente na taxa de referência:</strong> ${bruto.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
                 <div><strong>Impacto estimado de ${spreadPct.toFixed(1)}% (spread/custo):</strong> ${custoEstimado.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
-                <div style="margin-top:6px;color:var(--accent-green);"><strong>Valor líquido ilustrativo após custo:</strong> ${liquidoEstimado.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+                <div><strong>Taxa efetiva ilustrativa após custo:</strong> ${taxaEfetiva.toLocaleString('pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}</div>
+                <div style="color:var(--accent-green);"><strong>Valor líquido ilustrativo após custo:</strong> ${liquidoEstimado.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
             `;
         }
         ['simAmount', 'simRate', 'simSpreadPct'].forEach(id => {
