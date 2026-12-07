@@ -38,6 +38,7 @@
 
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        html { scroll-behavior: smooth; }
         body { background: linear-gradient(135deg, #0b192c, #1e3e62); color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 15px 15px 90px 15px; transition: background 0.8s ease; overflow-x: hidden; }
         body.day-theme { background: linear-gradient(135deg, #1c7ed6, #4dabf7); }
         body.rain-theme { background: linear-gradient(135deg, #2b303a, #495057); }
@@ -47,19 +48,32 @@
         .site-logo { font-size: 16px; font-weight: bold; color: #74c0fc; text-decoration: none; }
         .nav-right { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
         .nav-links { display: flex; gap: 15px; font-size: 13px; flex-wrap: wrap; align-items: center; }
-        .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500; cursor: pointer; transition: color 0.2s; }
-        .nav-links a:hover { color: #74c0fc; }
+        .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500; cursor: pointer; transition: color 0.2s, background 0.2s; padding: 4px 8px; border-radius: 8px; }
+        .nav-links a:hover, .nav-links a.active-trigger { color: #74c0fc; background: rgba(116, 192, 252, 0.12); }
         .lang-select { padding: 5px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(11, 25, 44, 0.75); color: #fff; font-size: 12px; cursor: pointer; outline: none; }
 
-        /* Painel do Menu */
+        /* Painel Interativo do Menu */
         .menu-explainer-panel { display: none; width: 100%; margin-top: 10px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.12); }
-        .menu-explainer-panel.open { display: block; }
-        .menu-panel-lead { font-size: 12.5px; color: rgba(255,255,255,0.84); margin-bottom: 12px; line-height: 1.5; }
+        .menu-explainer-panel.open { display: block; animation: fadeMenu 0.2s ease; }
+        @keyframes fadeMenu { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+        .menu-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+        .menu-panel-lead { font-size: 12.5px; color: rgba(255,255,255,0.84); line-height: 1.5; }
+        .menu-filter-input { padding: 7px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(11, 25, 44, 0.75); color: #fff; font-size: 12.5px; outline: none; min-width: 210px; }
+        .menu-filter-input::placeholder { color: rgba(255,255,255,0.6); }
+        .menu-filter-input:focus { border-color: #74c0fc; }
         .menu-explainer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-        .menu-exp-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 12px 14px; font-size: 12.5px; line-height: 1.55; color: rgba(255,255,255,0.88); }
+        .menu-exp-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 12px 14px; font-size: 12.5px; line-height: 1.55; color: rgba(255,255,255,0.88); display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.2s, background 0.2s; }
+        .menu-exp-card:hover { border-color: rgba(116, 192, 252, 0.45); background: rgba(255,255,255,0.09); }
         .menu-exp-card strong { display: block; color: #ffd43b; font-size: 13px; margin-bottom: 4px; }
-        .menu-choice-btn { display: inline-block; margin-top: 8px; padding: 6px 11px; border-radius: 9px; background: rgba(77, 171, 247, 0.2); border: 1px solid rgba(116, 192, 252, 0.4); color: #74c0fc; text-decoration: none; font-size: 12px; font-weight: 600; transition: all 0.2s; }
+        .menu-card-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+        .menu-choice-btn { display: inline-block; padding: 6px 11px; border-radius: 9px; background: rgba(77, 171, 247, 0.2); border: 1px solid rgba(116, 192, 252, 0.4); color: #74c0fc; text-decoration: none; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
         .menu-choice-btn:hover { background: #4dabf7; color: #0b192c; }
+        .menu-choice-secondary { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: rgba(255,255,255,0.9); }
+        .menu-choice-secondary:hover { background: rgba(255,255,255,0.2); color: #fff; }
+        .menu-quick-cities { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.12); font-size: 12px; color: rgba(255,255,255,0.78); }
+        .menu-city-chip { padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: rgba(0,0,0,0.22); color: #e7f5ff; font-size: 11.5px; cursor: pointer; transition: all 0.2s; }
+        .menu-city-chip:hover { background: #4dabf7; color: #0b192c; font-weight: 600; }
+        .menu-empty-msg { display: none; font-size: 12.5px; color: rgba(255,255,255,0.75); padding: 8px 0; }
 
         /* Ticker Financeiro Dinâmico Global */
         .market-ticker { width: 100%; max-width: 1100px; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(10px); border-radius: 14px; padding: 10px 15px; margin-bottom: 15px; display: flex; gap: 20px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; font-size: 13px; border: 1px solid rgba(255,255,255,0.1); }
@@ -93,7 +107,7 @@
         .mascot-svg { width: 130px; height: 130px; animation: breathe 3s ease-in-out infinite; }
         @keyframes breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
         
-        .card-section { background: rgba(255, 255, 255, 0.12); margin: 10px 20px; border-radius: 20px; padding: 16px; overflow-wrap: break-word; }
+        .card-section { background: rgba(255, 255, 255, 0.12); margin: 10px 20px; border-radius: 20px; padding: 16px; overflow-wrap: break-word; scroll-margin-top: 20px; }
         .section-title { font-size: 15px; color: #fff; margin-bottom: 12px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
         .section-lead { font-size: 12.5px; line-height: 1.6; color: rgba(255, 255, 255, 0.84); margin-bottom: 12px; }
         
@@ -155,7 +169,7 @@
         .hub-links a:hover { background: #4dabf7; color: #0b192c; font-weight: 600; }
         
         /* Guias Completos & Inteligência Editorial */
-        .guides-wrapper { margin: 15px 20px; display: flex; flex-direction: column; gap: 20px; }
+        .guides-wrapper { margin: 15px 20px; display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 20px; }
         .guide-article { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 22px; padding: 26px; font-size: 14.5px; line-height: 1.8; color: rgba(255, 255, 255, 0.92); text-align: left; }
         .guide-article h2 { font-size: 19px; color: #74c0fc; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
         .guide-article h3 { font-size: 15.5px; color: #ffd43b; margin-top: 18px; margin-bottom: 8px; }
@@ -230,7 +244,7 @@
         <a href="https://globalmetis.com/pt/" class="site-logo">🌍 Global Metis</a>
         <div class="nav-right">
             <div class="nav-links">
-                <a href="#menuExplainerPanel" onclick="event.preventDefault(); alternarPainelMenu()" id="navWhatIsSite">Menu</a>
+                <a href="#menuExplainerPanel" onclick="event.preventDefault(); alternarPainelMenu()" id="navWhatIsSite" aria-expanded="false">Menu</a>
                 <a href="#guidesWrapper" id="navGuides">Guias e Artigos</a>
                 <a href="#infoModal" onclick="event.preventDefault(); abrirModal('about')" id="navAbout">Sobre</a>
                 <a href="#infoModal" onclick="event.preventDefault(); abrirModal('privacy')" id="navPrivacy">Política de Privacidade</a>
@@ -244,28 +258,59 @@
         </div>
 
         <div class="menu-explainer-panel" id="menuExplainerPanel">
-            <p class="menu-panel-lead">Selecione a seção que deseja acessar no Global Metis:</p>
-            <div class="menu-explainer-grid">
-                <div class="menu-exp-card">
-                    <strong>Clima e Horário Local</strong>
-                    Temperatura atual, sensação térmica, previsão por hora, próximos dias e horário local da cidade consultada.
-                    <a href="#titleHourly" class="menu-choice-btn" onclick="fecharPainelMenu()">Acessar previsão</a>
+            <div class="menu-top-bar">
+                <p class="menu-panel-lead">Selecione uma ferramenta, consulte centros de referência ou navegue direto para a seção desejada:</p>
+                <input type="search" id="menuFilterInput" class="menu-filter-input" placeholder="Filtrar seção no menu..." oninput="filtrarItensMenu(this.value)" aria-label="Filtrar seção no menu">
+            </div>
+            <div class="menu-explainer-grid" id="menuCardsGrid">
+                <div class="menu-exp-card" data-keywords="clima tempo hora dias previsao localidade gps">
+                    <div>
+                        <strong>Clima e Horário Local</strong>
+                        Temperatura atual, sensação térmica, previsão hora a hora, próximos dias e relógio local da cidade selecionada.
+                    </div>
+                    <div class="menu-card-actions">
+                        <a href="#cardHourlySection" class="menu-choice-btn" onclick="fecharPainelMenu()">Hora a hora</a>
+                        <a href="#cardDailySection" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu()">Próximos dias</a>
+                    </div>
                 </div>
-                <div class="menu-exp-card">
-                    <strong>Câmbio e Bolsas Globais</strong>
-                    Conversor de moedas, status das principais sessões de bolsas e páginas dedicadas por cidade e moeda.
-                    <a href="#titleConv" class="menu-choice-btn" onclick="fecharPainelMenu()">Acessar câmbio e bolsas</a>
+                <div class="menu-exp-card" data-keywords="cambio moedas conversor bolsas mercado radar sessoes">
+                    <div>
+                        <strong>Câmbio e Bolsas Globais</strong>
+                        Conversor de moedas de referência, status das principais sessões de bolsas e hubs por cidade e moeda.
+                    </div>
+                    <div class="menu-card-actions">
+                        <a href="#cardConverterSection" class="menu-choice-btn" onclick="fecharPainelMenu()">Conversor</a>
+                        <a href="#cardRadarSection" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu()">Radar de bolsas</a>
+                    </div>
                 </div>
-                <div class="menu-exp-card">
-                    <strong>Calculadoras Financeiras</strong>
-                    Simulações de crescimento com juros compostos e projeção de parcelas mensais nos sistemas Price e SAC.
-                    <a href="#titleCompound" class="menu-choice-btn" onclick="fecharPainelMenu()">Acessar calculadoras</a>
+                <div class="menu-exp-card" data-keywords="calculadoras juros compostos financiamento emprestimos parcelas price sac">
+                    <div>
+                        <strong>Calculadoras Financeiras</strong>
+                        Projeções de juros compostos com aportes mensais e simulação de parcelas nos modelos Price e SAC.
+                    </div>
+                    <div class="menu-card-actions">
+                        <a href="#cardCompoundSection" class="menu-choice-btn" onclick="fecharPainelMenu()">Juros compostos</a>
+                        <a href="#cardLoanSection" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu()">Financiamento</a>
+                    </div>
                 </div>
-                <div class="menu-exp-card">
-                    <strong>Guias e Documentos Legais</strong>
-                    Artigos técnicos e explicativos sobre mercados, câmbio, finanças e clima, além de políticas e termos.
-                    <a href="#guidesWrapper" class="menu-choice-btn" onclick="fecharPainelMenu()">Acessar guias</a>
+                <div class="menu-exp-card" data-keywords="guias artigos sobre privacidade cookies termos aviso legal">
+                    <div>
+                        <strong>Guias e Documentos Legais</strong>
+                        Artigos sobre bolsas, câmbio, finanças e clima, além de informações institucionais e políticas.
+                    </div>
+                    <div class="menu-card-actions">
+                        <a href="#guidesWrapper" class="menu-choice-btn" onclick="fecharPainelMenu()">Ler guias</a>
+                        <button type="button" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu(); abrirModal('disclaimer')">Aviso legal</button>
+                    </div>
                 </div>
+            </div>
+            <p class="menu-empty-msg" id="menuEmptyMsg">Nenhuma seção encontrada para o termo digitado.</p>
+            <div class="menu-quick-cities">
+                <span>Consulta rápida de cidade:</span>
+                <button type="button" class="menu-city-chip" onclick="selecionarCidadeRapida(-23.5505, -46.6333, 'São Paulo, SP', 'America/Sao_Paulo')">São Paulo</button>
+                <button type="button" class="menu-city-chip" onclick="selecionarCidadeRapida(40.7128, -74.0060, 'Nova York, NY', 'America/New_York')">Nova York</button>
+                <button type="button" class="menu-city-chip" onclick="selecionarCidadeRapida(51.5074, -0.1278, 'Londres, Reino Unido', 'Europe/London')">Londres</button>
+                <button type="button" class="menu-city-chip" onclick="selecionarCidadeRapida(35.6762, 139.6503, 'Tóquio, Japão', 'Asia/Tokyo')">Tóquio</button>
             </div>
         </div>
     </nav>
@@ -296,26 +341,26 @@
             <div class="feels-like" id="feelsLike">Sensação térmica de 21°</div>
             <div class="summary-box" id="summaryBox">Sincronizando previsão local...</div>
             <div class="hero-context-note" id="heroContextNote">
-                <strong>Visão geral da plataforma:</strong> O Global Metis reúne dados meteorológicos locais, fuso horário da cidade selecionada, cotações de referência, radar de bolsas e calculadoras financeiras em uma interface única para consulta rápida e planejamento diário.
+                <strong>Visão geral da plataforma:</strong> O Global Metis reúne dados meteorológicos locais, fuso horário da cidade selecionada, cotações de referência, radar de bolsas e calculadoras financeiras em uma estrutura única para consulta rápida e acompanhamento diário.
             </div>
             <div class="mascot-stage" id="mascotStage"></div>
         </div>
         
         <div class="adsense-box" id="adsenseBox"></div>
         
-        <div class="card-section">
+        <div class="card-section" id="cardHourlySection">
             <div class="section-title" id="titleHourly">Previsão Hora a Hora</div>
-            <p class="section-lead" id="leadHourly">Evolução térmica e probabilidade de precipitação nas próximas horas para apoiar deslocamentos, viagens e atividades externas.</p>
+            <p class="section-lead" id="leadHourly">Acompanhe a evolução da temperatura e a chance de chuva nas próximas horas para planejar deslocamentos, entregas e atividades externas.</p>
             <div class="hourly-scroll" id="hourlyScroll"></div>
         </div>
-        <div class="card-section">
+        <div class="card-section" id="cardDailySection">
             <div class="section-title" id="titleDaily">Próximos Dias</div>
-            <p class="section-lead" id="leadDaily">Temperaturas máximas e mínimas projetadas para os próximos dias com base nos modelos atmosféricos disponíveis.</p>
+            <p class="section-lead" id="leadDaily">Temperaturas máximas e mínimas esperadas para os próximos dias com base nos modelos atmosféricos disponíveis.</p>
             <div id="dailyContainer"></div>
         </div>
 
         <!-- 1. Conversor de Moedas Instantâneo + Texto Informativo -->
-        <div class="card-section">
+        <div class="card-section" id="cardConverterSection">
             <div class="section-title" id="titleConv">💱 Conversor de Moedas Instantâneo</div>
             <div class="converter-box">
                 <input type="number" id="convInput" value="100" step="any" oninput="converterMoedas()">
@@ -330,7 +375,7 @@
         </div>
 
         <!-- 2. Radar de Sessões das Bolsas Mundiais -->
-        <div class="card-section">
+        <div class="card-section" id="cardRadarSection">
             <div class="section-title" id="titleMarketsRadar">🌐 Radar de Sessões das Bolsas Globais</div>
             <p class="section-lead" id="leadRadar">Situação operacional estimada das principais bolsas de valores de acordo com o horário UTC e dias úteis.</p>
             <div class="markets-grid" id="marketsGrid">
@@ -342,7 +387,7 @@
         </div>
 
         <!-- 3. Calculadora de Juros Compostos + Texto Informativo -->
-        <div class="card-section">
+        <div class="card-section" id="cardCompoundSection">
             <div class="section-title" id="titleCompound">📈 Calculadora de Juros Compostos</div>
             <div class="calc-grid">
                 <div class="calc-row-2">
@@ -388,7 +433,7 @@
         </div>
 
         <!-- 4. Calculadora de Financiamento / Empréstimos + Texto Informativo -->
-        <div class="card-section">
+        <div class="card-section" id="cardLoanSection">
             <div class="section-title" id="titleLoan">🏦 Calculadora de Financiamento e Empréstimos</div>
             <div class="calc-grid">
                 <div class="calc-field">
@@ -595,13 +640,69 @@
 
         function alternarPainelMenu() {
             const panel = document.getElementById('menuExplainerPanel');
-            if (panel) panel.classList.toggle('open');
+            const trigger = document.getElementById('navWhatIsSite');
+            if (!panel) return;
+            const vaiAbrir = !panel.classList.contains('open');
+            panel.classList.toggle('open', vaiAbrir);
+            if (trigger) {
+                trigger.classList.toggle('active-trigger', vaiAbrir);
+                trigger.setAttribute('aria-expanded', vaiAbrir ? 'true' : 'false');
+            }
+            if (vaiAbrir) {
+                const filterInput = document.getElementById('menuFilterInput');
+                if (filterInput) {
+                    filterInput.value = '';
+                    filtrarItensMenu('');
+                    setTimeout(() => filterInput.focus(), 50);
+                }
+            }
         }
 
         function fecharPainelMenu() {
             const panel = document.getElementById('menuExplainerPanel');
+            const trigger = document.getElementById('navWhatIsSite');
             if (panel) panel.classList.remove('open');
+            if (trigger) {
+                trigger.classList.remove('active-trigger');
+                trigger.setAttribute('aria-expanded', 'false');
+            }
         }
+
+        function filtrarItensMenu(termo) {
+            const query = (termo || '').trim().toLowerCase();
+            const cards = document.querySelectorAll('#menuCardsGrid .menu-exp-card');
+            const emptyMsg = document.getElementById('menuEmptyMsg');
+            let visiveis = 0;
+
+            cards.forEach(card => {
+                const textoCard = (card.innerText || '').toLowerCase();
+                const keywords = (card.getAttribute('data-keywords') || '').toLowerCase();
+                const match = !query || textoCard.includes(query) || keywords.includes(query);
+                card.style.display = match ? 'flex' : 'none';
+                if (match) visiveis++;
+            });
+
+            if (emptyMsg) {
+                emptyMsg.style.display = visiveis === 0 ? 'block' : 'none';
+            }
+        }
+
+        function selecionarCidadeRapida(lat, lon, nome, tz) {
+            if (tz) {
+                fusoHorarioAtual = tz;
+                atualizarRelogio();
+            }
+            fecharPainelMenu();
+            carregarClima(lat, lon, nome);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                fecharPainelMenu();
+                fecharModal();
+            }
+        });
 
         const CONDITIONS_MAP = {
             "Clear Sky": { en: "Clear Sky", pt: "Céu Limpo", es: "Cielo Despejado", ja: "快晴" },
