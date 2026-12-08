@@ -1482,22 +1482,7 @@
 
         async function carregarMercados() {
             try {
-                const res = await fetch('https://api.frankfurter.app/latest?from=USD&to=BRL,EUR,JPY');
-                if (!res.ok) throw new Error('Frankfurter HTTP ' + res.status);
-                const data = await res.json();
-                const brl = Number(data?.rates?.BRL);
-                const eur = Number(data?.rates?.EUR);
-                const jpy = Number(data?.rates?.JPY);
-                if (brl > 0 && eur > 0) {
-                    aplicarTaxasNoTicker(brl, eur, jpy);
-                    return;
-                }
-            } catch (e) {
-                // Fallback para endpoint aberto alternativo
-            }
-
-            try {
-                const resAlt = await fetch('https://open.er-api.com/v6/latest/USD');
+                const resAlt = await fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' });
                 if (!resAlt.ok) throw new Error('ER-API HTTP ' + resAlt.status);
                 const dataAlt = await resAlt.json();
                 const brlAlt = Number(dataAlt?.rates?.BRL);
