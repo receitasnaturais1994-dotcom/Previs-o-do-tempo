@@ -42,6 +42,8 @@
         body { background: linear-gradient(135deg, #0b192c, #1e3e62); color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 15px 15px 90px 15px; transition: background 0.8s ease; overflow-x: hidden; }
         body.day-theme { background: linear-gradient(135deg, #1c7ed6, #4dabf7); }
         body.rain-theme { background: linear-gradient(135deg, #2b303a, #495057); }
+
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
         
         /* Menu de Navegação Superior */
         .site-nav { width: 100%; max-width: 1100px; display: flex; justify-content: space-between; align-items: center; background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(10px); padding: 12px 20px; border-radius: 16px; margin-bottom: 15px; border: 1px solid rgba(255,255,255,0.1); gap: 12px; flex-wrap: wrap; position: relative; }
@@ -291,6 +293,7 @@
             <div class="menu-search-wrapper" id="menuSearchWrapper">
                 <div class="menu-search-box">
                     <div class="menu-search-input-shell">
+                        <label for="menuSearchInput" class="sr-only">Buscar no site</label>
                         <input type="text" id="menuSearchInput" placeholder="Buscar no site..." autocomplete="off" oninput="varrerSiteAoDigitar(this.value)" onfocus="varrerSiteAoDigitar(this.value)">
                         <svg class="menu-search-lupa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="11" cy="11" r="7.5"></circle>
@@ -429,10 +432,11 @@
 
     <div class="app-container">
         <div class="search-box">
+            <label for="searchInput" class="sr-only">Digite cidade ou país</label>
             <input type="text" id="searchInput" placeholder="Digite cidade ou país..." onkeypress="if(event.key==='Enter') buscarCidade()">
-            <button onclick="buscarCidade()">🔍</button>
-            <button class="btn-gps" onclick="usarLocalizacaoGPS()" title="Usar Minha Localização Exata 🎯">🎯</button>
-            <button class="btn-fav" onclick="salvarCidadeAtual()" title="Salvar Cidade ⭐">⭐</button>
+            <button type="button" onclick="buscarCidade()" aria-label="Buscar cidade">🔍</button>
+            <button type="button" class="btn-gps" onclick="usarLocalizacaoGPS()" title="Usar Minha Localização Exata 🎯" aria-label="Usar localização GPS">🎯</button>
+            <button type="button" class="btn-fav" onclick="salvarCidadeAtual()" title="Salvar Cidade ⭐" aria-label="Salvar cidade favorita">⭐</button>
         </div>
 
         <div class="hero-section">
@@ -467,7 +471,9 @@
         <div class="card-section" id="cardConverterSection">
             <div class="section-title" id="titleConv">💱 Conversor de Moedas Instantâneo</div>
             <div class="converter-box">
+                <label for="convInput" class="sr-only">Valor para conversão</label>
                 <input type="number" id="convInput" value="100" step="any" oninput="converterMoedas()">
+                <label for="convSelect" class="sr-only">Moeda de origem</label>
                 <select id="convSelect" onchange="converterMoedas()">
                     <option value="USD">USD</option>
                     <option value="EUR">EUR</option>
@@ -781,7 +787,7 @@
             <a id="linkCookies" href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">Política de Cookies</a>
             <a id="linkTerms" href="#infoModal" onclick="event.preventDefault(); abrirModal('terms')">Termos de Uso</a>
             <a id="linkDisclaimer" href="#infoModal" onclick="event.preventDefault(); abrirModal('disclaimer')">Aviso Legal</a>
-            <button id="btnFooterInstall" class="btn-footer-install" onclick="instalarAppPWA()">📱 Instalar App</button>
+            <button type="button" id="btnFooterInstall" class="btn-footer-install" onclick="instalarAppPWA()">📱 Instalar App</button>
         </div>
         <div class="footer-cookie-notice" id="footerCookieNotice">
             🍪 <b>Aviso de Cookies:</b> Este portal utiliza cookies e análises para personalizar previsões meteorológicas, fusos horários e anúncios em conformidade com GDPR e LGPD. Veja nossa <a href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">Política de Cookies</a> ou <a href="#cookieBanner" onclick="event.preventDefault(); reabrirBannerCookies()">Gerenciar Preferências</a>.
@@ -791,37 +797,32 @@
     </footer>
 
     <!-- Janela Modal Dinâmica -->
-    <div id="infoModal">
+    <div id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-content">
             <div class="modal-header">
                 <h3 id="modalTitle">Informações</h3>
-                <button class="modal-close" onclick="fecharModal()">&times;</button>
+                <button type="button" class="modal-close" onclick="fecharModal()" aria-label="Fechar janela">&times;</button>
             </div>
             <div class="modal-body" id="modalBody"></div>
         </div>
     </div>
 
     <!-- Banner de Cookies -->
-    <div id="cookieBanner">
+    <div id="cookieBanner" role="region" aria-label="Aviso de Cookies">
         <div class="cookie-text-group">
             <div class="cookie-header-title" id="cookieTitle">🍪 Valorizamos a Sua Privacidade e Transparência</div>
             <p id="cookieText">Utilizamos cookies e dados de geolocalização para personalizar previsões, ajustar fusos horários locais e exibir anúncios relevantes em conformidade com GDPR e LGPD. Leia nossa <a href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">Política de Cookies</a>.</p>
         </div>
         <div class="cookie-actions">
-            <button class="btn-reject" id="btnReject" onclick="salvarPreferenciaCookies('essential')">Apenas Essenciais</button>
-            <button class="btn-accept" id="btnAccept" onclick="salvarPreferenciaCookies('all')">Aceitar Todos</button>
+            <button type="button" class="btn-reject" id="btnReject" onclick="salvarPreferenciaCookies('essential')">Apenas Essenciais</button>
+            <button type="button" class="btn-accept" id="btnAccept" onclick="salvarPreferenciaCookies('all')">Aceitar Todos</button>
         </div>
     </div>
 
     <script>
         const userLang = navigator.language || navigator.userLanguage || 'pt-BR';
         const IDIOMA_PAGINA = 'pt';
-
-        function detectarIdiomaInicial() {
-            return IDIOMA_PAGINA;
-        }
-
-        let idiomaUsuario = detectarIdiomaInicial();
+        let idiomaUsuario = IDIOMA_PAGINA;
 
         function alternarPainelMenu() {
             const panel = document.getElementById('menuExplainerPanel');
@@ -880,6 +881,10 @@
             const wrapper = document.getElementById('menuSearchWrapper');
             if (wrapper && !wrapper.contains(e.target)) {
                 fecharDropdownBusca();
+            }
+            const modal = document.getElementById('infoModal');
+            if (modal && e.target === modal) {
+                fecharModal();
             }
         });
 
@@ -1195,7 +1200,6 @@
             document.getElementById('convInfoBox').innerHTML = t.convInfoHtml;
             document.getElementById('titleMarketsRadar').innerText = t.titleMarketsRadar;
 
-            // Calculadora de Juros Compostos
             document.getElementById('titleCompound').innerText = t.titleCompound;
             document.getElementById('lblCiInitial').innerText = t.lblCiInitial;
             document.getElementById('lblCiMonthly').innerText = t.lblCiMonthly;
@@ -1210,7 +1214,6 @@
             document.getElementById('btnCalcCompound').innerText = t.btnCalcCompound;
             document.getElementById('ciInfoBox').innerHTML = t.ciInfoHtml;
 
-            // Calculadora de Financiamento / Empréstimos
             document.getElementById('titleLoan').innerText = t.titleLoan;
             document.getElementById('lblLoanAmount').innerText = t.lblLoanAmount;
             document.getElementById('lblLoanRate').innerText = t.lblLoanRate;
@@ -1224,7 +1227,6 @@
             document.getElementById('btnCalcLoan').innerText = t.btnCalcLoan;
             document.getElementById('loanInfoBox').innerHTML = t.loanInfoHtml;
 
-            // Hubs e Rodapé
             document.getElementById('hubsMainTitle').innerText = t.hubsMainTitle;
             document.getElementById('hubsCurrencyTitle').innerText = t.hubsCurrencyTitle;
             document.getElementById('hubsStocksTitle').innerText = t.hubsStocksTitle;
@@ -1273,10 +1275,14 @@
             document.getElementById('infoModal').style.display = 'flex';
         }
 
-        function fecharModal() { document.getElementById('infoModal').style.display = 'none'; }
-        window.onclick = function(event) { const modal = document.getElementById('infoModal'); if (event.target === modal) modal.style.display = 'none'; }
+        function fecharModal() {
+            const modal = document.getElementById('infoModal');
+            if (modal) modal.style.display = 'none';
+        }
 
-        if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js'); }
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js').catch(() => {});
+        }
 
         function salvarPreferenciaCookies(nivel) {
             document.getElementById('cookieBanner').style.display = 'none';
@@ -1360,30 +1366,26 @@
         }
         setInterval(atualizarRadarBolsas, 30000);
 
-        let globalRates = null;
+        // Taxas de referência (1 USD em outras moedas) com fallback sem erro de CORS
+        let rateTable = { USD: 1, BRL: 5.5, EUR: 0.92, JPY: 155 };
+
         function converterMoedas() {
             const val = parseFloat(document.getElementById('convInput').value) || 0;
             const base = document.getElementById('convSelect').value;
 
-            if (!globalRates || !globalRates.USDBRL || !globalRates.EURBRL || !globalRates.BTCBRL) {
-                document.getElementById('convResult').innerText = `= ${formatarNumero(val, 2)} ${base}`;
-                return;
-            }
+            const usdRate = rateTable.USD || 1;
+            const brlRate = rateTable.BRL || 5.5;
+            const eurRate = rateTable.EUR || 0.92;
+            const jpyRate = rateTable.JPY || 155;
 
-            const usdToBrl = parseFloat(globalRates.USDBRL.bid) || 5.5;
-            const eurToBrl = parseFloat(globalRates.EURBRL.bid) || 6.0;
-            const btcToBrl = parseFloat(globalRates.BTCBRL.bid) || 350000;
+            const baseInUsd = base === 'USD' ? val : (val / (rateTable[base] || 1));
 
-            let valInBrl = val;
-            if (base === 'USD') valInBrl = val * usdToBrl;
-            if (base === 'EUR') valInBrl = val * eurToBrl;
+            const resUSD = formatarNumero(baseInUsd * usdRate, 2);
+            const resEUR = formatarNumero(baseInUsd * eurRate, 2);
+            const resBRL = formatarNumero(baseInUsd * brlRate, 2);
+            const resJPY = formatarNumero(baseInUsd * jpyRate, 0);
 
-            const resUSD = formatarNumero(valInBrl / usdToBrl, 2);
-            const resEUR = formatarNumero(valInBrl / eurToBrl, 2);
-            const resBRL = formatarNumero(valInBrl, 2);
-            const resBTC = formatarNumero(valInBrl / btcToBrl, 6);
-
-            document.getElementById('convResult').innerText = `= $${resUSD} USD | €${resEUR} EUR | R$ ${resBRL} BRL | ₿${resBTC} BTC`;
+            document.getElementById('convResult').innerText = `= $${resUSD} USD | €${resEUR} EUR | R$ ${resBRL} BRL | ¥${resJPY} JPY`;
         }
 
         function calcularJurosCompostos() {
@@ -1458,25 +1460,61 @@
             `;
         }
 
-        async function carregarMercados() {
-            try {
-                const res = await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL,BTC-BRL,USD-JPY,EUR-USD');
-                const data = await res.json();
-                globalRates = data;
-                converterMoedas();
+        function aplicarTaxasNoTicker(brl, eur, jpy) {
+            rateTable = {
+                USD: 1,
+                BRL: brl > 0 ? brl : rateTable.BRL,
+                EUR: eur > 0 ? eur : rateTable.EUR,
+                JPY: jpy > 0 ? jpy : rateTable.JPY
+            };
+            converterMoedas();
 
-                const ticker = document.getElementById('marketTicker');
+            const ticker = document.getElementById('marketTicker');
+            if (ticker) {
+                const eurUsd = (1 / rateTable.EUR).toFixed(4);
                 ticker.innerHTML = `
-                    <div class="market-item">💵 USD/BRL: <b>R$ ${parseFloat(data.USDBRL.bid).toFixed(2)}</b></div>
-                    <div class="market-item">💶 EUR/USD: <b>$${parseFloat(data.EURUSD.bid).toFixed(4)}</b></div>
-                    <div class="market-item">₿ Bitcoin: <b>$${parseFloat(data.BTCBRL.bid / data.USDBRL.bid).toLocaleString('en-US', {maximumFractionDigits:0})}</b></div>
+                    <div class="market-item">💵 USD/BRL: <b>R$ ${rateTable.BRL.toFixed(2)}</b></div>
+                    <div class="market-item">💶 EUR/USD: <b>$${eurUsd}</b></div>
+                    <div class="market-item">💴 USD/JPY: <b>¥${rateTable.JPY.toFixed(2)}</b></div>
                 `;
-            } catch (e) {
-                document.getElementById('marketTicker').innerHTML = `<div class="market-item">📈 ${t.loadingMarkets}</div>`;
             }
         }
+
+        async function carregarMercados() {
+            try {
+                const res = await fetch('https://api.frankfurter.app/latest?from=USD&to=BRL,EUR,JPY');
+                if (!res.ok) throw new Error('Frankfurter HTTP ' + res.status);
+                const data = await res.json();
+                const brl = Number(data?.rates?.BRL);
+                const eur = Number(data?.rates?.EUR);
+                const jpy = Number(data?.rates?.JPY);
+                if (brl > 0 && eur > 0) {
+                    aplicarTaxasNoTicker(brl, eur, jpy);
+                    return;
+                }
+            } catch (e) {
+                // Fallback para endpoint aberto alternativo
+            }
+
+            try {
+                const resAlt = await fetch('https://open.er-api.com/v6/latest/USD');
+                if (!resAlt.ok) throw new Error('ER-API HTTP ' + resAlt.status);
+                const dataAlt = await resAlt.json();
+                const brlAlt = Number(dataAlt?.rates?.BRL);
+                const eurAlt = Number(dataAlt?.rates?.EUR);
+                const jpyAlt = Number(dataAlt?.rates?.JPY);
+                if (brlAlt > 0 && eurAlt > 0) {
+                    aplicarTaxasNoTicker(brlAlt, eurAlt, jpyAlt);
+                    return;
+                }
+            } catch (e) {
+                // Mantém valores de referência silenciosamente
+            }
+
+            aplicarTaxasNoTicker(rateTable.BRL, rateTable.EUR, rateTable.JPY);
+        }
         carregarMercados();
-        setInterval(carregarMercados, 60000);
+        setInterval(carregarMercados, 300000);
 
         let cidadeAtualInfo = { name: "São Paulo, SP", lat: -23.5505, lon: -46.6333 };
 
@@ -1501,14 +1539,29 @@
         function renderizarFavoritos() {
             const bar = document.getElementById('favoritesBar');
             const favs = JSON.parse(localStorage.getItem('savedFavs') || '[]');
+            if (!bar) return;
+
             if (favs.length > 0) {
                 bar.style.display = 'flex';
-                bar.innerHTML = favs.map(f => `
-                    <div class="fav-chip" onclick="carregarClima(${f.lat}, ${f.lon}, '${f.name}')">
-                        <span>📍 ${f.name}</span>
-                        <span class="fav-remove" onclick="removerFavorito('${f.name}', event)" title="Remover">&times;</span>
-                    </div>
-                `).join('');
+                bar.innerHTML = '';
+                favs.forEach(f => {
+                    const chip = document.createElement('div');
+                    chip.className = 'fav-chip';
+                    chip.addEventListener('click', () => carregarClima(f.lat, f.lon, f.name));
+
+                    const labelSpan = document.createElement('span');
+                    labelSpan.textContent = `📍 ${f.name}`;
+
+                    const remSpan = document.createElement('span');
+                    remSpan.className = 'fav-remove';
+                    remSpan.title = 'Remover';
+                    remSpan.textContent = '×';
+                    remSpan.addEventListener('click', (ev) => removerFavorito(f.name, ev));
+
+                    chip.appendChild(labelSpan);
+                    chip.appendChild(remSpan);
+                    bar.appendChild(chip);
+                });
             } else {
                 bar.style.display = 'none';
             }
@@ -1645,6 +1698,7 @@
                 const lonFix = Number(lon).toFixed(4);
 
                 const res = await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${latFix}&lon=${lonFix}`);
+                if (!res.ok) return;
                 const dados = await res.json();
 
                 const timeseries = dados.properties.timeseries;
@@ -1736,7 +1790,7 @@
                 }
 
             } catch (e) {
-                console.error(e);
+                // Evita erro não tratado no console
             }
         }
 
@@ -1815,14 +1869,6 @@
 
         async function detectarLocalizacaoAutomatica() {
             await detectarLocalizacaoPorIP();
-
-            if ("geolocation" in navigator) {
-                navigator.geolocation.getCurrentPosition(
-                    (pos) => obterNomePorCoordenadas(pos.coords.latitude, pos.coords.longitude),
-                    () => {},
-                    { enableHighAccuracy: true, timeout: 8000 }
-                );
-            }
         }
 
         aplicarIdiomaInterface();
