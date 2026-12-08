@@ -42,6 +42,8 @@
         body { background: linear-gradient(135deg, #0b192c, #1e3e62); color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 15px 15px 90px 15px; transition: background 0.8s ease; overflow-x: hidden; }
         body.day-theme { background: linear-gradient(135deg, #1c7ed6, #4dabf7); }
         body.rain-theme { background: linear-gradient(135deg, #2b303a, #495057); }
+
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
         
         /* 上部ナビゲーションメニュー */
         .site-nav { width: 100%; max-width: 1100px; display: flex; justify-content: space-between; align-items: center; background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(10px); padding: 12px 20px; border-radius: 16px; margin-bottom: 15px; border: 1px solid rgba(255,255,255,0.1); gap: 12px; flex-wrap: wrap; position: relative; }
@@ -294,6 +296,7 @@
             <div class="menu-search-wrapper" id="menuSearchWrapper">
                 <div class="menu-search-box">
                     <div class="menu-search-input-shell">
+                        <label for="menuSearchInput" class="sr-only">サイト内を検索</label>
                         <input type="text" id="menuSearchInput" placeholder="サイト内を検索..." autocomplete="off" oninput="varrerSiteAoDigitar(this.value)" onfocus="varrerSiteAoDigitar(this.value)">
                         <svg class="menu-search-lupa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="11" cy="11" r="7.5"></circle>
@@ -432,10 +435,11 @@
 
     <div class="app-container">
         <div class="search-box">
+            <label for="searchInput" class="sr-only">都市、国、または地域を入力</label>
             <input type="text" id="searchInput" placeholder="都市、国、または地域を入力..." onkeypress="if(event.key==='Enter') buscarCidade()">
-            <button onclick="buscarCidade()" title="検索">🔍</button>
-            <button class="btn-gps" onclick="usarLocalizacaoGPS()" title="現在地を取得 🎯">🎯</button>
-            <button class="btn-fav" onclick="salvarCidadeAtual()" title="都市を保存 ⭐">⭐</button>
+            <button type="button" onclick="buscarCidade()" title="検索">🔍</button>
+            <button type="button" class="btn-gps" onclick="usarLocalizacaoGPS()" title="現在地を取得 🎯">🎯</button>
+            <button type="button" class="btn-fav" onclick="salvarCidadeAtual()" title="都市を保存 ⭐">⭐</button>
         </div>
         <div class="hero-section">
             <div class="location-header">
@@ -471,7 +475,9 @@
         <div class="card-section" id="cardConverterSection">
             <div class="section-title" id="titleConv">💱 通貨換算ツール</div>
             <div class="converter-box">
+                <label for="convInput" class="sr-only">換算金額</label>
                 <input type="number" id="convInput" value="100" step="any" oninput="converterMoedas()">
+                <label for="convSelect" class="sr-only">基準通貨</label>
                 <select id="convSelect" onchange="converterMoedas()">
                     <option value="USD">USD</option>
                     <option value="EUR">EUR</option>
@@ -765,7 +771,7 @@
             <a id="linkCookies" href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">クッキーポリシー</a>
             <a id="linkTerms" href="#infoModal" onclick="event.preventDefault(); abrirModal('terms')">利用規約</a>
             <a id="linkDisclaimer" href="#infoModal" onclick="event.preventDefault(); abrirModal('disclaimer')">免責事項</a>
-            <button id="btnFooterInstall" class="btn-footer-install" onclick="instalarAppPWA()">📱 アプリをインストール</button>
+            <button id="btnFooterInstall" type="button" class="btn-footer-install" onclick="instalarAppPWA()">📱 アプリをインストール</button>
         </div>
         <div class="footer-cookie-notice" id="footerCookieNotice">
             🍪 <b>クッキーに関するお知らせ:</b> 当サイトはGDPRおよびLGPDに準拠し、天気予報や時間帯の最適化、広告配信のためにクッキーとアクセス解析を利用しています。<a href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">クッキーポリシー</a>または<a href="#cookieBanner" onclick="event.preventDefault(); reabrirBannerCookies()">設定管理</a>をご確認ください。
@@ -779,7 +785,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h3 id="modalTitle">情報</h3>
-                <button class="modal-close" onclick="fecharModal()">&times;</button>
+                <button type="button" class="modal-close" onclick="fecharModal()">&times;</button>
             </div>
             <div class="modal-body" id="modalBody"></div>
         </div>
@@ -792,8 +798,8 @@
             <p id="cookieText">GDPRおよびLGPDに準拠し、天気予報の個別最適化、現地タイムゾーンの調整、関連性の高い広告表示のためにクッキーと位置情報を利用します。詳細は<a href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">クッキーポリシー</a>をご覧ください。</p>
         </div>
         <div class="cookie-actions">
-            <button class="btn-reject" id="btnReject" onclick="salvarPreferenciaCookies('essential')">必須のみ</button>
-            <button class="btn-accept" id="btnAccept" onclick="salvarPreferenciaCookies('all')">すべて同意</button>
+            <button type="button" class="btn-reject" id="btnReject" onclick="salvarPreferenciaCookies('essential')">必須のみ</button>
+            <button type="button" class="btn-accept" id="btnAccept" onclick="salvarPreferenciaCookies('all')">すべて同意</button>
         </div>
     </div>
 
@@ -1132,7 +1138,7 @@
                     },
                     cookies: { 
                         title: "クッキーポリシーとトラッキング技術", 
-                        content: `<p>本クッキーポリシーでは、<b>globalmetis.com</b>（以下「当サイト」）がWebサイトおよびプログレッシブウェブアプリ（PWA）の提供にあたってクッキー（Cookie）および類似技術を利用する方法について説明します。</p><h4>1. クッキーとは</h4><p>クッキーとは、Webサイトにアクセスした際にお使いのブラウザを通じて端末に保存される小さなテキストファイルです。機能の維持、利便性向上、利用状況の把握などに用いられます。</p><h4>2. 利用するクッキーの種類</h4><ul><li><b>必須クッキー:</b> セキュリティ維持、基本機能の提供、クッキー同意設定の保存に必要なクッキーです。</li><li><b>機能性クッキー:</b> 保存されたお気に入り都市（LocalStorage）や地域設定を記憶するために利用されます。</li><li><b>第三者配信の広告・解析クッキー:</b> Google AdSense などの広告配信ネットワークと連携しており、当サイトや他サイトへのアクセス履歴に基づく広告配信のためにクッキー（DARTクッキー等）が使用される場合があります。</li></ul><h4>3. 設定の変更方法</h4><p>ブラウザの設定からクッキーを管理・ブロックできます。また、以下のボタンからいつでも同意設定を確認・変更できます。</p><button class="btn-reopen-cookie" onclick="fecharModal(); reabrirBannerCookies();">⚙️ クッキー設定を管理</button>` 
+                        content: `<p>本クッキーポリシーでは、<b>globalmetis.com</b>（以下「当サイト」）がWebサイトおよびプログレッシブウェブアプリ（PWA）の提供にあたってクッキー（Cookie）および類似技術を利用する方法について説明します。</p><h4>1. クッキーとは</h4><p>クッキーとは、Webサイトにアクセスした際にお使いのブラウザを通じて端末に保存される小さなテキストファイルです。機能の維持、利便性向上、利用状況の把握などに用いられます。</p><h4>2. 利用するクッキーの種類</h4><ul><li><b>必須クッキー:</b> セキュリティ維持、基本機能の提供、クッキー同意設定の保存に必要なクッキーです。</li><li><b>機能性クッキー:</b> 保存されたお気に入り都市（LocalStorage）や地域設定を記憶するために利用されます。</li><li><b>第三者配信の広告・解析クッキー:</b> Google AdSense などの広告配信ネットワークと連携しており、当サイトや他サイトへのアクセス履歴に基づく広告配信のためにクッキー（DARTクッキー等）が使用される場合があります。</li></ul><h4>3. 設定の変更方法</h4><p>ブラウザの設定からクッキーを管理・ブロックできます。また、以下のボタンからいつでも同意設定を確認・変更できます。</p><button type="button" class="btn-reopen-cookie" onclick="fecharModal(); reabrirBannerCookies();">⚙️ クッキー設定を管理</button>` 
                     },
                     privacy: { 
                         title: "プライバシーポリシー（GDPR・LGPD・AdSense準拠）", 
@@ -1259,7 +1265,7 @@
         function fecharModal() { document.getElementById('infoModal').style.display = 'none'; }
         window.onclick = function(event) { const modal = document.getElementById('infoModal'); if (event.target === modal) modal.style.display = 'none'; }
 
-        if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js'); }
+        if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(() => {}); }
 
         function salvarPreferenciaCookies(nivel) {
             document.getElementById('cookieBanner').style.display = 'none';
@@ -1343,19 +1349,22 @@
         }
         setInterval(atualizarRadarBolsas, 30000);
 
-        let globalRates = null;
+        const FALLBACK_RATES = {
+            usdToBrl: 5.5,
+            eurToBrl: 6.0,
+            eurToUsd: 1.09,
+            btcToBrl: 350000
+        };
+
+        let globalRates = { ...FALLBACK_RATES };
+
         function converterMoedas() {
             const val = parseFloat(document.getElementById('convInput').value) || 0;
             const base = document.getElementById('convSelect').value;
 
-            if (!globalRates || !globalRates.USDBRL || !globalRates.EURBRL || !globalRates.BTCBRL) {
-                document.getElementById('convResult').innerText = `= ${formatarNumero(val, 2)} ${base}`;
-                return;
-            }
-
-            const usdToBrl = parseFloat(globalRates.USDBRL.bid) || 5.5;
-            const eurToBrl = parseFloat(globalRates.EURBRL.bid) || 6.0;
-            const btcToBrl = parseFloat(globalRates.BTCBRL.bid) || 350000;
+            const usdToBrl = Number.isFinite(globalRates.usdToBrl) && globalRates.usdToBrl > 0 ? globalRates.usdToBrl : FALLBACK_RATES.usdToBrl;
+            const eurToBrl = Number.isFinite(globalRates.eurToBrl) && globalRates.eurToBrl > 0 ? globalRates.eurToBrl : FALLBACK_RATES.eurToBrl;
+            const btcToBrl = Number.isFinite(globalRates.btcToBrl) && globalRates.btcToBrl > 0 ? globalRates.btcToBrl : FALLBACK_RATES.btcToBrl;
 
             let valInBrl = val;
             if (base === 'USD') valInBrl = val * usdToBrl;
@@ -1441,22 +1450,44 @@
             `;
         }
 
+        function renderizarTickerMercados() {
+            const ticker = document.getElementById('marketTicker');
+            if (!ticker) return;
+            const usdBrl = globalRates.usdToBrl || FALLBACK_RATES.usdToBrl;
+            const eurUsd = globalRates.eurToUsd || FALLBACK_RATES.eurToUsd;
+            const btcUsd = (globalRates.btcToBrl || FALLBACK_RATES.btcToBrl) / usdBrl;
+
+            ticker.innerHTML = `
+                <div class="market-item">💵 USD/BRL: <b>R$ ${usdBrl.toFixed(2)}</b></div>
+                <div class="market-item">💶 EUR/USD: <b>$${eurUsd.toFixed(4)}</b></div>
+                <div class="market-item">₿ Bitcoin: <b>$${btcUsd.toLocaleString('en-US', { maximumFractionDigits: 0 })}</b></div>
+            `;
+        }
+
         async function carregarMercados() {
             try {
-                const res = await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL,BTC-BRL,USD-JPY,EUR-USD');
+                const res = await fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
                 const data = await res.json();
-                globalRates = data;
-                converterMoedas();
-
-                const ticker = document.getElementById('marketTicker');
-                ticker.innerHTML = `
-                    <div class="market-item">💵 USD/BRL: <b>R$ ${parseFloat(data.USDBRL.bid).toFixed(2)}</b></div>
-                    <div class="market-item">💶 EUR/USD: <b>$${parseFloat(data.EURUSD.bid).toFixed(4)}</b></div>
-                    <div class="market-item">₿ Bitcoin: <b>$${parseFloat(data.BTCBRL.bid / data.USDBRL.bid).toLocaleString('en-US', {maximumFractionDigits:0})}</b></div>
-                `;
-            } catch (e) {
-                document.getElementById('marketTicker').innerHTML = `<div class="market-item">📈 ${t.loadingMarkets}</div>`;
+                const rates = data && data.rates;
+                if (data && data.result === 'success' && rates && rates.BRL && rates.EUR) {
+                    const usdToBrl = parseFloat(rates.BRL);
+                    const eurToUsd = 1 / parseFloat(rates.EUR);
+                    const eurToBrl = usdToBrl * eurToUsd;
+                    if (Number.isFinite(usdToBrl) && Number.isFinite(eurToBrl) && Number.isFinite(eurToUsd)) {
+                        globalRates = {
+                            ...globalRates,
+                            usdToBrl,
+                            eurToBrl,
+                            eurToUsd
+                        };
+                    }
+                }
+            } catch (_) {
+                // Fallback silencioso para evitar erros de CORS/rede no console
             }
+            converterMoedas();
+            renderizarTickerMercados();
         }
         carregarMercados();
         setInterval(carregarMercados, 60000);
@@ -1798,14 +1829,6 @@
 
         async function detectarLocalizacaoAutomatica() {
             await detectarLocalizacaoPorIP();
-
-            if ("geolocation" in navigator) {
-                navigator.geolocation.getCurrentPosition(
-                    (pos) => obterNomePorCoordenadas(pos.coords.latitude, pos.coords.longitude),
-                    () => {},
-                    { enableHighAccuracy: true, timeout: 8000 }
-                );
-            }
         }
 
         aplicarIdiomaInterface();
