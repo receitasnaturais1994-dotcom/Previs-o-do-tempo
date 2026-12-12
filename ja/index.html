@@ -97,7 +97,7 @@
         .menu-city-chip { padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: rgba(0,0,0,0.22); color: #e7f5ff; font-size: 11.5px; cursor: pointer; transition: all 0.2s; }
         .menu-city-chip:hover { background: #4dabf7; color: #0b192c; font-weight: 600; }
 
-        /* Ticker Financeiro Dinâmico Global */
+        /* Ticker Financiero Dinâmico Global */
         .market-ticker { width: 100%; max-width: 1100px; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(10px); border-radius: 14px; padding: 10px 15px; margin-bottom: 15px; display: flex; gap: 20px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; font-size: 13px; border: 1px solid rgba(255,255,255,0.1); }
         .market-ticker::-webkit-scrollbar { display: none; }
         .market-item { display: inline-flex; align-items: center; gap: 6px; color: rgba(255,255,255,0.9); }
@@ -223,7 +223,7 @@
         .footer-cookie-notice a { color: #74c0fc; text-decoration: underline; cursor: pointer; font-weight: 600; }
         .footer-credits { font-size: 11px; color: rgba(255, 255, 255, 0.45); margin-top: 6px; }
 
-        /* Janela Modal Profissional */
+        /* Janela Modal de Avisos Rápidos */
         #infoModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); z-index: 10000; justify-content: center; align-items: center; padding: 15px; }
         .modal-content { background: #0f172a; border: 1px solid rgba(255,255,255,0.18); width: 100%; max-width: 760px; border-radius: 24px; padding: 32px; box-shadow: 0 25px 50px rgba(0,0,0,0.8); max-height: 85vh; overflow-y: auto; text-align: left; }
         .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 15px; position: sticky; top: -32px; background: #0f172a; z-index: 2; }
@@ -235,7 +235,6 @@
         .modal-body ul { margin-left: 20px; margin-bottom: 16px; font-size: 14px; color: rgba(255,255,255,0.88); line-height: 1.7; }
         .modal-body li { margin-bottom: 8px; }
         .modal-body a { color: #4dabf7; text-decoration: underline; }
-        .btn-reopen-cookie { margin-top: 15px; padding: 12px 20px; border-radius: 12px; border: none; background: #4dabf7; color: #0b192c; font-weight: bold; font-size: 14px; cursor: pointer; }
 
         /* Banner de Cookies */
         #cookieBanner { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); width: calc(100% - 30px); max-width: 1080px; background: rgba(15, 23, 42, 0.98); backdrop-filter: blur(14px); color: #fff; padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; z-index: 9999; border-radius: 20px; border: 1px solid rgba(116, 192, 252, 0.35); box-shadow: 0 15px 40px rgba(0,0,0,0.75); }
@@ -276,8 +275,8 @@
             <div class="nav-links">
                 <a href="#menuExplainerPanel" onclick="event.preventDefault(); alternarPainelMenu()" id="navWhatIsSite" aria-expanded="false">メニュー</a>
                 <a href="#guidesWrapper" id="navGuides">ガイド・記事</a>
-                <a href="#infoModal" onclick="event.preventDefault(); abrirModal('about')" id="navAbout">運営情報</a>
-                <a href="#infoModal" onclick="event.preventDefault(); abrirModal('privacy')" id="navPrivacy">プライバシーポリシー</a>
+                <a href="/ja/about.html" id="navAbout">運営情報</a>
+                <a href="/ja/privacy.html" id="navPrivacy">プライバシーポリシー</a>
             </div>
             <select id="langSelector" class="lang-select" aria-label="言語" onchange="definirIdiomaManual(this.value)">
                 <option value="en">🇺🇸 EN</option>
@@ -766,21 +765,21 @@
 
     <footer>
         <div class="footer-links">
-            <a id="linkAbout" href="#infoModal" onclick="event.preventDefault(); abrirModal('about')">運営情報</a>
-            <a id="linkPrivacy" href="#infoModal" onclick="event.preventDefault(); abrirModal('privacy')">プライバシーポリシー</a>
-            <a id="linkCookies" href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">クッキーポリシー</a>
-            <a id="linkTerms" href="#infoModal" onclick="event.preventDefault(); abrirModal('terms')">利用規約</a>
-            <a id="linkDisclaimer" href="#infoModal" onclick="event.preventDefault(); abrirModal('disclaimer')">免責事項</a>
+            <a id="linkAbout" href="/ja/about.html">運営情報</a>
+            <a id="linkPrivacy" href="/ja/privacy.html">プライバシーポリシー</a>
+            <a id="linkCookies" href="/ja/cookies.html">クッキーポリシー</a>
+            <a id="linkTerms" href="/ja/terms.html">利用規約</a>
+            <a id="linkDisclaimer" href="/ja/disclaimer.html">免責事項</a>
             <button id="btnFooterInstall" type="button" class="btn-footer-install" onclick="instalarAppPWA()">📱 アプリをインストール</button>
         </div>
         <div class="footer-cookie-notice" id="footerCookieNotice">
-            🍪 <b>クッキーに関するお知らせ:</b> 当サイトはGDPRおよびLGPDに準拠し、天気予報や時間帯の最適化、広告配信のためにクッキーとアクセス解析を利用しています。<a href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">クッキーポリシー</a>または<a href="#cookieBanner" onclick="event.preventDefault(); reabrirBannerCookies()">設定管理</a>をご確認ください。
+            🍪 <b>クッキーに関するお知らせ:</b> 当サイトはGDPRおよびLGPDに準拠し、天気予報や時間帯の最適化、広告配信のためにクッキーとアクセス解析を利用しています。<a href="/ja/cookies.html">クッキーポリシー</a>または<a href="#cookieBanner" onclick="event.preventDefault(); reabrirBannerCookies()">設定管理</a>をご確認ください。
         </div>
         <p>&copy; 2026 Global Weather &amp; Markets. All rights reserved.</p>
         <p class="footer-credits" id="footerCredits">気象データは <a href="https://www.met.no/" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">ノルウェー気象研究所（MET Norway）</a> より CC BY 4.0 ライセンスで提供されています</p>
     </footer>
 
-    <!-- Janela Modal Dinâmica -->
+    <!-- Janela Modal de Avisos Rápidos -->
     <div id="infoModal">
         <div class="modal-content">
             <div class="modal-header">
@@ -795,7 +794,7 @@
     <div id="cookieBanner">
         <div class="cookie-text-group">
             <div class="cookie-header-title" id="cookieTitle">🍪 プライバシーと透明性への取り組み</div>
-            <p id="cookieText">GDPRおよびLGPDに準拠し、天気予報の個別最適化、現地タイムゾーンの調整、関連性の高い広告表示のためにクッキーと位置情報を利用します。詳細は<a href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">クッキーポリシー</a>をご覧ください。</p>
+            <p id="cookieText">GDPRおよびLGPDに準拠し、天気予報の個別最適化、現地タイムゾーンの調整、関連性の高い広告表示のためにクッキーと位置情報を利用します。詳細は<a href="/ja/cookies.html">クッキーポリシー</a>をご覧ください。</p>
         </div>
         <div class="cookie-actions">
             <button type="button" class="btn-reject" id="btnReject" onclick="salvarPreferenciaCookies('essential')">必須のみ</button>
@@ -938,21 +937,19 @@
             });
 
             const docs = [
-                { key: 'about', titulo: 'Global Weather & Markets Intelligence について' },
-                { key: 'privacy', titulo: 'プライバシーポリシー（GDPR・LGPD・AdSense準拠）' },
-                { key: 'cookies', titulo: 'クッキーポリシーとトラッキング技術' },
-                { key: 'terms', titulo: '利用規約' },
-                { key: 'disclaimer', titulo: '免責事項・金融情報に関するご注意' }
+                { href: '/ja/about.html', titulo: 'Global Weather & Markets Intelligence について' },
+                { href: '/ja/privacy.html', titulo: 'プライバシーポリシー（GDPR・LGPD・AdSense準拠）' },
+                { href: '/ja/cookies.html', titulo: 'クッキーポリシーとトラッキング技術' },
+                { href: '/ja/terms.html', titulo: '利用規約' },
+                { href: '/ja/disclaimer.html', titulo: '免責事項・金融情報に関するご注意' }
             ];
             docs.forEach(d => {
-                const modalInfo = t && t.modals && t.modals[d.key];
-                const rawText = modalInfo ? modalInfo.content.replace(/<[^>]+>/g, ' ') : d.titulo;
                 itens.push({
                     categoria: '案内',
                     titulo: d.titulo,
-                    trecho: rawText.replace(/\s+/g, ' ').trim(),
-                    tipo: 'modal',
-                    modalKey: d.key
+                    trecho: `専用ページを開く: ${d.titulo} (${d.href})`,
+                    tipo: 'link',
+                    href: d.href
                 });
             });
 
@@ -969,12 +966,8 @@
             return (inicio > 0 ? '...' : '') + limpo.slice(inicio, fim) + (fim < limpo.length ? '...' : '');
         }
 
-        function executarAcaoResultado(tipo, alvo, href, modalKey) {
+        function executarAcaoResultado(tipo, alvo, href) {
             fecharPainelMenu();
-            if (tipo === 'modal' && modalKey) {
-                abrirModal(modalKey);
-                return;
-            }
             if (tipo === 'link' && href) {
                 window.location.href = href;
                 return;
@@ -1009,7 +1002,7 @@
                 matches.forEach(m => {
                     const snippet = gerarTrechoDestaque(m.trecho, qNorm);
                     html += `
-                        <button type="button" class="scan-result-item" onclick="executarAcaoResultado('${m.tipo}', '${m.alvo || ''}', '${m.href || ''}', '${m.modalKey || ''}')">
+                        <button type="button" class="scan-result-item" onclick="executarAcaoResultado('${m.tipo}', '${m.alvo || ''}', '${m.href || ''}')">
                             <span class="scan-item-title">
                                 <span>${m.titulo}</span>
                                 <span class="scan-item-tag">${m.categoria}</span>
@@ -1071,8 +1064,8 @@
                 iosInstallTitle: "iPhone / iPad へのインストール方法",
                 iosInstallHtml: "<p>Safariで<b>共有</b>ボタン（上矢印の四角いアイコン）をタップし、下にスクロールして<b>ホーム画面に追加</b>をタップしてください。</p>",
                 cookieTitle: "🍪 プライバシーと透明性への取り組み",
-                cookieMsg: "GDPRおよびLGPDに準拠し、天気予報の個別最適化、現地タイムゾーンの調整、関連性の高い広告表示のためにクッキーと位置情報を利用します。詳細は<a href=\"#infoModal\" onclick=\"event.preventDefault(); abrirModal('cookies')\">クッキーポリシー</a>をご覧ください。",
-                footerCookieHtml: "🍪 <b>クッキーに関するお知らせ:</b> 当サイトはGDPRおよびLGPDに準拠し、予報や広告の最適化のためにクッキーを利用しています。<a href=\"#infoModal\" onclick=\"event.preventDefault(); abrirModal('cookies')\">クッキーポリシー</a>または<a href=\"#cookieBanner\" onclick=\"event.preventDefault(); reabrirBannerCookies()\">設定管理</a>をご確認ください。",
+                cookieMsg: "GDPRおよびLGPDに準拠し、天気予報の個別最適化、現地タイムゾーンの調整、関連性の高い広告表示のためにクッキーと位置情報を利用します。詳細は<a href=\"/ja/cookies.html\">クッキーポリシー</a>をご覧ください。",
+                footerCookieHtml: "🍪 <b>クッキーに関するお知らせ:</b> 当サイトはGDPRおよびLGPDに準拠し、予報や広告の最適化のためにクッキーを利用しています。<a href=\"/ja/cookies.html\">クッキーポリシー</a>または<a href=\"#cookieBanner\" onclick=\"event.preventDefault(); reabrirBannerCookies()\">設定管理</a>をご確認ください。",
                 reject: "必須のみ", accept: "すべて同意",
                 loadingMarkets: "📈 世界の金融マーケット情報（ライブ）",
                 feelsLike: "体感温度",
@@ -1130,29 +1123,7 @@
                 hubsCurrencyTitle: "💱 為替マーケットハブ",
                 hubsStocksTitle: "📈 株式市場ハブ",
                 locatingText: "📍 GPSで現在地を取得中...",
-                gpsDenied: "ブラウザの設定で位置情報の利用を許可するか、都市名を手動で検索してください。",
-                modals: {
-                    about: { 
-                        title: "Global Weather & Markets Intelligence について", 
-                        content: `<p><b>Global Weather & Market Intelligence（globalmetis.com）</b>は、リアルタイムの気象予報と世界の金融マーケット情報を提供する独立系Webプラットフォームです。</p><h4>技術面の取り組み</h4><p>環境データと経済指標をわかりやすく表示するため、モバイル利用を重視した設計を採用し、表示速度や閲覧性の向上に取り組んでいます。</p><h4>公式データソースとライセンス</h4><ul><li><b>気象モデル:</b> <i>ノルウェー気象研究所（MET Norway）</i> が提供する数値予報データを Creative Commons Attribution 4.0 International（CC BY 4.0）ライセンスに基づき連携しています。</li><li><b>為替・マーケット情報:</b> 世界の市場時間帯に応じた為替レートや指標情報を掲載しています。</li></ul><h4>グローバル対応とコンプライアンス</h4><p>世界中の利用者が使いやすいよう、タイムゾーンや地域設定、多言語表示に対応し、プライバシー保護と透明性の確保に努めています。</p>` 
-                    },
-                    cookies: { 
-                        title: "クッキーポリシーとトラッキング技術", 
-                        content: `<p>本クッキーポリシーでは、<b>globalmetis.com</b>（以下「当サイト」）がWebサイトおよびプログレッシブウェブアプリ（PWA）の提供にあたってクッキー（Cookie）および類似技術を利用する方法について説明します。</p><h4>1. クッキーとは</h4><p>クッキーとは、Webサイトにアクセスした際にお使いのブラウザを通じて端末に保存される小さなテキストファイルです。機能の維持、利便性向上、利用状況の把握などに用いられます。</p><h4>2. 利用するクッキーの種類</h4><ul><li><b>必須クッキー:</b> セキュリティ維持、基本機能の提供、クッキー同意設定の保存に必要なクッキーです。</li><li><b>機能性クッキー:</b> 保存されたお気に入り都市（LocalStorage）や地域設定を記憶するために利用されます。</li><li><b>第三者配信の広告・解析クッキー:</b> Google AdSense などの広告配信ネットワークと連携しており、当サイトや他サイトへのアクセス履歴に基づく広告配信のためにクッキー（DARTクッキー等）が使用される場合があります。</li></ul><h4>3. 設定の変更方法</h4><p>ブラウザの設定からクッキーを管理・ブロックできます。また、以下のボタンからいつでも同意設定を確認・変更できます。</p><button type="button" class="btn-reopen-cookie" onclick="fecharModal(); reabrirBannerCookies();">⚙️ クッキー設定を管理</button>` 
-                    },
-                    privacy: { 
-                        title: "プライバシーポリシー（GDPR・LGPD・AdSense準拠）", 
-                        content: `<p><b>施行日:</b> 2026年12月<br><b>プラットフォーム:</b> globalmetis.com<br><b>連絡先メール:</b> globalmetis.contato@gmail.com</p><h4>1. プライバシー保護への取り組み</h4><p>Global Metis は利用者のプライバシーを尊重し、EU一般データ保護規則（GDPR）、ブラジル一般データ保護法（LGPD）、および Google AdSense のパブリッシャー要件に配慮して情報を取り扱います。</p><h4>2. 取得する情報</h4><ul><li><b>リアルタイム位置情報:</b> 現地の天気を表示する目的で、ブラウザの位置情報またはIPアドレスに基づく推定位置をリアルタイムに処理します。正確な物理的位置の履歴を永続的にデータベースへ保存することはありません。</li><li><b>ローカルストレージデータ:</b> お気に入り登録した都市やクッキー同意の選択内容は、利用者の端末内（LocalStorage）に保存されます。</li><li><b>アクセスログ・運用データ:</b> セキュリティ確保や品質向上のため、一般的な接続ログ、ブラウザ情報、アクセス日時が処理される場合があります。</li></ul><h4>3. 第三者による広告配信（Google AdSense）</h4><p>当サイトでは Google を含む第三者配信事業者がクッキーを使用して、過去のアクセス情報に基づいた広告を配信します。利用者は Google の広告設定ページからパーソナライズ広告の設定を確認できます。</p><h4>4. お問い合わせ</h4><p>プライバシーに関するご質問やご要望は、以下の連絡先までお問い合わせください: <b>globalmetis.contato@gmail.com</b>。</p>` 
-                    },
-                    terms: {
-                        title: "利用規約",
-                        content: `<p><b>施行日:</b> 2026年12月<br><b>プラットフォーム:</b> globalmetis.com</p><h4>1. 利用規約への同意</h4><p><b>globalmetis.com</b> にアクセスまたは利用することで、本利用規約に同意したものとみなされます。同意されない場合は当サイトのご利用をお控えください。</p><h4>2. 知的財産権とデータライセンス</h4><p>気象データはノルウェー気象研究所（MET Norway）の Creative Commons Attribution 4.0 International（CC BY 4.0）ライセンスに基づき提供されています。金融データフィードやサイトデザインの要素は Global Metis に帰属します。</p><h4>3. 免責事項</h4><p>当サイトは情報提供および学習・参考を目的としてリアルタイム情報を提供します。外部データの常時稼働を保証するものではなく、表示される数値や計算結果に基づく投資・契約等の判断については利用者ご自身の責任で行ってください。</p>`
-                    },
-                    disclaimer: {
-                        title: "免責事項・金融情報に関するご注意",
-                        content: `<p><b>最終更新日:</b> 2026年12月<br><b>プラットフォーム:</b> globalmetis.com</p><h4>1. 情報提供および学習目的での利用</h4><p><b>globalmetis.com</b> に掲載されるすべての金融マーケット指標、為替レート、世界の取引所セッション情報、金融計算機（複利計算・ローン返済シミュレーション）、解説記事、気象予報は、情報提供および学習・参考のみを目的としています。</p><h4>2. 投資助言・金融・法務・税務アドバイスではありません</h4><p>当サイト上のいかなるコンテンツも、金融商品取引の勧誘、投資助言、投資推奨、あるいは法務・税務・会計上の専門的助言を構成するものではありません。計算機や通貨換算ツールの結果は入力値や参照データに基づく参考シミュレーションであり、実際の金融機関のレート、スプレッド、手数料、税金、約定条件とは異なる場合があります。</p><h4>3. リアルタイム性および正確性の非保証</h4><p>当サイトは情報の分かりやすさや更新性の維持に努めていますが、外部の金融・為替データや気象モデルには遅延、丸め誤差、一時的な通信・提供停止が生じる可能性があります。重要な金融・投資・契約上の判断を行う際は、必ず一次情報や有資格の専門家にご確認ください。</p><h4>4. 利用者の責任および第三者データソース</h4><p>当サイトの情報を利用して行われた取引や意思決定の結果については、利用者ご自身の責任となります。気象データは <i>ノルウェー気象研究所（MET Norway）</i> より CC BY 4.0 ライセンスで提供されており、各種レートや市場情報は第三者提供元に基づくものです。</p>`
-                    }
-                }
+                gpsDenied: "ブラウザの設定で位置情報の利用を許可するか、都市名を手動で検索してください。"
             }
         };
 
@@ -1252,14 +1223,6 @@
             if (window.location.pathname !== destino) {
                 window.location.href = destino;
             }
-        }
-
-        function abrirModal(tipo) {
-            const modalData = t.modals[tipo];
-            if (!modalData) return;
-            document.getElementById('modalTitle').innerText = modalData.title;
-            document.getElementById('modalBody').innerHTML = modalData.content;
-            document.getElementById('infoModal').style.display = 'flex';
         }
 
         function fecharModal() { document.getElementById('infoModal').style.display = 'none'; }
