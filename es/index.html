@@ -223,7 +223,7 @@
         .footer-cookie-notice a { color: #74c0fc; text-decoration: underline; cursor: pointer; font-weight: 600; }
         .footer-credits { font-size: 11px; color: rgba(255, 255, 255, 0.45); margin-top: 6px; }
 
-        /* Ventana Modal Profesional */
+        /* Ventana Modal Profesional (Avisos y Ayuda Rápida) */
         #infoModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); z-index: 10000; justify-content: center; align-items: center; padding: 15px; }
         .modal-content { background: #0f172a; border: 1px solid rgba(255,255,255,0.18); width: 100%; max-width: 760px; border-radius: 24px; padding: 32px; box-shadow: 0 25px 50px rgba(0,0,0,0.8); max-height: 85vh; overflow-y: auto; text-align: left; }
         .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 15px; position: sticky; top: -32px; background: #0f172a; z-index: 2; }
@@ -235,7 +235,6 @@
         .modal-body ul { margin-left: 20px; margin-bottom: 16px; font-size: 14px; color: rgba(255,255,255,0.88); line-height: 1.7; }
         .modal-body li { margin-bottom: 8px; }
         .modal-body a { color: #4dabf7; text-decoration: underline; }
-        .btn-reopen-cookie { margin-top: 15px; padding: 12px 20px; border-radius: 12px; border: none; background: #4dabf7; color: #0b192c; font-weight: bold; font-size: 14px; cursor: pointer; }
 
         /* Banner de Cookies */
         #cookieBanner { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); width: calc(100% - 30px); max-width: 1080px; background: rgba(15, 23, 42, 0.98); backdrop-filter: blur(14px); color: #fff; padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; z-index: 9999; border-radius: 20px; border: 1px solid rgba(116, 192, 252, 0.35); box-shadow: 0 15px 40px rgba(0,0,0,0.75); }
@@ -276,8 +275,8 @@
             <div class="nav-links">
                 <a href="#menuExplainerPanel" onclick="event.preventDefault(); alternarPainelMenu()" id="navWhatIsSite" aria-expanded="false">Menú</a>
                 <a href="#guidesWrapper" id="navGuides">Guías y Artículos</a>
-                <a href="#infoModal" onclick="event.preventDefault(); abrirModal('about')" id="navAbout">Acerca de</a>
-                <a href="#infoModal" onclick="event.preventDefault(); abrirModal('privacy')" id="navPrivacy">Política de Privacidad</a>
+                <a href="/es/about.html" id="navAbout">Acerca de</a>
+                <a href="/es/privacy.html" id="navPrivacy">Política de Privacidad</a>
             </div>
             <select id="langSelector" class="lang-select" aria-label="Idioma" onchange="definirIdiomaManual(this.value)">
                 <option value="en">🇺🇸 EN</option>
@@ -766,21 +765,21 @@
 
     <footer>
         <div class="footer-links">
-            <a id="linkAbout" href="#infoModal" onclick="event.preventDefault(); abrirModal('about')">Acerca de</a>
-            <a id="linkPrivacy" href="#infoModal" onclick="event.preventDefault(); abrirModal('privacy')">Política de Privacidad</a>
-            <a id="linkCookies" href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">Política de Cookies</a>
-            <a id="linkTerms" href="#infoModal" onclick="event.preventDefault(); abrirModal('terms')">Términos de Uso</a>
-            <a id="linkDisclaimer" href="#infoModal" onclick="event.preventDefault(); abrirModal('disclaimer')">Aviso Legal</a>
+            <a id="linkAbout" href="/es/about.html">Acerca de</a>
+            <a id="linkPrivacy" href="/es/privacy.html">Política de Privacidad</a>
+            <a id="linkCookies" href="/es/cookies.html">Política de Cookies</a>
+            <a id="linkTerms" href="/es/terms.html">Términos de Uso</a>
+            <a id="linkDisclaimer" href="/es/disclaimer.html">Aviso Legal</a>
             <button id="btnFooterInstall" type="button" class="btn-footer-install" onclick="instalarAppPWA()">📱 Instalar App</button>
         </div>
         <div class="footer-cookie-notice" id="footerCookieNotice">
-            🍪 <b>Aviso de Cookies:</b> Este portal utiliza cookies y analítica para personalizar pronósticos meteorológicos, zonas horarias y anuncios en cumplimiento con el RGPD y la LGPD. Consulta nuestra <a href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">Política de Cookies</a> o <a href="#cookieBanner" onclick="event.preventDefault(); reabrirBannerCookies()">Gestionar Preferencias</a>.
+            🍪 <b>Aviso de Cookies:</b> Este portal utiliza cookies y analítica para personalizar pronósticos meteorológicos, zonas horarias y anuncios en cumplimiento con el RGPD y la LGPD. Consulta nuestra <a href="/es/cookies.html">Política de Cookies</a> o <a href="#cookieBanner" onclick="event.preventDefault(); reabrirBannerCookies()">Gestionar Preferencias</a>.
         </div>
         <p>&copy; 2026 Global Weather &amp; Markets. Todos los derechos reservados.</p>
         <p class="footer-credits" id="footerCredits">Datos meteorológicos proporcionados por el <a href="https://www.met.no/" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">Instituto Meteorológico de Noruega (MET Norway)</a> bajo licencia CC BY 4.0</p>
     </footer>
 
-    <!-- Ventana Modal Dinámica -->
+    <!-- Ventana Modal de Avisos Rápidos -->
     <div id="infoModal">
         <div class="modal-content">
             <div class="modal-header">
@@ -795,7 +794,7 @@
     <div id="cookieBanner">
         <div class="cookie-text-group">
             <div class="cookie-header-title" id="cookieTitle">🍪 Valoramos Tu Privacidad y Transparencia</div>
-            <p id="cookieText">Utilizamos cookies y datos de geolocalización para personalizar pronósticos, ajustar zonas horarias locales y mostrar anuncios relevantes conforme al RGPD y la LGPD. Lee nuestra <a href="#infoModal" onclick="event.preventDefault(); abrirModal('cookies')">Política de Cookies</a>.</p>
+            <p id="cookieText">Utilizamos cookies y datos de geolocalización para personalizar pronósticos, ajustar zonas horarias locales y mostrar anuncios relevantes conforme al RGPD y la LGPD. Lee nuestra <a href="/es/cookies.html">Política de Cookies</a>.</p>
         </div>
         <div class="cookie-actions">
             <button type="button" class="btn-reject" id="btnReject" onclick="salvarPreferenciaCookies('essential')">Solo Esenciales</button>
@@ -939,21 +938,19 @@
             });
 
             const docs = [
-                { key: 'about', titulo: 'Acerca de Global Weather & Markets Intelligence' },
-                { key: 'privacy', titulo: 'Política de Privacidad (RGPD, LGPD y AdSense)' },
-                { key: 'cookies', titulo: 'Política de Cookies y Tecnologías de Seguimiento' },
-                { key: 'terms', titulo: 'Términos de Uso y Acuerdo de la Plataforma' },
-                { key: 'disclaimer', titulo: 'Aviso Legal y Exención de Responsabilidad Financiera' }
+                { key: 'about', href: '/es/about.html', titulo: 'Acerca de Global Weather & Markets Intelligence' },
+                { key: 'privacy', href: '/es/privacy.html', titulo: 'Política de Privacidad (RGPD, LGPD y AdSense)' },
+                { key: 'cookies', href: '/es/cookies.html', titulo: 'Política de Cookies y Tecnologías de Seguimiento' },
+                { key: 'terms', href: '/es/terms.html', titulo: 'Términos de Uso y Acuerdo de la Plataforma' },
+                { key: 'disclaimer', href: '/es/disclaimer.html', titulo: 'Aviso Legal y Exención de Responsabilidad Financiera' }
             ];
             docs.forEach(d => {
-                const modalInfo = t && t.modals && t.modals[d.key];
-                const rawText = modalInfo ? modalInfo.content.replace(/<[^>]+>/g, ' ') : d.titulo;
                 itens.push({
                     categoria: 'Institucional',
                     titulo: d.titulo,
-                    trecho: rawText.replace(/\s+/g, ' ').trim(),
-                    tipo: 'modal',
-                    modalKey: d.key
+                    trecho: `Abrir página institucional: ${d.titulo} (${d.href})`,
+                    tipo: 'link',
+                    href: d.href
                 });
             });
 
@@ -970,12 +967,8 @@
             return (inicio > 0 ? '...' : '') + limpo.slice(inicio, fim) + (fim < limpo.length ? '...' : '');
         }
 
-        function executarAcaoResultado(tipo, alvo, href, modalKey) {
+        function executarAcaoResultado(tipo, alvo, href) {
             fecharPainelMenu();
-            if (tipo === 'modal' && modalKey) {
-                abrirModal(modalKey);
-                return;
-            }
             if (tipo === 'link' && href) {
                 window.location.href = href;
                 return;
@@ -1010,7 +1003,7 @@
                 matches.forEach(m => {
                     const snippet = gerarTrechoDestaque(m.trecho, qNorm);
                     html += `
-                        <button type="button" class="scan-result-item" onclick="executarAcaoResultado('${m.tipo}', '${m.alvo || ''}', '${m.href || ''}', '${m.modalKey || ''}')">
+                        <button type="button" class="scan-result-item" onclick="executarAcaoResultado('${m.tipo}', '${m.alvo || ''}', '${m.href || ''}')">
                             <span class="scan-item-title">
                                 <span>${m.titulo}</span>
                                 <span class="scan-item-tag">${m.categoria}</span>
@@ -1072,8 +1065,8 @@
                 iosInstallTitle: "Instalar en iPhone / iPad",
                 iosInstallHtml: "<p>En Safari, toca el botón <b>Compartir</b> (cuadrado con flecha), desplázate hacia abajo y toca <b>Añadir a pantalla de inicio</b>.</p>",
                 cookieTitle: "🍪 Valoramos Tu Privacidad y Transparencia",
-                cookieMsg: "Utilizamos cookies y datos de geolocalización para personalizar pronósticos, ajustar zonas horarias locales y mostrar anuncios relevantes conforme al RGPD y la LGPD. Lee nuestra <a href=\"#infoModal\" onclick=\"event.preventDefault(); abrirModal('cookies')\">Política de Cookies</a>.",
-                footerCookieHtml: "🍪 <b>Aviso de Cookies:</b> Este portal utiliza cookies para personalizar pronósticos y anuncios conforme al RGPD y la LGPD. Consulta nuestra <a href=\"#infoModal\" onclick=\"event.preventDefault(); abrirModal('cookies')\">Política de Cookies</a> o <a href=\"#cookieBanner\" onclick=\"event.preventDefault(); reabrirBannerCookies()\">Gestionar Preferencias</a>.",
+                cookieMsg: "Utilizamos cookies y datos de geolocalización para personalizar pronósticos, ajustar zonas horarias locales y mostrar anuncios relevantes conforme al RGPD y la LGPD. Lee nuestra <a href=\"/es/cookies.html\">Política de Cookies</a>.",
+                footerCookieHtml: "🍪 <b>Aviso de Cookies:</b> Este portal utiliza cookies para personalizar pronósticos y anuncios conforme al RGPD y la LGPD. Consulta nuestra <a href=\"/es/cookies.html\">Política de Cookies</a> o <a href=\"#cookieBanner\" onclick=\"event.preventDefault(); reabrirBannerCookies()\">Gestionar Preferencias</a>.",
                 reject: "Solo Esenciales", accept: "Aceptar Todo",
                 loadingMarkets: "📈 Mercados Financieros Globales en Vivo",
                 feelsLike: "Sensación térmica",
@@ -1131,29 +1124,7 @@
                 hubsCurrencyTitle: "💱 Centros de Cambio de Divisas",
                 hubsStocksTitle: "📈 Centros Bursátiles Globales",
                 locatingText: "📍 Localizando GPS...",
-                gpsDenied: "Permite el acceso a la ubicación en la configuración del navegador o busca tu ciudad manualmente.",
-                modals: {
-                    about: { 
-                        title: "Acerca de Global Weather & Markets Intelligence", 
-                        content: `<p><b>Global Weather & Market Intelligence (globalmetis.com)</b> es una plataforma digital independiente dedicada a ofrecer pronósticos meteorológicos en tiempo real e inteligencia de mercados financieros a escala global.</p><h4>Nuestra Misión Técnica</h4><p>Utilizamos procesamiento de datos para mostrar métricas ambientales y económicas de forma rápida y clara. Nuestra arquitectura prioriza el acceso móvil, con rendimiento fluido, baja latencia y navegación limpia en distintos dispositivos.</p><h4>Fuentes Oficiales de Datos y Estándares Abiertos</h4><ul><li><b>Modelos Meteorológicos:</b> Integración directa con pronósticos numéricos atmosféricos proporcionados por el <i>Instituto Meteorológico de Noruega (MET Norway)</i> bajo la licencia Creative Commons Attribution 4.0 International (CC BY 4.0).</li><li><b>Cotizaciones y Mercados Financieros:</b> Fuentes de tipos de cambio e indicadores de mercado monitoreados a lo largo de las sesiones globales.</li></ul><h4>Accesibilidad Global y Cumplimiento</h4><p>Diseñado para una audiencia internacional, Global Metis adapta zonas horarias, coordenadas e idiomas mientras sigue directrices internacionales de privacidad y transparencia.</p>` 
-                    },
-                    cookies: { 
-                        title: "Política de Cookies y Tecnologías de Seguimiento", 
-                        content: `<p>Esta Política de Cookies explica cómo <b>globalmetis.com</b> ("nosotros" o "nuestro") utiliza cookies y tecnologías similares cuando visitas nuestro portal web y Progressive Web Application (PWA).</p><h4>1. ¿Qué Son las Cookies?</h4><p>Las cookies son pequeños archivos de texto almacenados en tu dispositivo por el navegador. Ayudan a que el sitio funcione con eficiencia, mejorar la experiencia de uso y generar informes de funcionamiento.</p><h4>2. Categorías de Cookies que Utilizamos</h4><ul><li><b>Cookies Esenciales:</b> Necesarias para funciones básicas, seguridad, mantenimiento de sesión y registro de tus preferencias de consentimiento.</li><li><b>Cookies de Funcionalidad:</b> Utilizadas para recordar tus ciudades favoritas guardadas (mediante LocalStorage) y ajustes regionales.</li><li><b>Cookies de Publicidad y Análisis de Terceros:</b> Trabajamos con redes de anuncios, incluido Google AdSense, que utilizan cookies (como la cookie DART) para mostrar anuncios según tus visitas a este y a otros sitios web en internet.</li></ul><h4>3. Cómo Gestionar Tus Preferencias</h4><p>Puedes administrar o bloquear cookies en la configuración de tu navegador. También puedes cambiar tu consentimiento en cualquier momento mediante el botón a continuación.</p><button type="button" class="btn-reopen-cookie" onclick="fecharModal(); reabrirBannerCookies();">⚙️ Gestionar Preferencias de Cookies</button>` 
-                    },
-                    privacy: { 
-                        title: "Política de Privacidad (Cumplimiento RGPD, LGPD y AdSense)", 
-                        content: `<p><b>Fecha de Vigencia:</b> Diciembre de 2026<br><b>Plataforma:</b> globalmetis.com<br><b>Correo de Contacto:</b> globalmetis.contato@gmail.com</p><h4>1. Compromiso con la Privacidad</h4><p>Global Metis respeta tu privacidad y busca proteger los datos personales conforme al Reglamento General de Protección de Datos (RGPD), la Ley General de Protección de Datos (LGPD) y los requisitos de editores de Google AdSense.</p><h4>2. Información que Recopilamos</h4><ul><li><b>Geolocalización en Tiempo Real:</b> Procesamos coordenadas del navegador o estimaciones por IP únicamente en tiempo real para mostrar el pronóstico local. No mantenemos registros permanentes de tu ubicación física exacta en una base de datos.</li><li><b>Datos en Almacenamiento Local:</b> Las ciudades favoritas elegidas por ti y tus opciones de consentimiento quedan guardadas localmente en el navegador mediante LocalStorage.</li><li><b>Datos de Registro y Rendimiento:</b> Los registros estándar de acceso, tipo de navegador y marcas de tiempo pueden procesarse para seguridad y estabilidad del servicio.</li></ul><h4>3. Publicidad de Terceros (Google AdSense)</h4><p>Utilizamos socios publicitarios, incluido Google, para publicar anuncios en el sitio. Google utiliza cookies para mostrar anuncios según visitas anteriores. Puedes administrar tus preferencias de anuncios en la Configuración de Anuncios de Google.</p><h4>4. Contacto</h4><p>Para consultas sobre privacidad, solicitudes de datos o cumplimiento, escríbenos al correo: <b>globalmetis.contato@gmail.com</b>.</p>` 
-                    },
-                    terms: {
-                        title: "Términos de Uso y Acuerdo de la Plataforma",
-                        content: `<p><b>Fecha de Vigencia:</b> Diciembre de 2026<br><b>Plataforma:</b> globalmetis.com</p><h4>1. Aceptación de los Términos</h4><p>Al acceder y utilizar <b>globalmetis.com</b>, aceptas cumplir estos Términos de Uso. Si no estás de acuerdo con algún punto, te pedimos que no utilices la plataforma.</p><h4>2. Propiedad Intelectual y Licenciamiento de Datos</h4><p>Los datos meteorológicos se integran bajo la licencia Creative Commons Attribution 4.0 International (CC BY 4.0) proporcionada por el Instituto Meteorológico de Noruega (MET Norway). Los feeds financieros y elementos de interfaz pertenecen a Global Metis.</p><h4>3. Limitación de Responsabilidad</h4><p>Global Metis pone a disposición información en tiempo real únicamente con fines informativos y educativos. No garantizamos la disponibilidad ininterrumpida de datos externos ni nos responsabilizamos por decisiones financieras tomadas con base en las simulaciones o cotizaciones mostradas.</p>`
-                    },
-                    disclaimer: {
-                        title: "Aviso Legal y Exención de Responsabilidad Financiera",
-                        content: `<p><b>Última actualización:</b> Diciembre de 2026<br><b>Plataforma:</b> globalmetis.com</p><h4>1. Finalidad Exclusivamente Informativa y Educativa</h4><p>Todos los indicadores de mercados financieros, tipos de cambio, estados de sesiones de bolsas, calculadoras financieras (interés compuesto y financiaciones), guías editoriales y pronósticos meteorológicos mostrados en <b>globalmetis.com</b> se ofrecen únicamente con fines informativos y educativos.</p><h4>2. Ausencia de Asesoramiento Financiero, de Inversión, Jurídico o Fiscal</h4><p>Nada de lo publicado en este portal constituye —o debe interpretarse como— asesoramiento financiero, recomendación de inversión, oferta, solicitud o asesoría jurídica o fiscal. Las calculadoras y conversores generan simulaciones ilustrativas con base en los parámetros ingresados y en fuentes de referencia, pudiendo diferir de márgenes bancarios reales, tasas, comisiones, impuestos o precios de ejecución.</p><h4>3. Sin Garantía de Precisión en Tiempo Real</h4><p>Aunque procuramos mantener la información clara y actualizada, las fuentes financieras de terceros y los modelos meteorológicos pueden presentar retrasos, diferencias de redondeo o indisponibilidades temporales. Recomendamos verificar los datos de forma independiente y consultar con un profesional debidamente habilitado antes de tomar decisiones financieras, de inversión o de negocios.</p><h4>4. Responsabilidad del Usuario y Fuentes de Terceros</h4><p>Cualquier decisión financiera, operativa o de inversión tomada con base en el contenido de este sitio es de responsabilidad exclusiva del usuario. Los datos meteorológicos son proporcionados por el <i>Instituto Meteorológico de Noruega (MET Norway)</i> bajo licencia CC BY 4.0, y las cotizaciones provienen de proveedores externos sin garantía de disponibilidad continua.</p>`
-                    }
-                }
+                gpsDenied: "Permite el acceso a la ubicación en la configuración del navegador o busca tu ciudad manualmente."
             }
         };
 
@@ -1253,14 +1224,6 @@
             if (window.location.pathname !== destino) {
                 window.location.href = destino;
             }
-        }
-
-        function abrirModal(tipo) {
-            const modalData = t.modals[tipo];
-            if (!modalData) return;
-            document.getElementById('modalTitle').innerText = modalData.title;
-            document.getElementById('modalBody').innerHTML = modalData.content;
-            document.getElementById('infoModal').style.display = 'flex';
         }
 
         function fecharModal() { document.getElementById('infoModal').style.display = 'none'; }
