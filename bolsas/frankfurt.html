@@ -59,8 +59,6 @@
         .header-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 14px; gap: 10px; flex-wrap: wrap; }
         .header-nav a { color: #74c0fc; text-decoration: none; font-weight: 600; }
         .header-nav a:hover { text-decoration: underline; }
-        .header-right { display: flex; align-items: center; gap: 10px; }
-        .lang-select { padding: 4px 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(11, 25, 44, 0.85); color: #fff; font-size: 12px; cursor: pointer; outline: none; }
         h1 { font-size: 24px; font-weight: 600; margin-bottom: 6px; line-height: 1.35; }
         .location-sub { font-size: 14px; color: rgba(255,255,255,0.7); margin-bottom: 20px; }
         .market-status { font-size: 15px; font-weight: 500; margin-bottom: 20px; color: #51cf66; background: rgba(81, 207, 102, 0.1); display: inline-block; padding: 6px 16px; border-radius: 20px; border: 1px solid rgba(81, 207, 102, 0.3); }
@@ -115,15 +113,7 @@
     <main class="container">
         <nav class="header-nav" aria-label="Structural navigation">
             <a href="https://globalmetis.com/">← Back to Global Metis Home</a>
-            <div class="header-right">
-                <span>🇩🇪 Frankfurt, DE</span>
-                <select class="lang-select" aria-label="Language" onchange="trocarIdiomaHub(this.value)">
-                    <option value="en" selected>🇺🇸 EN</option>
-                    <option value="pt">🇧🇷 PT</option>
-                    <option value="es">🇪🇸 ES</option>
-                    <option value="ja">🇯🇵 JA</option>
-                </select>
-            </div>
+            <span>🇩🇪 Frankfurt, DE</span>
         </nav>
 
         <h1>Frankfurt Stock Market</h1>
@@ -246,24 +236,6 @@
 
     <script>
         (function() {
-            const HUB_PREFIX = '/bolsas/frankfurt.html';
-
-            window.trocarIdiomaHub = function(lang) {
-                const destinos = {
-                    en: HUB_PREFIX,
-                    pt: '/pt' + HUB_PREFIX,
-                    es: '/es' + HUB_PREFIX,
-                    ja: '/ja' + HUB_PREFIX
-                };
-                try {
-                    localStorage.setItem('preferredLang', lang);
-                } catch (e) {}
-                const alvo = destinos[lang] || HUB_PREFIX;
-                if (window.location.pathname !== alvo) {
-                    window.location.href = alvo;
-                }
-            };
-
             window.salvarPreferenciaCookies = function(nivel) {
                 const banner = document.getElementById('cookieBanner');
                 if (banner) banner.style.display = 'none';
