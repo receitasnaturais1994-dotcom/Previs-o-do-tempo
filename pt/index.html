@@ -97,12 +97,7 @@
         .menu-city-chip { padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: rgba(0,0,0,0.22); color: #e7f5ff; font-size: 11.5px; cursor: pointer; transition: all 0.2s; }
         .menu-city-chip:hover { background: #4dabf7; color: #0b192c; font-weight: 600; }
 
-        /* Ticker Financeiro Dinâmico Global (FX Base) */
-        .market-ticker { width: 100%; max-width: 1100px; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(10px); border-radius: 14px; padding: 10px 15px; margin-bottom: 12px; display: flex; gap: 20px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; font-size: 13px; border: 1px solid rgba(255,255,255,0.1); }
-        .market-ticker::-webkit-scrollbar { display: none; }
-        .market-item { display: inline-flex; align-items: center; gap: 6px; color: rgba(255,255,255,0.9); }
-
-        /* Ticker Contínuo das 19 Hubs (Pausar/Retomar + Créditos & Margem de Erro) */
+        /* Ticker Contínuo das 19 Hubs (Pausar/Retomar + Abre Página da Hub + Créditos & Margem de Erro) */
         .hubs-ticker-wrap { width: 100%; max-width: 1100px; background: rgba(0, 0, 0, 0.38); backdrop-filter: blur(12px); border-radius: 16px; padding: 11px 14px; margin-bottom: 15px; border: 1px solid rgba(116, 192, 252, 0.22); }
         .hubs-ticker-bar { display: flex; align-items: center; gap: 10px; }
         .hubs-ticker-btn { flex: 0 0 auto; padding: 7px 12px; border-radius: 10px; border: 1px solid rgba(116, 192, 252, 0.45); background: rgba(77, 171, 247, 0.18); color: #e7f5ff; font-size: 12px; font-weight: 700; cursor: pointer; transition: background 0.2s, color 0.2s; }
@@ -225,7 +220,7 @@
         .hubs-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
         .hub-group h4 { font-size: 13px; color: rgba(255,255,255,0.75); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
         .hub-links { display: flex; flex-wrap: wrap; gap: 6px; }
-        .hub-links a { background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.12); color: #e7f5ff; text-decoration: none; font-size: 12px; padding: 6px 11px; border-radius: 10px; transition: all 0.2s; scroll-margin-top: 24px; }
+        .hub-links a { background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.12); color: #e7f5ff; text-decoration: none; font-size: 12px; padding: 6px 11px; border-radius: 10px; transition: all 0.2s; }
         .hub-links a:hover { background: #4dabf7; color: #0b192c; font-weight: 600; }
 
         /* Guias Completos & Inteligência Editorial */
@@ -263,8 +258,7 @@
         /* COMPUTADOR TELA INTEIRA */
         @media (min-width: 900px) {
             body { padding: 30px 30px 100px 30px; justify-content: center; }
-            .site-nav { max-width: 1100px; }
-            .market-ticker, .hubs-ticker-wrap { max-width: 1100px; }
+            .site-nav, .hubs-ticker-wrap { max-width: 1100px; }
             .app-container { max-width: 1100px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(340px, 1fr); gap: 20px; padding: 30px; border-radius: 35px; align-items: start; }
             .search-box { grid-column: span 2; padding: 10px 0; }
             .favorites-bar { grid-column: span 2; margin: 0 0 10px 0; }
@@ -438,24 +432,19 @@
         </div>
     </nav>
 
-    <!-- Ticker Financeiro Dinâmico Global -->
-    <div class="market-ticker" id="marketTicker">
-        <div class="market-item" id="txtLoadingMarkets">📈 Mercados Financeiros Globais ao Vivo</div>
-    </div>
-
-    <!-- Ticker Contínuo das 19 Hubs (Pausar/Retomar + Clique para Seção + Créditos & Margem de Erro) -->
+    <!-- Ticker Contínuo das 19 Hubs (Abre direto a página da hub + Pausar/Retomar + Observação em Português) -->
     <section class="hubs-ticker-wrap" id="hubsTickerWrap" aria-label="Faixa contínua das 19 hubs financeiras">
         <div class="hubs-ticker-bar">
             <button type="button" class="hubs-ticker-btn" id="btnToggleHubsTicker" aria-pressed="false" onclick="alternarPausaHubsTicker()">Pausar</button>
-            <div class="hubs-ticker-viewport" tabindex="0" aria-label="Cotações e status das 19 hubs. Passe o cursor, foque ou clique para ir à seção.">
+            <div class="hubs-ticker-viewport" tabindex="0" aria-label="Cotações e status das 19 hubs. Passe o cursor, foque ou clique para abrir a hub.">
                 <div class="hubs-ticker-track" id="hubsTickerTrack"></div>
             </div>
         </div>
         <div class="hubs-ticker-meta">
             <span>
-                <strong>Créditos e margem de erro:</strong> FX via <code>open.er-api.com</code> (cache ~5 min; referência indicativa sem spread/IOF); sessões calculadas em UTC (margem de até 15 min, sem feriados/<em>half-days</em> locais). Atualizado: <b id="hubsTickerUpdated">--:--:--</b>. Não constitui recomendação de investimento.
+                <strong>Observação e margem de erro:</strong> Taxas de câmbio de referência fornecidas por <code>open.er-api.com</code> (atualização periódica em cache de ~5 min, sem tarifas bancárias, diferença cambial ou impostos); horários de abertura e fechamento calculados em UTC (margem de até 15 min, sem feriados nacionais, horário de verão local ou pregões reduzidos). Atualizado às <b id="hubsTickerUpdated">--:--:--</b>. Conteúdo informativo; não constitui recomendação de investimento.
             </span>
-            <a href="#guide_bolsas">Ver horários de abertura/fechamento</a>
+            <a href="#guide_bolsas">Ver horários de abertura e fechamento</a>
         </div>
     </section>
 
@@ -532,7 +521,7 @@
                     <thead>
                         <tr>
                             <th>Praça</th>
-                            <th>Fuso IANA</th>
+                            <th>Fuso Oficial</th>
                             <th>Janela UTC (seg–sex)</th>
                             <th>Hub</th>
                         </tr>
@@ -542,44 +531,44 @@
                             <td>Nova York (NYSE)</td>
                             <td>America/New_York</td>
                             <td>14:30 – 21:00 UTC</td>
-                            <td><a href="#hub-bolsa-nyse">Abrir</a></td>
+                            <td><a href="/pt/bolsas/newyork.html">Abrir</a></td>
                         </tr>
                         <tr>
                             <td>Londres (LSE)</td>
                             <td>Europe/London</td>
                             <td>08:00 – 16:30 UTC</td>
-                            <td><a href="#hub-bolsa-lse">Abrir</a></td>
+                            <td><a href="/pt/bolsas/london.html">Abrir</a></td>
                         </tr>
                         <tr>
                             <td>Frankfurt (Xetra)</td>
                             <td>Europe/Berlin</td>
                             <td>08:00 – 16:30 UTC</td>
-                            <td><a href="#hub-bolsa-xetra">Abrir</a></td>
+                            <td><a href="/pt/bolsas/frankfurt.html">Abrir</a></td>
                         </tr>
                         <tr>
                             <td>Tóquio (TSE)</td>
                             <td>Asia/Tokyo</td>
                             <td>00:00 – 06:00 UTC</td>
-                            <td><a href="#hub-bolsa-tse">Abrir</a></td>
+                            <td><a href="/pt/bolsas/tokyo.html">Abrir</a></td>
                         </tr>
                         <tr>
                             <td>Singapura (SGX)</td>
                             <td>Asia/Singapore</td>
                             <td>01:00 – 09:00 UTC</td>
-                            <td><a href="#hub-bolsa-sgx">Abrir</a></td>
+                            <td><a href="/pt/bolsas/singapore.html">Abrir</a></td>
                         </tr>
                         <tr>
                             <td>São Paulo (B3)</td>
                             <td>America/Sao_Paulo</td>
                             <td>13:00 – 20:00 UTC</td>
-                            <td><a href="#hub-bolsa-b3">Abrir</a></td>
+                            <td><a href="/pt/bolsas/saopaulo.html">Abrir</a></td>
                         </tr>
                     </tbody>
                 </table>
             </div>
 
             <div class="tool-info">
-                <p><strong>Referência e margem de erro:</strong> As janelas exibidas refletem pregões regulares de segunda a sexta-feira em UTC (deslocamento sazonal de verão/DST em cada país, feriados nacionais e leilões de abertura/fechamento não são descontados automaticamente).</p>
+                <p><strong>Observação e margem de erro:</strong> As janelas exibidas refletem pregões regulares de segunda a sexta-feira em UTC (variações sazonais de horário de verão em cada país, feriados nacionais e leilões de abertura e fechamento não são descontados automaticamente).</p>
             </div>
         </div>
 
@@ -677,30 +666,30 @@
                 <div class="hub-group">
                     <h4 id="hubsCurrencyTitle">💱 Hubs de Câmbio de Moedas (9)</h4>
                     <div class="hub-links">
-                        <a id="hub-fx-usd" href="/pt/cambio/newyork.html">Câmbio USD - Nova York</a>
-                        <a id="hub-fx-gbp" href="/pt/cambio/london.html">Câmbio GBP - Londres</a>
-                        <a id="hub-fx-jpy" href="/pt/cambio/tokyo.html">Câmbio JPY - Tóquio</a>
-                        <a id="hub-fx-brl" href="/pt/cambio/saopaulo.html">Câmbio BRL - São Paulo</a>
-                        <a id="hub-fx-eur-fra" href="/pt/cambio/frankfurt.html">Câmbio EUR - Frankfurt</a>
-                        <a id="hub-fx-hkd" href="/pt/cambio/hongkong.html">Câmbio HKD - Hong Kong</a>
-                        <a id="hub-fx-sgd" href="/pt/cambio/singapore.html">Câmbio SGD - Singapura</a>
-                        <a id="hub-fx-eur-par" href="/pt/cambio/paris.html">Câmbio EUR - Paris</a>
-                        <a id="hub-fx-aud" href="/pt/cambio/sydney.html">Câmbio AUD - Sydney</a>
+                        <a href="/pt/cambio/newyork.html">Câmbio USD - Nova York</a>
+                        <a href="/pt/cambio/london.html">Câmbio GBP - Londres</a>
+                        <a href="/pt/cambio/tokyo.html">Câmbio JPY - Tóquio</a>
+                        <a href="/pt/cambio/saopaulo.html">Câmbio BRL - São Paulo</a>
+                        <a href="/pt/cambio/frankfurt.html">Câmbio EUR - Frankfurt</a>
+                        <a href="/pt/cambio/hongkong.html">Câmbio HKD - Hong Kong</a>
+                        <a href="/pt/cambio/singapore.html">Câmbio SGD - Singapura</a>
+                        <a href="/pt/cambio/paris.html">Câmbio EUR - Paris</a>
+                        <a href="/pt/cambio/sydney.html">Câmbio AUD - Sydney</a>
                     </div>
                 </div>
                 <div class="hub-group">
                     <h4 id="hubsStocksTitle">📈 Hubs de Bolsas de Valores (10)</h4>
                     <div class="hub-links">
-                        <a id="hub-bolsa-nyse" href="/pt/bolsas/newyork.html">Bolsa NYSE - Nova York</a>
-                        <a id="hub-bolsa-lse" href="/pt/bolsas/london.html">Bolsa LSE - Londres</a>
-                        <a id="hub-bolsa-tse" href="/pt/bolsas/tokyo.html">Bolsa TSE - Tóquio</a>
-                        <a id="hub-bolsa-b3" href="/pt/bolsas/saopaulo.html">Bolsa B3 - São Paulo</a>
-                        <a id="hub-bolsa-xetra" href="/pt/bolsas/frankfurt.html">Bolsa Xetra - Frankfurt</a>
-                        <a id="hub-bolsa-hkex" href="/pt/bolsas/hongkong.html">Bolsa HKEX - Hong Kong</a>
-                        <a id="hub-bolsa-sgx" href="/pt/bolsas/singapore.html">Bolsa SGX - Singapura</a>
-                        <a id="hub-bolsa-euronext" href="/pt/bolsas/paris.html">Bolsa Euronext - Paris</a>
-                        <a id="hub-bolsa-asx" href="/pt/bolsas/sydney.html">Bolsa ASX - Sydney</a>
-                        <a id="hub-bolsa-six" href="/pt/bolsas/zurich.html">Bolsa SIX - Zurique</a>
+                        <a href="/pt/bolsas/newyork.html">Bolsa NYSE - Nova York</a>
+                        <a href="/pt/bolsas/london.html">Bolsa LSE - Londres</a>
+                        <a href="/pt/bolsas/tokyo.html">Bolsa TSE - Tóquio</a>
+                        <a href="/pt/bolsas/saopaulo.html">Bolsa B3 - São Paulo</a>
+                        <a href="/pt/bolsas/frankfurt.html">Bolsa Xetra - Frankfurt</a>
+                        <a href="/pt/bolsas/hongkong.html">Bolsa HKEX - Hong Kong</a>
+                        <a href="/pt/bolsas/singapore.html">Bolsa SGX - Singapura</a>
+                        <a href="/pt/bolsas/paris.html">Bolsa Euronext - Paris</a>
+                        <a href="/pt/bolsas/sydney.html">Bolsa ASX - Sydney</a>
+                        <a href="/pt/bolsas/zurich.html">Bolsa SIX - Zurique</a>
                     </div>
                 </div>
             </div>
@@ -729,7 +718,7 @@
                 <h2>📈 Guia Completo das Bolsas de Valores Globais, Abertura e Fechamento</h2>
                 <p>Os mercados acionários operam em sequência ao longo da semana útil conforme os diferentes fusos horários. O encerramento ou a perda de ritmo em uma região frequentemente coincide com a abertura ou o ganho de liquidez em outra, transmitindo dados macroeconômicos, resultados corporativos e percepção de risco em escala global.</p>
                 <p>Compreender essa dinâmica ajuda a contextualizar oscilações intradiárias e a avaliar como notícias divulgadas em um continente podem repercutir horas depois em outras praças.</p>
-                <p>Além da abertura e do fechamento formais, leilões de entrada, pré-mercado e <em>after-hours</em> costumam trazer mudanças de volume, ajustes de posições e reação a indicadores divulgados antes ou durante os pregões.</p>
+                <p>Além da abertura e do fechamento formais, leilões de entrada, pré-mercado e negociações pós-pregão costumam trazer mudanças de volume, ajustes de posições e reação a indicadores divulgados antes ou durante os pregões.</p>
                 <h3>Principais Centros Financeiros Globais</h3>
                 <ul>
                     <li><strong>Bolsa de Nova York (NYSE) e NASDAQ:</strong> Referência central do mercado acionário norte-americano (pregão regular típico 14:30–21:00 UTC), com elevada liquidez e ampla influência sobre ativos globais.</li>
@@ -756,7 +745,7 @@
                     <li><strong>Comércio exterior e commodities:</strong> Preços internacionais de energia, metais e produtos agrícolas impactam os termos de troca de países exportadores e importadores.</li>
                 </ul>
                 <h3>Cotação de Referência e Custo Efetivo</h3>
-                <p>As cotações exibidas em painéis e conversores servem como referência de mercado. Em operações reais — como compras internacionais, transferências ou viagens — o custo final pode incluir spread cambial, tarifas de intermediação e tributos aplicáveis.</p>
+                <p>As cotações exibidas em painéis e conversores servem como referência de mercado. Em operações reais — como compras internacionais, transferências ou viagens — o custo final pode incluir diferença cambial, tarifas de intermediação e tributos aplicáveis.</p>
                 <p>Recomenda-se utilizar a ferramenta para referência e comparação rápida, conferindo sempre as condições finais junto à instituição responsável pela operação.</p>
             </article>
 
@@ -1158,7 +1147,6 @@
                 cookieMsg: "Utilizamos cookies e dados de geolocalização para personalizar previsões, ajustar fusos horários locais e exibir anúncios relevantes em conformidade com GDPR e LGPD. Leia nossa <a href=\"/pt/cookies.html\">Política de Cookies</a>.",
                 footerCookieHtml: "🍪 <b>Aviso de Cookies:</b> Este portal utiliza cookies para personalizar previsões e anúncios em conformidade com GDPR e LGPD. Veja nossa <a href=\"/pt/cookies.html\">Política de Cookies</a> ou <a href=\"#cookieBanner\" onclick=\"event.preventDefault(); reabrirBannerCookies()\">Gerenciar Preferências</a>.",
                 reject: "Apenas Essenciais", accept: "Aceitar Todos",
-                loadingMarkets: "📈 Mercados Financeiros Globais ao Vivo",
                 feelsLike: "Sensação térmica",
                 credits: "Dados meteorológicos fornecidos pelo <a href=\"https://www.met.no/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:inherit; text-decoration:underline;\">Instituto Meteorológico da Noruega (MET Norway)</a> sob licença CC BY 4.0",
                 hourlyTitle: "Previsão Hora a Hora",
@@ -1167,7 +1155,7 @@
                 convInfoHtml: `
                     <p><strong>Finalidade:</strong> Comparar valores entre moedas para viagens, compras internacionais e acompanhamento de taxas de referência.</p>
                     <p><strong>Como utilizar:</strong> Insira o montante, selecione a moeda base (USD, EUR ou BRL) e visualize os valores equivalentes em tempo real.</p>
-                    <p><strong>Observação:</strong> Cotações de referência periódicas; spreads bancários, tarifas e impostos podem alterar o valor final da operação.</p>
+                    <p><strong>Observação:</strong> Cotações de referência periódicas; diferenças bancárias, tarifas e impostos podem alterar o valor final da operação.</p>
                 `,
                 titleMarketsRadar: "🌐 Radar de Sessões das Bolsas Globais",
                 titleCompound: "📈 Calculadora de Juros Compostos",
@@ -1208,7 +1196,7 @@
                 loanInfoHtml: `
                     <p><strong>Finalidade:</strong> Estimar valores de parcelas e o custo total de juros em operações de crédito ou financiamento.</p>
                     <p><strong>Como utilizar:</strong> Informe o valor financiado, a taxa de juros, o número de parcelas mensais e o sistema de amortização (Price ou SAC).</p>
-                    <p><strong>Observação:</strong> Estimativa ilustrativa; propostas formais podem incluir tarifas, seguros, IOF ou outros encargos.</p>
+                    <p><strong>Observação:</strong> Estimativa ilustrativa; propostas formais podem incluir tarifas, seguros, impostos ou outros encargos.</p>
                 `,
                 hubsMainTitle: "🌍 Hubs Globais Financeiros e de Câmbio",
                 hubsCurrencyTitle: "💱 Hubs de Câmbio de Moedas (9)",
@@ -1287,7 +1275,6 @@
             document.getElementById('footerCookieNotice').innerHTML = t.footerCookieHtml;
             document.getElementById('btnReject').innerText = t.reject;
             document.getElementById('btnAccept').innerText = t.accept;
-            document.getElementById('txtLoadingMarkets').innerText = t.loadingMarkets;
             document.getElementById('footerCredits').innerHTML = t.credits;
 
             atualizarRadarBolsas();
@@ -1435,27 +1422,27 @@
             const fmt = (n, d = 2) => Number(n).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
 
             return [
-                // 9 Hubs de Câmbio
-                { label: 'FX USD/NY', value: `R$ ${fmt(brlPerUsd, 2)}`, open: true, href: '#hub-fx-usd' },
-                { label: 'FX GBP/LON', value: `1 USD = ${fmt(gbpPerUsd, 3)} GBP`, open: true, href: '#hub-fx-gbp' },
-                { label: 'FX JPY/TYO', value: `¥${fmt(jpyPerUsd, 2)}`, open: true, href: '#hub-fx-jpy' },
-                { label: 'FX BRL/SAO', value: `1 USD = R$${fmt(brlPerUsd, 2)}`, open: true, href: '#hub-fx-brl' },
-                { label: 'FX EUR/FRA', value: `1 USD = €${fmt(eurPerUsd, 3)}`, open: true, href: '#hub-fx-eur-fra' },
-                { label: 'FX HKD/HKG', value: `${fmt(hkdPerUsd, 2)} HKD`, open: true, href: '#hub-fx-hkd' },
-                { label: 'FX SGD/SIN', value: `${fmt(sgdPerUsd, 3)} SGD`, open: true, href: '#hub-fx-sgd' },
-                { label: 'FX EUR/PAR', value: `EUR/USD ${fmt(1 / eurPerUsd, 4)}`, open: true, href: '#hub-fx-eur-par' },
-                { label: 'FX AUD/SYD', value: `${fmt(audPerUsd, 3)} AUD`, open: true, href: '#hub-fx-aud' },
-                // 10 Hubs de Bolsas
-                { label: 'NYSE NY', value: st.nyse ? 'Aberta' : 'Fechada', open: st.nyse, href: '#hub-bolsa-nyse' },
-                { label: 'LSE LON', value: st.lse ? 'Aberta' : 'Fechada', open: st.lse, href: '#hub-bolsa-lse' },
-                { label: 'TSE TYO', value: st.tse ? 'Aberta' : 'Fechada', open: st.tse, href: '#hub-bolsa-tse' },
-                { label: 'B3 SAO', value: st.b3 ? 'Aberta' : 'Fechada', open: st.b3, href: '#hub-bolsa-b3' },
-                { label: 'Xetra FRA', value: st.xetra ? 'Aberta' : 'Fechada', open: st.xetra, href: '#hub-bolsa-xetra' },
-                { label: 'HKEX HKG', value: st.hkex ? 'Aberta' : 'Fechada', open: st.hkex, href: '#hub-bolsa-hkex' },
-                { label: 'SGX SIN', value: st.sgx ? 'Aberta' : 'Fechada', open: st.sgx, href: '#hub-bolsa-sgx' },
-                { label: 'Euronext PAR', value: st.euronext ? 'Aberta' : 'Fechada', open: st.euronext, href: '#hub-bolsa-euronext' },
-                { label: 'ASX SYD', value: st.asx ? 'Aberta' : 'Fechada', open: st.asx, href: '#hub-bolsa-asx' },
-                { label: 'SIX ZRH', value: st.six ? 'Aberta' : 'Fechada', open: st.six, href: '#hub-bolsa-six' }
+                // 9 Hubs de Câmbio (abrem direto cada página de câmbio)
+                { label: 'FX USD/NY', value: `R$ ${fmt(brlPerUsd, 2)}`, open: true, href: '/pt/cambio/newyork.html' },
+                { label: 'FX GBP/LON', value: `1 USD = ${fmt(gbpPerUsd, 3)} GBP`, open: true, href: '/pt/cambio/london.html' },
+                { label: 'FX JPY/TYO', value: `¥${fmt(jpyPerUsd, 2)}`, open: true, href: '/pt/cambio/tokyo.html' },
+                { label: 'FX BRL/SAO', value: `1 USD = R$${fmt(brlPerUsd, 2)}`, open: true, href: '/pt/cambio/saopaulo.html' },
+                { label: 'FX EUR/FRA', value: `1 USD = €${fmt(eurPerUsd, 3)}`, open: true, href: '/pt/cambio/frankfurt.html' },
+                { label: 'FX HKD/HKG', value: `${fmt(hkdPerUsd, 2)} HKD`, open: true, href: '/pt/cambio/hongkong.html' },
+                { label: 'FX SGD/SIN', value: `${fmt(sgdPerUsd, 3)} SGD`, open: true, href: '/pt/cambio/singapore.html' },
+                { label: 'FX EUR/PAR', value: `EUR/USD ${fmt(1 / eurPerUsd, 4)}`, open: true, href: '/pt/cambio/paris.html' },
+                { label: 'FX AUD/SYD', value: `${fmt(audPerUsd, 3)} AUD`, open: true, href: '/pt/cambio/sydney.html' },
+                // 10 Hubs de Bolsas (abrem direto cada página de bolsa)
+                { label: 'NYSE NY', value: st.nyse ? 'Aberta' : 'Fechada', open: st.nyse, href: '/pt/bolsas/newyork.html' },
+                { label: 'LSE LON', value: st.lse ? 'Aberta' : 'Fechada', open: st.lse, href: '/pt/bolsas/london.html' },
+                { label: 'TSE TYO', value: st.tse ? 'Aberta' : 'Fechada', open: st.tse, href: '/pt/bolsas/tokyo.html' },
+                { label: 'B3 SAO', value: st.b3 ? 'Aberta' : 'Fechada', open: st.b3, href: '/pt/bolsas/saopaulo.html' },
+                { label: 'Xetra FRA', value: st.xetra ? 'Aberta' : 'Fechada', open: st.xetra, href: '/pt/bolsas/frankfurt.html' },
+                { label: 'HKEX HKG', value: st.hkex ? 'Aberta' : 'Fechada', open: st.hkex, href: '/pt/bolsas/hongkong.html' },
+                { label: 'SGX SIN', value: st.sgx ? 'Aberta' : 'Fechada', open: st.sgx, href: '/pt/bolsas/singapore.html' },
+                { label: 'Euronext PAR', value: st.euronext ? 'Aberta' : 'Fechada', open: st.euronext, href: '/pt/bolsas/paris.html' },
+                { label: 'ASX SYD', value: st.asx ? 'Aberta' : 'Fechada', open: st.asx, href: '/pt/bolsas/sydney.html' },
+                { label: 'SIX ZRH', value: st.six ? 'Aberta' : 'Fechada', open: st.six, href: '/pt/bolsas/zurich.html' }
             ];
         }
 
@@ -1463,7 +1450,7 @@
             const track = document.getElementById('hubsTickerTrack');
             if (!track) return;
             const hubs = montarDados19Hubs();
-            const construirBloco = (passada) => hubs.map((h, i) => `
+            const construirBloco = (passada) => hubs.map((h) => `
                 <a class="hub-ticker-chip" href="${h.href}" aria-label="${escaparHtml(h.label)}: ${escaparHtml(h.value)} (${h.open ? 'Aberta' : 'Fechada'})" ${passada > 0 ? 'aria-hidden="true" tabindex="-1"' : ''}>
                     <span class="hub-chip-dot ${h.open ? 'open' : 'closed'}"></span>
                     <span>${escaparHtml(h.label)}</span>
@@ -1588,16 +1575,6 @@
             };
             converterMoedas();
             renderizarTicker19Hubs();
-
-            const ticker = document.getElementById('marketTicker');
-            if (ticker) {
-                const eurUsd = (1 / rateTable.EUR).toFixed(4);
-                ticker.innerHTML = `
-                    <div class="market-item">💵 USD/BRL: <b>R$ ${rateTable.BRL.toFixed(2)}</b></div>
-                    <div class="market-item">💶 EUR/USD: <b>$${eurUsd}</b></div>
-                    <div class="market-item">💴 USD/JPY: <b>¥${rateTable.JPY.toFixed(2)}</b></div>
-                `;
-            }
         }
 
         async function carregarMercados() {
