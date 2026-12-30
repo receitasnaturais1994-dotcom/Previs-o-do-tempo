@@ -44,7 +44,7 @@
         body.rain-theme { background: linear-gradient(135deg, #2b303a, #495057); }
 
         .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-        
+
         /* Menu de Navegação Superior */
         .site-nav { width: 100%; max-width: 1100px; display: flex; justify-content: space-between; align-items: center; background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(10px); padding: 12px 20px; border-radius: 16px; margin-bottom: 15px; border: 1px solid rgba(255,255,255,0.1); gap: 12px; flex-wrap: wrap; position: relative; }
         .site-logo { font-size: 16px; font-weight: bold; color: #74c0fc; text-decoration: none; }
@@ -97,17 +97,38 @@
         .menu-city-chip { padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: rgba(0,0,0,0.22); color: #e7f5ff; font-size: 11.5px; cursor: pointer; transition: all 0.2s; }
         .menu-city-chip:hover { background: #4dabf7; color: #0b192c; font-weight: 600; }
 
-        /* Ticker Financeiro Dinâmico Global */
-        .market-ticker { width: 100%; max-width: 1100px; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(10px); border-radius: 14px; padding: 10px 15px; margin-bottom: 15px; display: flex; gap: 20px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; font-size: 13px; border: 1px solid rgba(255,255,255,0.1); }
+        /* Ticker Financeiro Dinâmico Global (FX Base) */
+        .market-ticker { width: 100%; max-width: 1100px; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(10px); border-radius: 14px; padding: 10px 15px; margin-bottom: 12px; display: flex; gap: 20px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; font-size: 13px; border: 1px solid rgba(255,255,255,0.1); }
         .market-ticker::-webkit-scrollbar { display: none; }
         .market-item { display: inline-flex; align-items: center; gap: 6px; color: rgba(255,255,255,0.9); }
-        .market-item span.up { color: #51cf66; font-weight: bold; }
-        .market-item span.down { color: #ff6b6b; font-weight: bold; }
+
+        /* Ticker Contínuo das 19 Hubs (Pausar/Retomar + Créditos & Margem de Erro) */
+        .hubs-ticker-wrap { width: 100%; max-width: 1100px; background: rgba(0, 0, 0, 0.38); backdrop-filter: blur(12px); border-radius: 16px; padding: 11px 14px; margin-bottom: 15px; border: 1px solid rgba(116, 192, 252, 0.22); }
+        .hubs-ticker-bar { display: flex; align-items: center; gap: 10px; }
+        .hubs-ticker-btn { flex: 0 0 auto; padding: 7px 12px; border-radius: 10px; border: 1px solid rgba(116, 192, 252, 0.45); background: rgba(77, 171, 247, 0.18); color: #e7f5ff; font-size: 12px; font-weight: 700; cursor: pointer; transition: background 0.2s, color 0.2s; }
+        .hubs-ticker-btn:hover, .hubs-ticker-btn:focus-visible { background: #4dabf7; color: #0b192c; outline: none; }
+        .hubs-ticker-viewport { flex: 1 1 auto; min-width: 0; overflow: hidden; position: relative; border-radius: 10px; }
+        .hubs-ticker-track { display: flex; gap: 8px; width: max-content; animation: gmHubsMarquee 78s linear infinite; will-change: transform; }
+        .hubs-ticker-wrap.is-paused .hubs-ticker-track,
+        .hubs-ticker-viewport:hover .hubs-ticker-track,
+        .hubs-ticker-viewport:focus-within .hubs-ticker-track { animation-play-state: paused; }
+        .hub-ticker-chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 10px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12); color: #fff; text-decoration: none; font-size: 12px; white-space: nowrap; transition: border-color 0.2s, background 0.2s; }
+        .hub-ticker-chip:hover, .hub-ticker-chip:focus-visible { background: rgba(116, 192, 252, 0.22); border-color: #74c0fc; outline: none; }
+        .hub-chip-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+        .hub-chip-dot.open { background: #51cf66; box-shadow: 0 0 6px rgba(81, 207, 102, 0.7); }
+        .hub-chip-dot.closed { background: #ff6b6b; }
+        .hub-chip-val { color: #ffd43b; font-weight: 700; }
+        .hubs-ticker-meta { margin-top: 8px; font-size: 11.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.76); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+        .hubs-ticker-meta a { color: #74c0fc; text-decoration: underline; }
+        @keyframes gmHubsMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        @media (prefers-reduced-motion: reduce) {
+            .hubs-ticker-track { animation: none; flex-wrap: wrap; width: auto; }
+        }
 
         /* Container Principal */
         .app-container { width: 100%; max-width: 480px; background: rgba(11, 25, 44, 0.45); backdrop-filter: blur(20px); border-radius: 30px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.4); display: flex; flex-direction: column; position: relative; padding-bottom: 20px; }
         .app-container > *, .card-section, .calc-grid, .calc-row-2, .calc-field, .markets-grid, .market-status-card { min-width: 0; }
-        
+
         /* Barra de Pesquisa Original da Página Inicial (Cidades e Países) */
         .search-box { display: flex; gap: 8px; padding: 20px 20px 10px 20px; }
         .search-box input { flex: 1; padding: 12px 15px; border-radius: 15px; border: none; background: rgba(255, 255, 255, 0.2); color: #fff; font-size: 15px; outline: none; min-width: 0; }
@@ -115,18 +136,18 @@
         .search-box button { padding: 12px 15px; border-radius: 15px; border: none; background: rgba(255, 255, 255, 0.9); color: #0b192c; font-weight: bold; cursor: pointer; flex-shrink: 0; }
         .btn-gps { background: rgba(116, 192, 252, 0.3) !important; color: #74c0fc !important; font-size: 18px; }
         .btn-fav { background: rgba(255, 212, 59, 0.2) !important; color: #ffd43b !important; font-size: 18px; }
-        
+
         .hero-section { padding: 10px 20px 20px 20px; position: relative; text-align: left; }
         .location-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; gap: 10px; }
         .location-name { font-size: 20px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
         .live-clock { font-size: 14px; background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 12px; font-weight: 500; white-space: nowrap; }
-        
+
         .temp-main { font-size: 72px; font-weight: 300; line-height: 1; margin-bottom: 5px; }
         .condition-text { font-size: 22px; font-weight: 500; margin-bottom: 12px; }
         .temp-min-max, .feels-like, .summary-box { font-size: 14px; color: rgba(255, 255, 255, 0.85); margin-bottom: 6px; line-height: 1.5; }
         .hero-context-note { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.1); font-size: 12.5px; line-height: 1.65; color: rgba(255, 255, 255, 0.88); }
         .hero-context-note p + p { margin-top: 6px; }
-        
+
         /* Mascote Globinho Moderno */
         .mascot-stage { width: 100%; height: 184px; display: flex; justify-content: center; align-items: center; position: relative; margin: 14px 0 4px 0; }
         .mascot-svg { width: 172px; height: 172px; animation: globeFloat 3.4s ease-in-out infinite; filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.3)); }
@@ -136,11 +157,20 @@
         .rain-drop-anim { animation: dropFall 1.3s linear infinite; }
         .rain-drop-anim-delay { animation: dropFall 1.3s linear 0.65s infinite; }
         @keyframes dropFall { 0% { transform: translateY(-4px); opacity: 0.95; } 100% { transform: translateY(10px); opacity: 0.15; } }
-        
+
         .card-section { background: rgba(255, 255, 255, 0.12); margin: 10px 20px; border-radius: 20px; padding: 16px; overflow-wrap: break-word; scroll-margin-top: 20px; }
         .section-title { font-size: 15px; color: #fff; margin-bottom: 12px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
         .section-lead { font-size: 12.5px; line-height: 1.65; color: rgba(255, 255, 255, 0.85); margin-bottom: 12px; }
-        
+
+        /* Tabela de Horários de Abertura e Fechamento (UTC + IANA) */
+        .sessions-table-wrap { width: 100%; overflow-x: auto; margin-top: 8px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(0, 0, 0, 0.22); }
+        .sessions-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 420px; }
+        .sessions-table th, .sessions-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+        .sessions-table th { color: #74c0fc; font-weight: 700; background: rgba(255, 255, 255, 0.05); }
+        .sessions-table tr:last-child td { border-bottom: none; }
+        .sessions-table a { color: #a5d8ff; text-decoration: none; font-weight: 600; }
+        .sessions-table a:hover { text-decoration: underline; }
+
         /* Favoritos Chips com botão X para excluir */
         .favorites-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 5px; margin: 0 20px 10px 20px; scrollbar-width: none; }
         .favorites-bar::-webkit-scrollbar { display: none; }
@@ -184,7 +214,7 @@
         .hourly-scroll { display: flex; overflow-x: auto; gap: 15px; padding-bottom: 5px; scrollbar-width: none; }
         .hourly-scroll::-webkit-scrollbar { display: none; }
         .hour-item { display: flex; flex-direction: column; align-items: center; min-width: 52px; font-size: 14px; gap: 6px; }
-        
+
         .daily-row { display: flex; justify-content: space-between; align-items: center; font-size: 15px; padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
         .daily-row:last-child { border-bottom: none; }
 
@@ -195,9 +225,9 @@
         .hubs-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
         .hub-group h4 { font-size: 13px; color: rgba(255,255,255,0.75); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
         .hub-links { display: flex; flex-wrap: wrap; gap: 6px; }
-        .hub-links a { background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.12); color: #e7f5ff; text-decoration: none; font-size: 12px; padding: 6px 11px; border-radius: 10px; transition: all 0.2s; }
+        .hub-links a { background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.12); color: #e7f5ff; text-decoration: none; font-size: 12px; padding: 6px 11px; border-radius: 10px; transition: all 0.2s; scroll-margin-top: 24px; }
         .hub-links a:hover { background: #4dabf7; color: #0b192c; font-weight: 600; }
-        
+
         /* Guias Completos & Inteligência Editorial */
         .guides-wrapper { margin: 15px 20px; display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 20px; }
         .guide-article { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 22px; padding: 26px; font-size: 14.5px; line-height: 1.8; color: rgba(255, 255, 255, 0.92); text-align: left; scroll-margin-top: 20px; }
@@ -213,7 +243,7 @@
         footer .footer-links { display: flex; justify-content: center; align-items: center; gap: 15px; margin-bottom: 12px; flex-wrap: wrap; }
         footer .footer-links a { color: rgba(255, 255, 255, 0.9); text-decoration: none; cursor: pointer; font-weight: 500; }
         footer .footer-links a:hover { text-decoration: underline; color: #74c0fc; }
-        
+
         .btn-footer-install { display: none; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25); color: #fff; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; transition: background 0.2s ease; }
         .btn-footer-install:hover { background: rgba(116, 192, 252, 0.25); border-color: #74c0fc; color: #74c0fc; }
 
@@ -234,7 +264,7 @@
         @media (min-width: 900px) {
             body { padding: 30px 30px 100px 30px; justify-content: center; }
             .site-nav { max-width: 1100px; }
-            .market-ticker { max-width: 1100px; }
+            .market-ticker, .hubs-ticker-wrap { max-width: 1100px; }
             .app-container { max-width: 1100px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(340px, 1fr); gap: 20px; padding: 30px; border-radius: 35px; align-items: start; }
             .search-box { grid-column: span 2; padding: 10px 0; }
             .favorites-bar { grid-column: span 2; margin: 0 0 10px 0; }
@@ -413,6 +443,22 @@
         <div class="market-item" id="txtLoadingMarkets">📈 Mercados Financeiros Globais ao Vivo</div>
     </div>
 
+    <!-- Ticker Contínuo das 19 Hubs (Pausar/Retomar + Clique para Seção + Créditos & Margem de Erro) -->
+    <section class="hubs-ticker-wrap" id="hubsTickerWrap" aria-label="Faixa contínua das 19 hubs financeiras">
+        <div class="hubs-ticker-bar">
+            <button type="button" class="hubs-ticker-btn" id="btnToggleHubsTicker" aria-pressed="false" onclick="alternarPausaHubsTicker()">Pausar</button>
+            <div class="hubs-ticker-viewport" tabindex="0" aria-label="Cotações e status das 19 hubs. Passe o cursor, foque ou clique para ir à seção.">
+                <div class="hubs-ticker-track" id="hubsTickerTrack"></div>
+            </div>
+        </div>
+        <div class="hubs-ticker-meta">
+            <span>
+                <strong>Créditos e margem de erro:</strong> FX via <code>open.er-api.com</code> (cache ~5 min; referência indicativa sem spread/IOF); sessões calculadas em UTC (margem de até 15 min, sem feriados/<em>half-days</em> locais). Atualizado: <b id="hubsTickerUpdated">--:--:--</b>. Não constitui recomendação de investimento.
+            </span>
+            <a href="#guide_bolsas">Ver horários de abertura/fechamento</a>
+        </div>
+    </section>
+
     <!-- Barra de Cidades Favoritas -->
     <div class="favorites-bar" id="favoritesBar" style="display:none;"></div>
 
@@ -441,7 +487,7 @@
             </div>
             <div class="mascot-stage" id="mascotStage"></div>
         </div>
-        
+
         <div class="card-section" id="cardHourlySection">
             <div class="section-title" id="titleHourly">Previsão Hora a Hora</div>
             <p class="section-lead" id="leadHourly">Acompanhe a evolução da temperatura e a chance de chuva nas próximas horas para planejar deslocamentos, entregas e atividades externas. Mudanças bruscas de temperatura e umidade costumam exigir ajustes de rota e agenda ao longo do dia.</p>
@@ -470,18 +516,70 @@
             <div class="tool-info" id="convInfoBox"></div>
         </div>
 
-        <!-- 2. Radar de Sessões das Bolsas Mundiais -->
+        <!-- 2. Radar de Sessões das Bolsas Mundiais + Tabela de Abertura e Fechamento -->
         <div class="card-section" id="cardRadarSection">
             <div class="section-title" id="titleMarketsRadar">🌐 Radar de Sessões das Bolsas Globais</div>
-            <p class="section-lead" id="leadRadar">Situação operacional estimada das principais bolsas de valores de acordo com o horário UTC e dias úteis. Observar o encadeamento entre Ásia, Europa e Américas facilita o acompanhamento do ritmo global de liquidez.</p>
+            <p class="section-lead" id="leadRadar">Situação operacional estimada das principais bolsas de valores de acordo com o horário UTC e dias úteis. Observar a abertura e o fechamento entre Ásia, Europa e Américas facilita o acompanhamento do ritmo global de liquidez.</p>
             <div class="markets-grid" id="marketsGrid">
                 <div class="market-status-card"><span id="txtNyse">NYSE (Nova York)</span><span id="statusNYSE">🟢 Aberta</span></div>
                 <div class="market-status-card"><span id="txtLse">LSE (Londres)</span><span id="statusLSE">🟢 Aberta</span></div>
                 <div class="market-status-card"><span id="txtTse">TSE (Tóquio)</span><span id="statusTSE">🔴 Fechada</span></div>
                 <div class="market-status-card"><span id="txtB3">B3 (São Paulo)</span><span id="statusB3">🟢 Aberta</span></div>
             </div>
+
+            <div class="sessions-table-wrap" aria-label="Tabela de abertura e fechamento em UTC">
+                <table class="sessions-table">
+                    <thead>
+                        <tr>
+                            <th>Praça</th>
+                            <th>Fuso IANA</th>
+                            <th>Janela UTC (seg–sex)</th>
+                            <th>Hub</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Nova York (NYSE)</td>
+                            <td>America/New_York</td>
+                            <td>14:30 – 21:00 UTC</td>
+                            <td><a href="#hub-bolsa-nyse">Abrir</a></td>
+                        </tr>
+                        <tr>
+                            <td>Londres (LSE)</td>
+                            <td>Europe/London</td>
+                            <td>08:00 – 16:30 UTC</td>
+                            <td><a href="#hub-bolsa-lse">Abrir</a></td>
+                        </tr>
+                        <tr>
+                            <td>Frankfurt (Xetra)</td>
+                            <td>Europe/Berlin</td>
+                            <td>08:00 – 16:30 UTC</td>
+                            <td><a href="#hub-bolsa-xetra">Abrir</a></td>
+                        </tr>
+                        <tr>
+                            <td>Tóquio (TSE)</td>
+                            <td>Asia/Tokyo</td>
+                            <td>00:00 – 06:00 UTC</td>
+                            <td><a href="#hub-bolsa-tse">Abrir</a></td>
+                        </tr>
+                        <tr>
+                            <td>Singapura (SGX)</td>
+                            <td>Asia/Singapore</td>
+                            <td>01:00 – 09:00 UTC</td>
+                            <td><a href="#hub-bolsa-sgx">Abrir</a></td>
+                        </tr>
+                        <tr>
+                            <td>São Paulo (B3)</td>
+                            <td>America/Sao_Paulo</td>
+                            <td>13:00 – 20:00 UTC</td>
+                            <td><a href="#hub-bolsa-b3">Abrir</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
             <div class="tool-info">
-                <p><strong>Referência de funcionamento:</strong> As janelas exibidas consideram pregões regulares de segunda a sexta-feira em UTC, sem descontar feriados locais específicos de cada país.</p>
+                <p><strong>Referência e margem de erro:</strong> As janelas exibidas refletem pregões regulares de segunda a sexta-feira em UTC (deslocamento sazonal de verão/DST em cada país, feriados nacionais e leilões de abertura/fechamento não são descontados automaticamente).</p>
             </div>
         </div>
 
@@ -571,38 +669,38 @@
             <div class="tool-info" id="loanInfoBox"></div>
         </div>
 
-        <!-- 5. Hubs Globais SEO (apontando para /pt/cambio/ e /pt/bolsas/) -->
+        <!-- 5. Hubs Globais SEO (19 Hubs: 9 de Câmbio + 10 de Bolsas) -->
         <nav class="hubs-section" id="hubsSection" aria-label="Hubs Financeiros e de Câmbio Globais">
             <h3 id="hubsMainTitle">🌍 Hubs Globais Financeiros e de Câmbio</h3>
-            <p class="hubs-intro">Cada hub reúne contexto local de moeda, horários de mercado e leitura econômica por centro financeiro. Utilize os links abaixo para navegar entre praças específicas, moedas de referência e sessões de negociação que conectam economias regionais ao cenário global.</p>
+            <p class="hubs-intro">Cada hub reúne contexto local de moeda, horários de abertura e fechamento e leitura econômica por centro financeiro. Utilize os links abaixo para navegar entre praças específicas, moedas de referência e sessões de negociação que conectam economias regionais ao cenário global.</p>
             <div class="hubs-grid">
                 <div class="hub-group">
-                    <h4 id="hubsCurrencyTitle">💱 Hubs de Câmbio de Moedas</h4>
+                    <h4 id="hubsCurrencyTitle">💱 Hubs de Câmbio de Moedas (9)</h4>
                     <div class="hub-links">
-                        <a href="/pt/cambio/newyork.html">Câmbio USD - Nova York</a>
-                        <a href="/pt/cambio/london.html">Câmbio GBP - Londres</a>
-                        <a href="/pt/cambio/tokyo.html">Câmbio JPY - Tóquio</a>
-                        <a href="/pt/cambio/saopaulo.html">Câmbio BRL - São Paulo</a>
-                        <a href="/pt/cambio/frankfurt.html">Câmbio EUR - Frankfurt</a>
-                        <a href="/pt/cambio/hongkong.html">Câmbio HKD - Hong Kong</a>
-                        <a href="/pt/cambio/singapore.html">Câmbio SGD - Singapura</a>
-                        <a href="/pt/cambio/paris.html">Câmbio EUR - Paris</a>
-                        <a href="/pt/cambio/sydney.html">Câmbio AUD - Sydney</a>
+                        <a id="hub-fx-usd" href="/pt/cambio/newyork.html">Câmbio USD - Nova York</a>
+                        <a id="hub-fx-gbp" href="/pt/cambio/london.html">Câmbio GBP - Londres</a>
+                        <a id="hub-fx-jpy" href="/pt/cambio/tokyo.html">Câmbio JPY - Tóquio</a>
+                        <a id="hub-fx-brl" href="/pt/cambio/saopaulo.html">Câmbio BRL - São Paulo</a>
+                        <a id="hub-fx-eur-fra" href="/pt/cambio/frankfurt.html">Câmbio EUR - Frankfurt</a>
+                        <a id="hub-fx-hkd" href="/pt/cambio/hongkong.html">Câmbio HKD - Hong Kong</a>
+                        <a id="hub-fx-sgd" href="/pt/cambio/singapore.html">Câmbio SGD - Singapura</a>
+                        <a id="hub-fx-eur-par" href="/pt/cambio/paris.html">Câmbio EUR - Paris</a>
+                        <a id="hub-fx-aud" href="/pt/cambio/sydney.html">Câmbio AUD - Sydney</a>
                     </div>
                 </div>
                 <div class="hub-group">
-                    <h4 id="hubsStocksTitle">📈 Hubs de Bolsas de Valores</h4>
+                    <h4 id="hubsStocksTitle">📈 Hubs de Bolsas de Valores (10)</h4>
                     <div class="hub-links">
-                        <a href="/pt/bolsas/newyork.html">Bolsa NYSE - Nova York</a>
-                        <a href="/pt/bolsas/london.html">Bolsa LSE - Londres</a>
-                        <a href="/pt/bolsas/tokyo.html">Bolsa TSE - Tóquio</a>
-                        <a href="/pt/bolsas/saopaulo.html">Bolsa B3 - São Paulo</a>
-                        <a href="/pt/bolsas/frankfurt.html">Bolsa Xetra - Frankfurt</a>
-                        <a href="/pt/bolsas/hongkong.html">Bolsa HKEX - Hong Kong</a>
-                        <a href="/pt/bolsas/singapore.html">Bolsa SGX - Singapura</a>
-                        <a href="/pt/bolsas/paris.html">Bolsa Euronext - Paris</a>
-                        <a href="/pt/bolsas/sydney.html">Bolsa ASX - Sydney</a>
-                        <a href="/pt/bolsas/zurich.html">Bolsa SIX - Zurique</a>
+                        <a id="hub-bolsa-nyse" href="/pt/bolsas/newyork.html">Bolsa NYSE - Nova York</a>
+                        <a id="hub-bolsa-lse" href="/pt/bolsas/london.html">Bolsa LSE - Londres</a>
+                        <a id="hub-bolsa-tse" href="/pt/bolsas/tokyo.html">Bolsa TSE - Tóquio</a>
+                        <a id="hub-bolsa-b3" href="/pt/bolsas/saopaulo.html">Bolsa B3 - São Paulo</a>
+                        <a id="hub-bolsa-xetra" href="/pt/bolsas/frankfurt.html">Bolsa Xetra - Frankfurt</a>
+                        <a id="hub-bolsa-hkex" href="/pt/bolsas/hongkong.html">Bolsa HKEX - Hong Kong</a>
+                        <a id="hub-bolsa-sgx" href="/pt/bolsas/singapore.html">Bolsa SGX - Singapura</a>
+                        <a id="hub-bolsa-euronext" href="/pt/bolsas/paris.html">Bolsa Euronext - Paris</a>
+                        <a id="hub-bolsa-asx" href="/pt/bolsas/sydney.html">Bolsa ASX - Sydney</a>
+                        <a id="hub-bolsa-six" href="/pt/bolsas/zurich.html">Bolsa SIX - Zurique</a>
                     </div>
                 </div>
             </div>
@@ -628,16 +726,16 @@
             </article>
 
             <article class="guide-article" id="guide_bolsas">
-                <h2>📈 Guia Completo das Bolsas de Valores Globais e Sessões de Mercado</h2>
+                <h2>📈 Guia Completo das Bolsas de Valores Globais, Abertura e Fechamento</h2>
                 <p>Os mercados acionários operam em sequência ao longo da semana útil conforme os diferentes fusos horários. O encerramento ou a perda de ritmo em uma região frequentemente coincide com a abertura ou o ganho de liquidez em outra, transmitindo dados macroeconômicos, resultados corporativos e percepção de risco em escala global.</p>
                 <p>Compreender essa dinâmica ajuda a contextualizar oscilações intradiárias e a avaliar como notícias divulgadas em um continente podem repercutir horas depois em outras praças.</p>
-                <p>Além da abertura e do fechamento formais, a transição entre sessões costuma trazer mudanças de volume, ajustes de posições e reação a indicadores divulgados antes ou durante os pregões.</p>
+                <p>Além da abertura e do fechamento formais, leilões de entrada, pré-mercado e <em>after-hours</em> costumam trazer mudanças de volume, ajustes de posições e reação a indicadores divulgados antes ou durante os pregões.</p>
                 <h3>Principais Centros Financeiros Globais</h3>
                 <ul>
-                    <li><strong>Bolsa de Nova York (NYSE) e NASDAQ:</strong> Referência central do mercado acionário norte-americano, com elevada liquidez e ampla influência sobre ativos globais.</li>
-                    <li><strong>Bolsa de Londres (LSE):</strong> Praça relevante na transição entre os mercados asiáticos e norte-americanos, concentrando fluxos internacionais e pares de moedas.</li>
-                    <li><strong>Bolsa de Tóquio (TSE):</strong> Indicador relevante da atividade na Ásia, sensível a dados de exportação, política monetária do Japão e variações do iene.</li>
-                    <li><strong>B3 (Brasil, Bolsa, Balcão — São Paulo):</strong> Principal ambiente de negociação da América Latina, refletindo juros domésticos, fluxo de capital externo e desempenho de commodities.</li>
+                    <li><strong>Bolsa de Nova York (NYSE) e NASDAQ:</strong> Referência central do mercado acionário norte-americano (pregão regular típico 14:30–21:00 UTC), com elevada liquidez e ampla influência sobre ativos globais.</li>
+                    <li><strong>Bolsa de Londres (LSE):</strong> Praça relevante na transição entre os mercados asiáticos e norte-americanos (08:00–16:30 UTC), concentrando fluxos internacionais e pares de moedas.</li>
+                    <li><strong>Bolsa de Tóquio (TSE):</strong> Indicador relevante da atividade na Ásia (00:00–06:00 UTC), sensível a dados de exportação, política monetária do Japão e variações do iene.</li>
+                    <li><strong>B3 (Brasil, Bolsa, Balcão — São Paulo):</strong> Principal ambiente de negociação da América Latina (13:00–20:00 UTC), refletindo juros domésticos, fluxo de capital externo e desempenho de commodities.</li>
                 </ul>
                 <h3>Fatores Além da Variação Diária</h3>
                 <p>Oscilações de curto prazo devem ser analisadas junto a fundamentos mais amplos, como inflação, trajetória das taxas de juros, balanços financeiros das empresas e condições globais de liquidez.</p>
@@ -779,7 +877,7 @@
             🍪 <b>Aviso de Cookies:</b> Este portal utiliza cookies e análises para personalizar previsões meteorológicas, fusos horários e anúncios em conformidade com GDPR e LGPD. Veja nossa <a href="/pt/cookies.html">Política de Cookies</a> ou <a href="#cookieBanner" onclick="event.preventDefault(); reabrirBannerCookies()">Gerenciar Preferências</a>.
         </div>
         <p>&copy; 2026 Global Weather &amp; Markets. Todos os direitos reservados.</p>
-        <p class="footer-credits" id="footerCredits">Dados meteorológicos fornecidos pelo <a href="https://www.met.no/" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">Instituto Meteorológico da Noruega (MET Norway)</a> sob licença CC BY 4.0</p>
+        <p class="footer-credits" id="footerCredits">Dados meteorológicos fornecidos pelo <a href="https://www.met.no/" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">Instituto Meteorológico da Noruega (MET Norway)</a> sob licença CC BY 4.0</p>
     </footer>
 
     <!-- Banner de Cookies -->
@@ -798,6 +896,14 @@
         const userLang = navigator.language || navigator.userLanguage || 'pt-BR';
         const IDIOMA_PAGINA = 'pt';
         let idiomaUsuario = IDIOMA_PAGINA;
+
+        function escaparHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
 
         function alternarPainelMenu() {
             const panel = document.getElementById('menuExplainerPanel');
@@ -983,18 +1089,18 @@
                 normalizarTextoBusca(item.trecho).includes(qNorm)
             ).slice(0, 8);
 
-            let html = `<div class="scan-group-label">🔎 Varredura no site para "${query.replace(/</g, '&lt;')}"</div>`;
+            let html = `<div class="scan-group-label">🔎 Varredura no site para "${escaparHtml(query)}"</div>`;
 
             if (matches.length > 0) {
                 matches.forEach(m => {
                     const snippet = gerarTrechoDestaque(m.trecho, qNorm);
                     html += `
-                        <button type="button" class="scan-result-item" onclick="executarAcaoResultado('${m.tipo}', '${m.alvo || ''}', '${m.href || ''}')">
+                        <button type="button" class="scan-result-item" onclick="executarAcaoResultado('${m.tipo}', '${escaparHtml(m.alvo || '')}', '${escaparHtml(m.href || '')}')">
                             <span class="scan-item-title">
-                                <span>${m.titulo}</span>
-                                <span class="scan-item-tag">${m.categoria}</span>
+                                <span>${escaparHtml(m.titulo)}</span>
+                                <span class="scan-item-tag">${escaparHtml(m.categoria)}</span>
                             </span>
-                            <span class="scan-item-snippet">${snippet}</span>
+                            <span class="scan-item-snippet">${escaparHtml(snippet)}</span>
                         </button>
                     `;
                 });
@@ -1006,7 +1112,7 @@
                 <div class="scan-city-action">
                     <button type="button" class="scan-result-item" onclick="fecharPainelMenu(); document.getElementById('searchInput').value = ${JSON.stringify(query)}; buscarCidade()">
                         <span class="scan-item-title">
-                            <span>🌍 Buscar cidade ou país "${query.replace(/</g, '&lt;')}"</span>
+                            <span>🌍 Buscar cidade ou país "${escaparHtml(query)}"</span>
                             <span class="scan-item-tag">Clima</span>
                         </span>
                         <span class="scan-item-snippet">Consultar previsão meteorológica e fuso horário desta localização.</span>
@@ -1054,7 +1160,7 @@
                 reject: "Apenas Essenciais", accept: "Aceitar Todos",
                 loadingMarkets: "📈 Mercados Financeiros Globais ao Vivo",
                 feelsLike: "Sensação térmica",
-                credits: "Dados meteorológicos fornecidos pelo <a href=\"https://www.met.no/\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit; text-decoration:underline;\">Instituto Meteorológico da Noruega (MET Norway)</a> sob licença CC BY 4.0",
+                credits: "Dados meteorológicos fornecidos pelo <a href=\"https://www.met.no/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:inherit; text-decoration:underline;\">Instituto Meteorológico da Noruega (MET Norway)</a> sob licença CC BY 4.0",
                 hourlyTitle: "Previsão Hora a Hora",
                 dailyTitle: "Próximos Dias",
                 titleConv: "💱 Conversor de Moedas Instantâneo",
@@ -1105,8 +1211,8 @@
                     <p><strong>Observação:</strong> Estimativa ilustrativa; propostas formais podem incluir tarifas, seguros, IOF ou outros encargos.</p>
                 `,
                 hubsMainTitle: "🌍 Hubs Globais Financeiros e de Câmbio",
-                hubsCurrencyTitle: "💱 Hubs de Câmbio de Moedas",
-                hubsStocksTitle: "📈 Hubs de Bolsas de Valores",
+                hubsCurrencyTitle: "💱 Hubs de Câmbio de Moedas (9)",
+                hubsStocksTitle: "📈 Hubs de Bolsas de Valores (10)",
                 locatingText: "📍 Localizando GPS...",
                 gpsDenied: "Permita o acesso à localização nas configurações do navegador ou busque sua cidade manualmente."
             }
@@ -1188,6 +1294,7 @@
             converterMoedas();
             calcularJurosCompostos();
             calcularFinanciamento();
+            renderizarTicker19Hubs();
         }
 
         function definirIdiomaManual(novoIdioma) {
@@ -1269,30 +1376,113 @@
             }
         }
 
-        function atualizarRadarBolsas() {
+        function obterStatusSessoesUTC() {
             const now = new Date();
             const utcHour = now.getUTCHours() + now.getUTCMinutes() / 60;
             const day = now.getUTCDay();
             const isWeekday = day >= 1 && day <= 5;
+            return {
+                nyse: isWeekday && utcHour >= 14.5 && utcHour < 21,
+                lse: isWeekday && utcHour >= 8 && utcHour < 16.5,
+                xetra: isWeekday && utcHour >= 8 && utcHour < 16.5,
+                tse: isWeekday && utcHour >= 0 && utcHour < 6,
+                b3: isWeekday && utcHour >= 13 && utcHour < 20,
+                sgx: isWeekday && utcHour >= 1 && utcHour < 9,
+                hkex: isWeekday && utcHour >= 1.5 && utcHour < 8,
+                euronext: isWeekday && utcHour >= 8 && utcHour < 16.5,
+                asx: isWeekday && utcHour >= 0 && utcHour < 6,
+                six: isWeekday && utcHour >= 8 && utcHour < 16.5
+            };
+        }
 
-            const nyseOpen = isWeekday && utcHour >= 14.5 && utcHour < 21;
-            const lseOpen = isWeekday && utcHour >= 8 && utcHour < 16.5;
-            const tseOpen = isWeekday && utcHour >= 0 && utcHour < 6;
-            const b3Open = isWeekday && utcHour >= 13 && utcHour < 20;
-
+        function atualizarRadarBolsas() {
+            const st = obterStatusSessoesUTC();
             const renderBadge = (isOpen) => isOpen
                 ? `<span class="badge-open">🟢 Aberta</span>`
                 : `<span class="badge-closed">🔴 Fechada</span>`;
 
-            document.getElementById('statusNYSE').innerHTML = renderBadge(nyseOpen);
-            document.getElementById('statusLSE').innerHTML = renderBadge(lseOpen);
-            document.getElementById('statusTSE').innerHTML = renderBadge(tseOpen);
-            document.getElementById('statusB3').innerHTML = renderBadge(b3Open);
+            document.getElementById('statusNYSE').innerHTML = renderBadge(st.nyse);
+            document.getElementById('statusLSE').innerHTML = renderBadge(st.lse);
+            document.getElementById('statusTSE').innerHTML = renderBadge(st.tse);
+            document.getElementById('statusB3').innerHTML = renderBadge(st.b3);
         }
         setInterval(atualizarRadarBolsas, 30000);
 
         // Taxas de referência (1 USD em outras moedas) com fallback sem erro de CORS
-        let rateTable = { USD: 1, BRL: 5.5, EUR: 0.92, JPY: 155 };
+        let rateTable = { USD: 1, BRL: 5.5, EUR: 0.92, JPY: 155, GBP: 0.79, HKD: 7.78, SGD: 1.34, AUD: 1.53 };
+        let hubsTickerPausado = false;
+
+        function alternarPausaHubsTicker() {
+            const wrap = document.getElementById('hubsTickerWrap');
+            const btn = document.getElementById('btnToggleHubsTicker');
+            if (!wrap || !btn) return;
+            hubsTickerPausado = !hubsTickerPausado;
+            wrap.classList.toggle('is-paused', hubsTickerPausado);
+            btn.setAttribute('aria-pressed', String(hubsTickerPausado));
+            btn.textContent = hubsTickerPausado ? 'Retomar' : 'Pausar';
+        }
+
+        function montarDados19Hubs() {
+            const st = obterStatusSessoesUTC();
+            const brlPerUsd = rateTable.BRL || 5.5;
+            const eurPerUsd = rateTable.EUR || 0.92;
+            const jpyPerUsd = rateTable.JPY || 155;
+            const gbpPerUsd = rateTable.GBP || 0.79;
+            const hkdPerUsd = rateTable.HKD || 7.78;
+            const sgdPerUsd = rateTable.SGD || 1.34;
+            const audPerUsd = rateTable.AUD || 1.53;
+
+            const fmt = (n, d = 2) => Number(n).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+            return [
+                // 9 Hubs de Câmbio
+                { label: 'FX USD/NY', value: `R$ ${fmt(brlPerUsd, 2)}`, open: true, href: '#hub-fx-usd' },
+                { label: 'FX GBP/LON', value: `1 USD = ${fmt(gbpPerUsd, 3)} GBP`, open: true, href: '#hub-fx-gbp' },
+                { label: 'FX JPY/TYO', value: `¥${fmt(jpyPerUsd, 2)}`, open: true, href: '#hub-fx-jpy' },
+                { label: 'FX BRL/SAO', value: `1 USD = R$${fmt(brlPerUsd, 2)}`, open: true, href: '#hub-fx-brl' },
+                { label: 'FX EUR/FRA', value: `1 USD = €${fmt(eurPerUsd, 3)}`, open: true, href: '#hub-fx-eur-fra' },
+                { label: 'FX HKD/HKG', value: `${fmt(hkdPerUsd, 2)} HKD`, open: true, href: '#hub-fx-hkd' },
+                { label: 'FX SGD/SIN', value: `${fmt(sgdPerUsd, 3)} SGD`, open: true, href: '#hub-fx-sgd' },
+                { label: 'FX EUR/PAR', value: `EUR/USD ${fmt(1 / eurPerUsd, 4)}`, open: true, href: '#hub-fx-eur-par' },
+                { label: 'FX AUD/SYD', value: `${fmt(audPerUsd, 3)} AUD`, open: true, href: '#hub-fx-aud' },
+                // 10 Hubs de Bolsas
+                { label: 'NYSE NY', value: st.nyse ? 'Aberta' : 'Fechada', open: st.nyse, href: '#hub-bolsa-nyse' },
+                { label: 'LSE LON', value: st.lse ? 'Aberta' : 'Fechada', open: st.lse, href: '#hub-bolsa-lse' },
+                { label: 'TSE TYO', value: st.tse ? 'Aberta' : 'Fechada', open: st.tse, href: '#hub-bolsa-tse' },
+                { label: 'B3 SAO', value: st.b3 ? 'Aberta' : 'Fechada', open: st.b3, href: '#hub-bolsa-b3' },
+                { label: 'Xetra FRA', value: st.xetra ? 'Aberta' : 'Fechada', open: st.xetra, href: '#hub-bolsa-xetra' },
+                { label: 'HKEX HKG', value: st.hkex ? 'Aberta' : 'Fechada', open: st.hkex, href: '#hub-bolsa-hkex' },
+                { label: 'SGX SIN', value: st.sgx ? 'Aberta' : 'Fechada', open: st.sgx, href: '#hub-bolsa-sgx' },
+                { label: 'Euronext PAR', value: st.euronext ? 'Aberta' : 'Fechada', open: st.euronext, href: '#hub-bolsa-euronext' },
+                { label: 'ASX SYD', value: st.asx ? 'Aberta' : 'Fechada', open: st.asx, href: '#hub-bolsa-asx' },
+                { label: 'SIX ZRH', value: st.six ? 'Aberta' : 'Fechada', open: st.six, href: '#hub-bolsa-six' }
+            ];
+        }
+
+        function renderizarTicker19Hubs() {
+            const track = document.getElementById('hubsTickerTrack');
+            if (!track) return;
+            const hubs = montarDados19Hubs();
+            const construirBloco = (passada) => hubs.map((h, i) => `
+                <a class="hub-ticker-chip" href="${h.href}" aria-label="${escaparHtml(h.label)}: ${escaparHtml(h.value)} (${h.open ? 'Aberta' : 'Fechada'})" ${passada > 0 ? 'aria-hidden="true" tabindex="-1"' : ''}>
+                    <span class="hub-chip-dot ${h.open ? 'open' : 'closed'}"></span>
+                    <span>${escaparHtml(h.label)}</span>
+                    <span class="hub-chip-val">${escaparHtml(h.value)}</span>
+                </a>
+            `).join('');
+
+            track.innerHTML = construirBloco(0) + construirBloco(1);
+
+            const upd = document.getElementById('hubsTickerUpdated');
+            if (upd) {
+                upd.textContent = new Date().toLocaleTimeString(t.locale || 'pt-BR', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                });
+            }
+        }
+        setInterval(renderizarTicker19Hubs, 30000);
 
         function converterMoedas() {
             const val = parseFloat(document.getElementById('convInput').value) || 0;
@@ -1385,14 +1575,19 @@
             `;
         }
 
-        function aplicarTaxasNoTicker(brl, eur, jpy) {
+        function aplicarTaxasNoTicker(brl, eur, jpy, gbp, hkd, sgd, aud) {
             rateTable = {
                 USD: 1,
                 BRL: brl > 0 ? brl : rateTable.BRL,
                 EUR: eur > 0 ? eur : rateTable.EUR,
-                JPY: jpy > 0 ? jpy : rateTable.JPY
+                JPY: jpy > 0 ? jpy : rateTable.JPY,
+                GBP: gbp > 0 ? gbp : rateTable.GBP,
+                HKD: hkd > 0 ? hkd : rateTable.HKD,
+                SGD: sgd > 0 ? sgd : rateTable.SGD,
+                AUD: aud > 0 ? aud : rateTable.AUD
             };
             converterMoedas();
+            renderizarTicker19Hubs();
 
             const ticker = document.getElementById('marketTicker');
             if (ticker) {
@@ -1410,18 +1605,26 @@
                 const resAlt = await fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' });
                 if (!resAlt.ok) throw new Error('ER-API HTTP ' + resAlt.status);
                 const dataAlt = await resAlt.json();
-                const brlAlt = Number(dataAlt?.rates?.BRL);
-                const eurAlt = Number(dataAlt?.rates?.EUR);
-                const jpyAlt = Number(dataAlt?.rates?.JPY);
+                const rates = dataAlt?.rates || {};
+                const brlAlt = Number(rates.BRL);
+                const eurAlt = Number(rates.EUR);
+                const jpyAlt = Number(rates.JPY);
+                const gbpAlt = Number(rates.GBP);
+                const hkdAlt = Number(rates.HKD);
+                const sgdAlt = Number(rates.SGD);
+                const audAlt = Number(rates.AUD);
                 if (brlAlt > 0 && eurAlt > 0) {
-                    aplicarTaxasNoTicker(brlAlt, eurAlt, jpyAlt);
+                    aplicarTaxasNoTicker(brlAlt, eurAlt, jpyAlt, gbpAlt, hkdAlt, sgdAlt, audAlt);
                     return;
                 }
             } catch (e) {
                 // Mantém valores de referência silenciosamente
             }
 
-            aplicarTaxasNoTicker(rateTable.BRL, rateTable.EUR, rateTable.JPY);
+            aplicarTaxasNoTicker(
+                rateTable.BRL, rateTable.EUR, rateTable.JPY,
+                rateTable.GBP, rateTable.HKD, rateTable.SGD, rateTable.AUD
+            );
         }
         carregarMercados();
         setInterval(carregarMercados, 300000);
