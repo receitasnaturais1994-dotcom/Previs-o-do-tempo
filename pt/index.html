@@ -113,8 +113,8 @@
         .hub-chip-dot.open { background: #51cf66; box-shadow: 0 0 6px rgba(81, 207, 102, 0.7); }
         .hub-chip-dot.closed { background: #ff6b6b; }
         .hub-chip-val { color: #ffd43b; font-weight: 700; }
-        .hubs-ticker-meta { margin-top: 8px; font-size: 11.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.76); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
-        .hubs-ticker-meta a { color: #74c0fc; text-decoration: underline; }
+        .hubs-ticker-meta { margin-top: 8px; font-size: 11.5px; line-height: 1.55; color: rgba(255, 255, 255, 0.78); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+        .hubs-ticker-meta a, .credit-link { color: #74c0fc; text-decoration: underline; }
         @keyframes gmHubsMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
         @media (prefers-reduced-motion: reduce) {
             .hubs-ticker-track { animation: none; flex-wrap: wrap; width: auto; }
@@ -234,7 +234,7 @@
         .guide-highlight { background: rgba(77, 171, 247, 0.12); border-left: 3px solid #4dabf7; padding: 13px 16px; border-radius: 0 12px 12px 0; margin: 16px 0; font-size: 13.5px; color: #e7f5ff; line-height: 1.65; }
 
         /* Rodapé Profissional */
-        footer { padding: 22px 20px; text-align: center; font-size: 12px; color: rgba(255, 255, 255, 0.7); border-top: 1px solid rgba(255, 255, 255, 0.12); margin-top: 20px; width: 100%; max-width: 480px; }
+        footer { padding: 22px 20px; text-align: center; font-size: 12px; color: rgba(255, 255, 255, 0.72); border-top: 1px solid rgba(255, 255, 255, 0.12); margin-top: 20px; width: 100%; max-width: 480px; }
         footer .footer-links { display: flex; justify-content: center; align-items: center; gap: 15px; margin-bottom: 12px; flex-wrap: wrap; }
         footer .footer-links a { color: rgba(255, 255, 255, 0.9); text-decoration: none; cursor: pointer; font-weight: 500; }
         footer .footer-links a:hover { text-decoration: underline; color: #74c0fc; }
@@ -244,7 +244,7 @@
 
         .footer-cookie-notice { background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; font-size: 11.5px; color: rgba(255, 255, 255, 0.78); line-height: 1.5; }
         .footer-cookie-notice a { color: #74c0fc; text-decoration: underline; cursor: pointer; font-weight: 600; }
-        .footer-credits { font-size: 11px; color: rgba(255, 255, 255, 0.45); margin-top: 6px; }
+        .footer-credits { font-size: 11.5px; color: rgba(255, 255, 255, 0.65); margin-top: 8px; line-height: 1.65; }
 
         /* Banner de Cookies */
         #cookieBanner { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); width: calc(100% - 30px); max-width: 1080px; background: rgba(15, 23, 42, 0.98); backdrop-filter: blur(14px); color: #fff; padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; z-index: 9999; border-radius: 20px; border: 1px solid rgba(116, 192, 252, 0.35); box-shadow: 0 15px 40px rgba(0,0,0,0.75); }
@@ -316,7 +316,6 @@
             </div>
 
             <div class="menu-explainer-grid" id="menuCardsGrid">
-                <!-- 1 -->
                 <div class="menu-exp-card">
                     <div>
                         <strong>1. Clima e Horário Local</strong>
@@ -327,7 +326,6 @@
                         <a href="#cardDailySection" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu()">Próximos dias</a>
                     </div>
                 </div>
-                <!-- 2 -->
                 <div class="menu-exp-card">
                     <div>
                         <strong>2. Câmbio e Bolsas Globais</strong>
@@ -338,7 +336,6 @@
                         <a href="#cardRadarSection" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu()">Radar de bolsas</a>
                     </div>
                 </div>
-                <!-- 3 -->
                 <div class="menu-exp-card">
                     <div>
                         <strong>3. Calculadoras Financeiras</strong>
@@ -349,7 +346,6 @@
                         <a href="#cardLoanSection" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu()">Financiamento</a>
                     </div>
                 </div>
-                <!-- 4 -->
                 <div class="menu-exp-card">
                     <div>
                         <strong>4. Favoritos e Localização GPS</strong>
@@ -360,7 +356,6 @@
                         <button type="button" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu(); salvarCidadeAtual()">Salvar atual</button>
                     </div>
                 </div>
-                <!-- 5 -->
                 <div class="menu-exp-card">
                     <div>
                         <strong>5. Hubs de Câmbio e Bolsas</strong>
@@ -371,7 +366,6 @@
                         <a href="#hubsSection" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu()">Hubs de bolsas</a>
                     </div>
                 </div>
-                <!-- 6 -->
                 <div class="menu-exp-card">
                     <div>
                         <strong>6. Artigo: Juros Compostos e Capitalização</strong>
@@ -381,7 +375,6 @@
                         <a href="#guide_compostos" class="menu-choice-btn" onclick="fecharPainelMenu()">Ler artigo</a>
                     </div>
                 </div>
-                <!-- 7 -->
                 <div class="menu-exp-card">
                     <div>
                         <strong>7. Artigo: Sistemas Price e SAC</strong>
@@ -391,7 +384,6 @@
                         <a href="#guide_amortizacao" class="menu-choice-btn" onclick="fecharPainelMenu()">Ler artigo</a>
                     </div>
                 </div>
-                <!-- 8 -->
                 <div class="menu-exp-card">
                     <div>
                         <strong>8. Artigo: Fusos Horários e UTC</strong>
@@ -401,7 +393,6 @@
                         <a href="#guide_fusos" class="menu-choice-btn" onclick="fecharPainelMenu()">Ler artigo</a>
                     </div>
                 </div>
-                <!-- 9 -->
                 <div class="menu-exp-card">
                     <div>
                         <strong>9. Artigo: Orçamento, Liquidez e Risco</strong>
@@ -411,7 +402,6 @@
                         <a href="#guide_liquidez" class="menu-choice-btn" onclick="fecharPainelMenu()">Ler artigo</a>
                     </div>
                 </div>
-                <!-- 10 -->
                 <div class="menu-exp-card">
                     <div>
                         <strong>10. Artigo: Inflação e Poder de Compra</strong>
@@ -432,7 +422,7 @@
         </div>
     </nav>
 
-    <!-- Ticker Contínuo das 19 Hubs (Abre direto a página da hub + Pausar/Retomar + Observação em Português) -->
+    <!-- Ticker Contínuo das 19 Hubs (Abre direto a página da hub + Pausar/Retomar + Créditos em Português) -->
     <section class="hubs-ticker-wrap" id="hubsTickerWrap" aria-label="Faixa contínua das 19 hubs financeiras">
         <div class="hubs-ticker-bar">
             <button type="button" class="hubs-ticker-btn" id="btnToggleHubsTicker" aria-pressed="false" onclick="alternarPausaHubsTicker()">Pausar</button>
@@ -442,7 +432,7 @@
         </div>
         <div class="hubs-ticker-meta">
             <span>
-                <strong>Observação e margem de erro:</strong> Taxas de câmbio de referência fornecidas por <code>open.er-api.com</code> (atualização periódica em cache de ~5 min, sem tarifas bancárias, diferença cambial ou impostos); horários de abertura e fechamento calculados em UTC (margem de até 15 min, sem feriados nacionais, horário de verão local ou pregões reduzidos). Atualizado às <b id="hubsTickerUpdated">--:--:--</b>. Conteúdo informativo; não constitui recomendação de investimento.
+                <strong>Observação e margem de erro:</strong> Taxas de câmbio de referência fornecidas por <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" class="credit-link">ExchangeRate-API</a> (atualização periódica em cache de ~5 min, sem tarifas bancárias, diferença cambial ou impostos); horários de abertura e fechamento calculados em UTC (margem de até 15 min, sem feriados nacionais, horário de verão local ou pregões reduzidos). Atualizado às <b id="hubsTickerUpdated">--:--:--</b>. Conteúdo informativo; não constitui recomendação de investimento.
             </span>
             <a href="#guide_bolsas">Ver horários de abertura e fechamento</a>
         </div>
@@ -695,7 +685,7 @@
             </div>
         </nav>
 
-        <!-- 6. Guias Completos & Inteligência Editorial (10 Artigos Renderizados no HTML) -->
+        <!-- 6. Guias Completos & Inteligência Editorial (11 Artigos Renderizados no HTML) -->
         <main class="guides-wrapper" id="guidesWrapper">
             <article class="guide-article" id="guide_uso">
                 <h2>🧭 Como Usar o Global Metis no Dia a Dia</h2>
@@ -782,7 +772,6 @@
                 </div>
             </article>
 
-            <!-- Artigo 6 -->
             <article class="guide-article" id="guide_compostos">
                 <h2>📊 Juros Compostos na Prática: Tempo, Constância e Taxa Efetiva</h2>
                 <p>Os juros compostos incidem não apenas sobre o capital inicial, mas também sobre os juros acumulados em cada período anterior. Em horizontes curtos, a diferença em relação aos juros simples costuma parecer modesta; com o passar dos anos, a curva ganha inclinação mais acentuada.</p>
@@ -798,7 +787,6 @@
                 </div>
             </article>
 
-            <!-- Artigo 7 -->
             <article class="guide-article" id="guide_amortizacao">
                 <h2>🏦 Sistemas de Amortização Price e SAC: Como Avaliar Parcelas e Juros</h2>
                 <p>Ao contratar um financiamento ou empréstimo parcelado, cada prestação combina duas partes: a amortização (redução do saldo devedor principal) e os juros (custo do dinheiro no período sobre o saldo restante).</p>
@@ -812,7 +800,6 @@
                 <p>Antes de fechar qualquer operação de crédito, vale comparar simulações lado a lado e verificar condições adicionais como tarifas administrativas, seguros e tributos incidentes.</p>
             </article>
 
-            <!-- Artigo 8 -->
             <article class="guide-article" id="guide_fusos">
                 <h2>🕒 Fusos Horários, Horário UTC e Coordenação Global</h2>
                 <p>O Tempo Universal Coordenado (UTC) serve como referência neutra para sincronizar horários em diferentes regiões do planeta, evitando confusões causadas por deslocamentos regionais ou mudanças sazonais em determinados países.</p>
@@ -825,7 +812,6 @@
                 </ul>
             </article>
 
-            <!-- Artigo 9 -->
             <article class="guide-article" id="guide_liquidez">
                 <h2>🛡️ Orçamento, Liquidez e Gestão de Risco no Planejamento</h2>
                 <p>A liquidez representa a facilidade e a rapidez com que um recurso pode ser utilizado para honrar compromissos sem perda relevante de valor ou necessidade de recorrer a crédito caro.</p>
@@ -838,7 +824,6 @@
                 </ul>
             </article>
 
-            <!-- Artigo 10 -->
             <article class="guide-article" id="guide_inflacao">
                 <h2>📉 Inflação, Poder de Compra e Leitura de Indicadores Econômicos</h2>
                 <p>A inflação mede a variação geral dos preços de bens e serviços ao longo do tempo. Quando o nível de preços sobe, uma mesma quantia nominal compra menos itens do que comprava anteriormente, reduzindo o poder de compra.</p>
@@ -848,6 +833,17 @@
                     <li><strong>Cesta de consumo individual:</strong> O impacto da inflação varia conforme o peso de itens como moradia, alimentação, energia e transporte no orçamento de cada pessoa ou família.</li>
                     <li><strong>Juros e expectativas:</strong> Bancos centrais ajustam taxas básicas em resposta às pressões inflacionárias e ao ritmo da atividade econômica, influenciando crédito e câmbio.</li>
                     <li><strong>Comparação internacional:</strong> Diferenças de inflação e de juros entre países ajudam a explicar parte da trajetória das taxas de câmbio ao longo do tempo.</li>
+                </ul>
+            </article>
+
+            <article class="guide-article" id="guide_metodologia">
+                <h2>🔎 Metodologia, Fontes e Perguntas Frequentes</h2>
+                <p>Para manter transparência editorial e técnica, todas as camadas do Global Metis seguem critérios claros de atualização, cache e delimitação de escopo informativo.</p>
+                <h3>Perguntas Frequentes</h3>
+                <ul>
+                    <li><strong>As taxas de câmbio servem para fechar contratos?</strong> Não. Elas são taxas de referência fornecidas por <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" class="credit-link">ExchangeRate-API</a> com cache periódico; operações reais envolvem tarifas, impostos e spread bancário.</li>
+                    <li><strong>Por que o horário das bolsas pode diferir em 1 hora?</strong> Mudanças de horário de verão não ocorrem na mesma data em todos os países, o que desloca temporariamente a janela local em relação ao UTC.</li>
+                    <li><strong>De onde vêm as previsões meteorológicas?</strong> Dos modelos públicos do <a href="https://www.met.no/" target="_blank" rel="noopener noreferrer" class="credit-link">Instituto Meteorológico da Noruega (MET Norway)</a>, com leitura horária e diária por coordenadas.</li>
                 </ul>
             </article>
         </main>
@@ -866,7 +862,7 @@
             🍪 <b>Aviso de Cookies:</b> Este portal utiliza cookies e análises para personalizar previsões meteorológicas, fusos horários e anúncios em conformidade com GDPR e LGPD. Veja nossa <a href="/pt/cookies.html">Política de Cookies</a> ou <a href="#cookieBanner" onclick="event.preventDefault(); reabrirBannerCookies()">Gerenciar Preferências</a>.
         </div>
         <p>&copy; 2026 Global Weather &amp; Markets. Todos os direitos reservados.</p>
-        <p class="footer-credits" id="footerCredits">Dados meteorológicos fornecidos pelo <a href="https://www.met.no/" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">Instituto Meteorológico da Noruega (MET Norway)</a> sob licença CC BY 4.0</p>
+        <p class="footer-credits" id="footerCredits">Dados meteorológicos fornecidos pelo <a href="https://www.met.no/" target="_blank" rel="noopener noreferrer" class="credit-link">Instituto Meteorológico da Noruega (MET Norway)</a> sob licença CC BY 4.0 · Taxas de câmbio de referência fornecidas por <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" class="credit-link">ExchangeRate-API</a></p>
     </footer>
 
     <!-- Banner de Cookies -->
@@ -1148,14 +1144,14 @@
                 footerCookieHtml: "🍪 <b>Aviso de Cookies:</b> Este portal utiliza cookies para personalizar previsões e anúncios em conformidade com GDPR e LGPD. Veja nossa <a href=\"/pt/cookies.html\">Política de Cookies</a> ou <a href=\"#cookieBanner\" onclick=\"event.preventDefault(); reabrirBannerCookies()\">Gerenciar Preferências</a>.",
                 reject: "Apenas Essenciais", accept: "Aceitar Todos",
                 feelsLike: "Sensação térmica",
-                credits: "Dados meteorológicos fornecidos pelo <a href=\"https://www.met.no/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:inherit; text-decoration:underline;\">Instituto Meteorológico da Noruega (MET Norway)</a> sob licença CC BY 4.0",
+                credits: "Dados meteorológicos fornecidos pelo <a href=\"https://www.met.no/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"credit-link\">Instituto Meteorológico da Noruega (MET Norway)</a> sob licença CC BY 4.0 · Taxas de câmbio de referência fornecidas por <a href=\"https://www.exchangerate-api.com\" target="_blank" rel=\"noopener noreferrer\" class=\"credit-link\">ExchangeRate-API</a>",
                 hourlyTitle: "Previsão Hora a Hora",
                 dailyTitle: "Próximos Dias",
                 titleConv: "💱 Conversor de Moedas Instantâneo",
                 convInfoHtml: `
                     <p><strong>Finalidade:</strong> Comparar valores entre moedas para viagens, compras internacionais e acompanhamento de taxas de referência.</p>
                     <p><strong>Como utilizar:</strong> Insira o montante, selecione a moeda base (USD, EUR ou BRL) e visualize os valores equivalentes em tempo real.</p>
-                    <p><strong>Observação:</strong> Cotações de referência periódicas; diferenças bancárias, tarifas e impostos podem alterar o valor final da operação.</p>
+                    <p><strong>Observação:</strong> Cotações de referência periódicas fornecidas por <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" class="credit-link">ExchangeRate-API</a>; diferenças bancárias, tarifas e impostos podem alterar o valor final da operação.</p>
                 `,
                 titleMarketsRadar: "🌐 Radar de Sessões das Bolsas Globais",
                 titleCompound: "📈 Calculadora de Juros Compostos",
@@ -1395,7 +1391,6 @@
         }
         setInterval(atualizarRadarBolsas, 30000);
 
-        // Taxas de referência (1 USD em outras moedas) com fallback sem erro de CORS
         let rateTable = { USD: 1, BRL: 5.5, EUR: 0.92, JPY: 155, GBP: 0.79, HKD: 7.78, SGD: 1.34, AUD: 1.53 };
         let hubsTickerPausado = false;
 
@@ -1422,7 +1417,6 @@
             const fmt = (n, d = 2) => Number(n).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
 
             return [
-                // 9 Hubs de Câmbio (abrem direto cada página de câmbio)
                 { label: 'FX USD/NY', value: `R$ ${fmt(brlPerUsd, 2)}`, open: true, href: '/pt/cambio/newyork.html' },
                 { label: 'FX GBP/LON', value: `1 USD = ${fmt(gbpPerUsd, 3)} GBP`, open: true, href: '/pt/cambio/london.html' },
                 { label: 'FX JPY/TYO', value: `¥${fmt(jpyPerUsd, 2)}`, open: true, href: '/pt/cambio/tokyo.html' },
@@ -1432,7 +1426,6 @@
                 { label: 'FX SGD/SIN', value: `${fmt(sgdPerUsd, 3)} SGD`, open: true, href: '/pt/cambio/singapore.html' },
                 { label: 'FX EUR/PAR', value: `EUR/USD ${fmt(1 / eurPerUsd, 4)}`, open: true, href: '/pt/cambio/paris.html' },
                 { label: 'FX AUD/SYD', value: `${fmt(audPerUsd, 3)} AUD`, open: true, href: '/pt/cambio/sydney.html' },
-                // 10 Hubs de Bolsas (abrem direto cada página de bolsa)
                 { label: 'NYSE NY', value: st.nyse ? 'Aberta' : 'Fechada', open: st.nyse, href: '/pt/bolsas/newyork.html' },
                 { label: 'LSE LON', value: st.lse ? 'Aberta' : 'Fechada', open: st.lse, href: '/pt/bolsas/london.html' },
                 { label: 'TSE TYO', value: st.tse ? 'Aberta' : 'Fechada', open: st.tse, href: '/pt/bolsas/tokyo.html' },
