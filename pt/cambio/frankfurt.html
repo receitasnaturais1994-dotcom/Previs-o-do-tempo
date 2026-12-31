@@ -54,7 +54,7 @@
 
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { background: linear-gradient(135deg, #0b192c, #1e3e62); color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px 20px 95px 20px; }
+        body { background: linear-gradient(135deg, #0b192c, #1e3e62); color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px 20px 135px 20px; }
         .container { width: 100%; max-width: 720px; background: rgba(11, 25, 44, 0.88); border-radius: 24px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); margin-top: 20px; text-align: center; }
         .header-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 14px; gap: 10px; flex-wrap: wrap; }
         .header-nav a { color: #74c0fc; text-decoration: none; font-weight: 600; }
@@ -76,9 +76,6 @@
         .panel-card h2 { font-size: 17px; color: #74c0fc; margin-bottom: 10px; font-weight: 600; }
         .panel-sub { font-size: 13px; color: rgba(255,255,255,0.75); margin-bottom: 14px; line-height: 1.5; }
 
-        .chart-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-        .chart-tab { background: rgba(0,0,0,0.28); color: #e7f5ff; border: 1px solid rgba(255,255,255,0.14); padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
-        .chart-tab.active { background: #4dabf7; color: #0b192c; border-color: #4dabf7; }
         .chart-wrap { background: rgba(6, 15, 29, 0.72); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 14px; }
         .chart-svg { width: 100%; height: 190px; display: block; }
         .chart-note { font-size: 11.5px; color: rgba(255,255,255,0.68); margin-top: 8px; line-height: 1.45; }
@@ -116,12 +113,10 @@
         footer .footer-links { display: flex; justify-content: center; align-items: center; gap: 15px; margin-bottom: 12px; flex-wrap: wrap; }
         footer .footer-links a { color: rgba(255, 255, 255, 0.92); text-decoration: none; cursor: pointer; font-weight: 500; }
         footer .footer-links a:hover { text-decoration: underline; color: #74c0fc; }
-        .footer-credit { background: rgba(77, 171, 247, 0.08); border: 1px solid rgba(116, 192, 252, 0.2); border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; font-size: 11.5px; color: rgba(255, 255, 255, 0.85); line-height: 1.5; }
-        .footer-credit a { color: #74c0fc; text-decoration: underline; font-weight: 600; }
         .footer-cookie-notice { background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; font-size: 11.5px; color: rgba(255, 255, 255, 0.78); line-height: 1.5; }
         .footer-cookie-notice a { color: #74c0fc; text-decoration: underline; cursor: pointer; font-weight: 600; }
 
-        #cookieBanner { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); width: calc(100% - 30px); max-width: 1080px; background: rgba(15, 23, 42, 0.98); color: #fff; padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; z-index: 9999; border-radius: 20px; border: 1px solid rgba(116, 192, 252, 0.35); box-shadow: 0 15px 40px rgba(0,0,0,0.75); }
+        #cookieBanner { position: fixed; bottom: 54px; left: 50%; transform: translateX(-50%); width: calc(100% - 30px); max-width: 1080px; background: rgba(15, 23, 42, 0.98); color: #fff; padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; z-index: 9999; border-radius: 20px; border: 1px solid rgba(116, 192, 252, 0.35); box-shadow: 0 15px 40px rgba(0,0,0,0.75); }
         .cookie-header-title { font-size: 15px; font-weight: 700; color: #74c0fc; display: flex; align-items: center; gap: 8px; }
         #cookieBanner p { font-size: 13px; color: rgba(255,255,255,0.88); line-height: 1.5; }
         #cookieBanner a { color: #74c0fc; text-decoration: underline; cursor: pointer; font-weight: 600; }
@@ -129,6 +124,9 @@
         #cookieBanner button { padding: 10px 18px; border-radius: 12px; font-size: 13px; font-weight: bold; cursor: pointer; border: none; }
         .btn-accept { background: #4dabf7; color: #0b192c; }
         .btn-reject { background: rgba(255,255,255,0.14); color: #fff; }
+
+        .below-cookie-credit { position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%); width: calc(100% - 30px); max-width: 1080px; background: rgba(11, 25, 44, 0.96); border: 1px solid rgba(116, 192, 252, 0.25); border-radius: 12px; padding: 8px 14px; font-size: 11.5px; color: rgba(255, 255, 255, 0.88); text-align: center; z-index: 9998; box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
+        .below-cookie-credit a { color: #74c0fc; text-decoration: underline; font-weight: 600; }
 
         @media (max-width: 560px) {
             .details-grid { grid-template-columns: 1fr; }
@@ -157,20 +155,13 @@
             <p style="color: rgba(255,255,255,0.7); padding: 20px;">Buscando cotações de referência...</p>
         </div>
 
-        <section class="panel-card" aria-label="Gráfico de referência EUR">
-            <h2>📊 Painel Gráfico de Referência (EUR)</h2>
+        <section class="panel-card" aria-label="Comparativo de pares EUR">
+            <h2>📊 Comparativo de Pares (EUR)</h2>
             <p class="panel-sub">
-                Compare os pares principais em relação a 1,00 EUR ou acompanhe as leituras salvas no cache do seu navegador (sem preenchimento fictício quando não há histórico).
+                Comparativo direto das taxas de referência em relação a 1,00 EUR.
             </p>
-            <div class="chart-tabs" role="tablist">
-                <button type="button" class="chart-tab active" data-mode="pairs">Comparativo de Pares</button>
-                <button type="button" class="chart-tab" data-mode="USD">Histórico Local EUR/USD</button>
-                <button type="button" class="chart-tab" data-mode="BRL">Histórico Local EUR/BRL</button>
-                <button type="button" class="chart-tab" data-mode="GBP">Histórico Local EUR/GBP</button>
-                <button type="button" class="chart-tab" data-mode="CHF">Histórico Local EUR/CHF</button>
-            </div>
             <div class="chart-wrap">
-                <svg id="fxChartSvg" class="chart-svg" viewBox="0 0 640 190" role="img" aria-label="Gráfico de referência do Euro"></svg>
+                <svg id="fxChartSvg" class="chart-svg" viewBox="0 0 640 190" role="img" aria-label="Comparativo de pares do Euro"></svg>
                 <div id="fxChartNote" class="chart-note">Aguardando dados da ExchangeRate-API...</div>
             </div>
         </section>
@@ -296,9 +287,6 @@
             <a href="https://globalmetis.com/pt/terms.html">Termos de Uso</a>
             <a href="https://globalmetis.com/pt/disclaimer.html">Aviso Legal</a>
         </div>
-        <div class="footer-credit">
-            💱 Dados cambiais de referência fornecidos por <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">ExchangeRate-API</a> (plano gratuito com cache local; sem garantia de execução ou cotação oficial).
-        </div>
         <div class="footer-cookie-notice">
             🍪 <b>Aviso de Cookies:</b> Este portal utiliza cookies para personalizar previsões e anúncios em conformidade com GDPR e LGPD. Veja nossa <a href="https://globalmetis.com/pt/cookies.html">Política de Cookies</a> ou <a href="https://globalmetis.com/pt/cookies.html#preferences" onclick="reabrirBannerCookies(); return false;">Gerenciar Preferências</a>.
         </div>
@@ -317,15 +305,17 @@
         </div>
     </div>
 
+    <!-- Crédito abaixo do Banner de Cookies -->
+    <div class="below-cookie-credit" role="note">
+        💱 Dados cambiais de referência fornecidos por <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">ExchangeRate-API</a> (plano gratuito com cache local; sem garantia de execução ou cotação oficial).
+    </div>
+
     <script>
         (function() {
             const FX_TTL_MS = 5 * 60 * 1000;
             const FX_CACHE_KEY = 'gm_fx_eur_cache_v1';
-            const FX_HISTORY_KEY = 'gm_fx_eur_history_v1';
-            const PAIRS = ['USD', 'GBP', 'BRL', 'CHF'];
 
             let latestRates = null;
-            let activeChartMode = 'pairs';
 
             function atualizarAnoCopyright() {
                 const el = document.getElementById('copyrightYear');
@@ -391,7 +381,7 @@
                 return typeof value === 'number' && Number.isFinite(value) && value > 0 ? value.toFixed(4) : '—';
             }
 
-            function formatTimestamp(ts) {
+            function formatDateTimeNow(ts) {
                 try {
                     return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'medium' }).format(new Date(ts));
                 } catch (e) {
@@ -413,26 +403,8 @@
                 const now = Date.now();
                 try {
                     localStorage.setItem(FX_CACHE_KEY, JSON.stringify({ rates, savedAt: now }));
-                    const histRaw = localStorage.getItem(FX_HISTORY_KEY);
-                    const hist = histRaw ? JSON.parse(histRaw) : [];
-                    const list = Array.isArray(hist) ? hist : [];
-                    const snapshot = { ts: now, USD: rates.USD, GBP: rates.GBP, BRL: rates.BRL, CHF: rates.CHF };
-                    const last = list[list.length - 1];
-                    if (!last || (now - last.ts) > 60000) {
-                        list.push(snapshot);
-                        if (list.length > 24) list.shift();
-                        localStorage.setItem(FX_HISTORY_KEY, JSON.stringify(list));
-                    }
                 } catch (e) {}
                 return now;
-            }
-
-            function lerHistorico() {
-                try {
-                    const raw = localStorage.getItem(FX_HISTORY_KEY);
-                    const list = raw ? JSON.parse(raw) : [];
-                    return Array.isArray(list) ? list : [];
-                } catch (e) { return []; }
             }
 
             function atualizarConversor() {
@@ -462,67 +434,38 @@
                 const note = document.getElementById('fxChartNote');
                 if (!svg || !note) return;
 
-                if (activeChartMode === 'pairs') {
-                    if (!latestRates) {
-                        svg.innerHTML = '';
-                        note.textContent = 'Sem taxas carregadas para montar o comparativo.';
-                        return;
-                    }
-                    const items = [
-                        { code: 'USD', val: Number(latestRates.USD) || 0, color: '#4dabf7' },
-                        { code: 'GBP', val: Number(latestRates.GBP) || 0, color: '#74c0fc' },
-                        { code: 'CHF', val: Number(latestRates.CHF) || 0, color: '#63e6be' },
-                        { code: 'BRL', val: Number(latestRates.BRL) || 0, color: '#51cf66' }
-                    ];
-                    const maxVal = Math.max(...items.map(i => i.val), 1);
-                    const bars = items.map((it, idx) => {
-                        const x = 65 + idx * 135;
-                        const h = Math.max(10, Math.round((it.val / maxVal) * 125));
-                        const y = 152 - h;
-                        return `
-                            <rect x="${x}" y="${y}" width="64" height="${h}" rx="8" fill="${it.color}" opacity="0.9"></rect>
-                            <text x="${x + 32}" y="${y - 8}" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">${it.val ? it.val.toFixed(2) : '—'}</text>
-                            <text x="${x + 32}" y="174" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="12">EUR/${it.code}</text>
-                        `;
-                    }).join('');
-                    svg.innerHTML = `
-                        <line x1="30" y1="152" x2="610" y2="152" stroke="rgba(255,255,255,0.2)" stroke-width="1"></line>
-                        ${bars}
-                    `;
-                    note.textContent = 'Comparativo de escala direta das taxas de referência por 1,00 EUR (ExchangeRate-API).';
+                if (!latestRates) {
+                    svg.innerHTML = '';
+                    note.textContent = 'Sem taxas carregadas para montar o comparativo.';
                     return;
                 }
 
-                const pair = activeChartMode;
-                const hist = lerHistorico().filter(p => Number.isFinite(Number(p[pair])));
-                if (hist.length < 2) {
-                    svg.innerHTML = `
-                        <text x="320" y="98" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="13">
-                            Ainda há menos de 2 leituras salvas no cache para EUR/${pair}.
-                        </text>
+                const items = [
+                    { code: 'USD', val: Number(latestRates.USD) || 0, color: '#4dabf7' },
+                    { code: 'GBP', val: Number(latestRates.GBP) || 0, color: '#74c0fc' },
+                    { code: 'CHF', val: Number(latestRates.CHF) || 0, color: '#63e6be' },
+                    { code: 'BRL', val: Number(latestRates.BRL) || 0, color: '#51cf66' }
+                ];
+                const maxVal = Math.max(...items.map(i => i.val), 1);
+                const bars = items.map((it, idx) => {
+                    const x = 65 + idx * 135;
+                    const h = Math.max(10, Math.round((it.val / maxVal) * 125));
+                    const y = 152 - h;
+                    return `
+                        <rect x="${x}" y="${y}" width="64" height="${h}" rx="8" fill="${it.color}" opacity="0.9"></rect>
+                        <text x="${x + 32}" y="${y - 8}" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">${it.val ? it.val.toFixed(2) : '—'}</text>
+                        <text x="${x + 32}" y="174" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="12">EUR/${it.code}</text>
                     `;
-                    note.textContent = `O histórico local de EUR/${pair} é construído automaticamente a cada atualização real (sem dados inventados).`;
-                    return;
-                }
-
-                const vals = hist.map(p => Number(p[pair]));
-                const minV = Math.min(...vals);
-                const maxV = Math.max(...vals);
-                const span = maxV - minV || 1;
-                const pts = vals.map((v, i) => {
-                    const x = 40 + (i / (vals.length - 1)) * 560;
-                    const y = 150 - ((v - minV) / span) * 115;
-                    return `${x.toFixed(1)},${y.toFixed(1)}`;
-                });
+                }).join('');
 
                 svg.innerHTML = `
-                    <line x1="35" y1="150" x2="605" y2="150" stroke="rgba(255,255,255,0.2)" stroke-width="1"></line>
-                    <polyline fill="none" stroke="#51cf66" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${pts.join(' ')}"></polyline>
+                    <line x1="30" y1="152" x2="610" y2="152" stroke="rgba(255,255,255,0.2)" stroke-width="1"></line>
+                    ${bars}
                 `;
-                note.textContent = `EUR/${pair} no cache local (${hist.length} leituras): mín. ${minV.toFixed(4)} · máx. ${maxV.toFixed(4)}.`;
+                note.textContent = 'Comparativo de escala direta das taxas de referência por 1,00 EUR (ExchangeRate-API).';
             }
 
-            function renderRates(rates, ts, labelEstado) {
+            function renderRates(rates, displayTs, labelEstado) {
                 const box = document.getElementById('exchange-box');
                 if (!box) return;
                 latestRates = rates;
@@ -531,7 +474,7 @@
                     <div class="rate-display">Base: 1,00 EUR</div>
                     <div class="condition">Taxas de Referência Cambial (Modo Gratuito)</div>
                     <div class="meta-stamp">
-                        ${labelEstado}: <strong>${formatTimestamp(ts)}</strong> · Fonte:
+                        ${labelEstado}: <strong>${formatDateTimeNow(displayTs)}</strong> · Fonte:
                         <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">ExchangeRate-API</a>
                     </div>
                     <div class="details-grid">
@@ -551,7 +494,7 @@
                 const now = Date.now();
 
                 if (cached && cached.rates) {
-                    renderRates(cached.rates, cached.savedAt, 'Cache local');
+                    renderRates(cached.rates, now, 'Cache local');
                     if (now - cached.savedAt < FX_TTL_MS) return;
                 }
 
@@ -564,7 +507,7 @@
                     renderRates(data.rates, savedAt, 'Atualizado');
                 } catch (e) {
                     if (cached && cached.rates) {
-                        renderRates(cached.rates, cached.savedAt, 'Último cache (sem rede)');
+                        renderRates(cached.rates, now, 'Último cache (sem rede)');
                     } else if (box) {
                         box.innerHTML = `
                             <p style="color: #ff8787; padding: 14px;">
@@ -576,20 +519,10 @@
                 }
             }
 
-            document.querySelectorAll('.chart-tab').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    document.querySelectorAll('.chart-tab').forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    activeChartMode = btn.dataset.mode || 'pairs';
-                    renderChart();
-                });
-            });
-
             document.getElementById('eurAmountInput')?.addEventListener('input', atualizarConversor);
             document.getElementById('targetCurrencySelect')?.addEventListener('change', atualizarConversor);
 
             fetchRates();
-            setInterval(fetchRates, FX_TTL_MS);
         })();
     </script>
 </body>
