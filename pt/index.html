@@ -227,16 +227,16 @@
         .hub-links a:hover { background: #4dabf7; color: #0b192c; font-weight: 600; }
 
         /* Guias Completos & Inteligência Editorial */
-        .guides-wrapper { margin: 15px 20px; display: flex; flex-direction: column; gap: 22px; scroll-margin-top: 20px; }
-        .guide-article { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 22px; padding: 28px; font-size: 14.5px; line-height: 1.85; color: rgba(255, 255, 255, 0.92); text-align: left; scroll-margin-top: 20px; }
-        .guide-article h2 { font-size: 19.5px; color: #74c0fc; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 10px; }
-        .guide-article h3 { font-size: 15.5px; color: #ffd43b; margin-top: 18px; margin-bottom: 8px; }
+        .guides-wrapper { margin: 15px 20px; display: flex; flex-direction: column; gap: 26px; scroll-margin-top: 20px; }
+        .guide-article { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 22px; padding: 32px; font-size: 14.5px; line-height: 1.9; color: rgba(255, 255, 255, 0.92); text-align: left; scroll-margin-top: 20px; }
+        .guide-article h2 { font-size: 20.5px; color: #74c0fc; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 10px; }
+        .guide-article h3 { font-size: 16px; color: #ffd43b; margin-top: 22px; margin-bottom: 8px; }
         .guide-article p { margin-bottom: 14px; }
-        .guide-article ul { margin-left: 22px; margin-bottom: 14px; }
+        .guide-article ul, .guide-article ol { margin-left: 22px; margin-bottom: 14px; }
         .guide-article li { margin-bottom: 10px; }
         .guide-highlight { background: rgba(77, 171, 247, 0.12); border-left: 3px solid #4dabf7; padding: 14px 16px; border-radius: 0 12px 12px 0; margin: 16px 0; font-size: 13.5px; color: #e7f5ff; line-height: 1.65; }
-        .guide-table-wrap { width: 100%; overflow-x: auto; margin: 14px 0; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: rgba(0,0,0,0.22); }
-        .guide-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 480px; }
+        .guide-table-wrap { width: 100%; overflow-x: auto; margin: 16px 0; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: rgba(0,0,0,0.22); }
+        .guide-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 540px; }
         .guide-table th, .guide-table td { padding: 9px 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
         .guide-table th { color: #74c0fc; background: rgba(255,255,255,0.06); }
 
@@ -251,7 +251,8 @@
 
         .footer-cookie-notice { background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; font-size: 11.5px; color: rgba(255, 255, 255, 0.78); line-height: 1.5; }
         .footer-cookie-notice a { color: #74c0fc; text-decoration: underline; cursor: pointer; font-weight: 600; }
-        .footer-credits { font-size: 11.5px; color: rgba(255, 255, 255, 0.72); margin-top: 6px; line-height: 1.6; }
+        .footer-credits { font-size: 11.5px; color: rgba(255, 255, 255, 0.72); margin-top: 6px; margin-bottom: 10px; line-height: 1.6; }
+        .footer-copyright { font-size: 12px; color: rgba(255, 255, 255, 0.78); margin-top: 4px; }
 
         /* Banner de Cookies */
         #cookieBanner { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); width: calc(100% - 30px); max-width: 1080px; background: rgba(15, 23, 42, 0.98); backdrop-filter: blur(14px); color: #fff; padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; z-index: 9999; border-radius: 20px; border: 1px solid rgba(116, 192, 252, 0.35); box-shadow: 0 15px 40px rgba(0,0,0,0.75); }
@@ -661,28 +662,37 @@
             </div>
         </nav>
 
-        <!-- 6. Guias Completos & Inteligência Editorial (Expandidos) -->
+        <!-- 6. Guias Completos & Inteligência Editorial (Alta Densidade) -->
         <main class="guides-wrapper" id="guidesWrapper">
             <article class="guide-article" id="guide_uso">
                 <h2>🧭 Como Usar o Global Metis no Dia a Dia</h2>
-                <p>Decisões cotidianas em logística, viagens, rotina urbana ou planejamento financeiro raramente dependem de um único número isolado. Uma frente fria ou tempestade atrasa entregas e altera o consumo de energia; diferenças de fuso horário afetam reuniões, embarques e janelas de acompanhamento de mercados; simulações feitas antes de assinar um contrato evitam surpresas no orçamento mensal.</p>
-                <p>O Global Metis reúne em um só lugar a previsão meteorológica local, o relógio da cidade consultada, taxas de câmbio de referência, o radar estimado de sessões de bolsas e calculadoras financeiras. Em vez de alternar entre abas desconexas, você consegue cruzar o clima da região com o ritmo de operação das praças financeiras e o impacto numérico no seu bolso.</p>
-                <h3>Fluxo Prático de Consulta</h3>
+                <p>Decisões cotidianas em logística, viagens, rotina urbana, comércio exterior, e-commerce transfronteiriço ou planejamento financeiro raramente dependem de um único indicador isolado. Uma frente fria ou tempestade intensa atrasa entregas, altera o consumo de energia em galpões e residências e exige rotas alternativas; diferenças de fuso horário afetam reuniões, janelas de atendimento, embarques e acompanhamento de mercados; simulações feitas antes de assinar um contrato evitam surpresas no orçamento mensal.</p>
+                <p>O Global Metis reúne em uma única interface a previsão meteorológica local, o relógio sincronizado da cidade consultada, taxas de câmbio de referência, o radar estimado de sessões de bolsas e calculadoras financeiras. Em vez de alternar entre abas desconexas, você consegue cruzar o clima da região com o ritmo de operação das praças financeiras e o impacto numérico no seu orçamento.</p>
+                <h3>Fluxo Prático de Consulta por Perfil</h3>
                 <ul>
-                    <li><strong>Rotina local e deslocamentos:</strong> Comece pela barra de busca ou pelo botão <strong>🎯 (GPS)</strong> para carregar a temperatura atual, a sensação térmica e a probabilidade de chuva nas próximas horas.</li>
-                    <li><strong>Monitoramento recorrente:</strong> Salve até 4 cidades frequentes com o botão <strong>⭐</strong> para alternar entre filiais, destinos de viagem ou centros financeiros em um clique.</li>
+                    <li><strong>Rotina local e deslocamentos:</strong> Comece pela barra de busca ou pelo botão <strong>🎯 (GPS)</strong> para carregar a temperatura atual, a sensação térmica, a amplitude térmica e a probabilidade de chuva nas próximas horas.</li>
+                    <li><strong>Monitoramento recorrente de filiais ou cidades:</strong> Salve até 4 cidades frequentes com o botão <strong>⭐</strong> para alternar entre sedes, destinos de viagem ou centros financeiros em um clique.</li>
                     <li><strong>Navegação na faixa das 19 hubs:</strong> Use a faixa contínua no topo para abrir diretamente as páginas temáticas de câmbio ou bolsas; clique em <strong>Pausar</strong> ou passe o cursor para inspecionar um item com calma.</li>
-                    <li><strong>Simulação antes de compromissos:</strong> Use as calculadoras de juros compostos e financiamentos para comparar prazos, taxas e sistemas de amortização antes de tomar decisões.</li>
+                    <li><strong>Simulação antes de compromissos:</strong> Use as calculadoras de juros compostos e financiamentos para comparar prazos, taxas e sistemas de amortização antes de assumir parcelas ou metas de longo prazo.</li>
                 </ul>
+                <h3>Cenários Operacionais em Que o Cruzamento de Dados Ajuda</h3>
+                <p>Em operações de varejo e distribuição, picos de calor ou chuva prolongada alteram a demanda por itens sazonais e a produtividade em campo. Em equipes distribuídas entre fusos horários, verificar o horário local do destino antes de agendar aprovações ou fechamentos reduz falhas de comunicação. Em finanças pessoais, testar dois cenários de prazo ou taxa antes de contratar um crédito ajuda a identificar o limite real de tolerância do orçamento.</p>
+                <h3>Checklist Rápido Antes de Decidir</h3>
+                <ol>
+                    <li>Confirme o fuso horário da cidade consultada no <code>liveClock</code> para evitar erros de agenda entre países.</li>
+                    <li>Observe a tendência de chuva e temperatura nas próximas 6 a 12 horas em rotas críticas ou eventos ao ar livre.</li>
+                    <li>Trate o conversor de moedas como estimativa de referência e valide spread, impostos e tarifas com o seu banco.</li>
+                    <li>Use o radar de bolsas como guia de janela UTC, conferindo feriados locais e comunicados oficiais nas páginas de hub.</li>
+                </ol>
                 <div class="guide-highlight">
-                    <strong>Dica de leitura:</strong> Sempre que comparar uma cidade estrangeira com a sua, observe o <code>liveClock</code> ao lado do radar de sessões para não confundir o horário local do pregão com o relógio do seu dispositivo.
+                    <strong>Dica de leitura:</strong> Ao alternar entre cidades de hemisférios opostos, lembre-se de que o tema visual e o mascote acompanham o dia ou a noite do local consultado, não apenas o relógio do seu computador.
                 </div>
             </article>
 
             <article class="guide-article" id="guide_bolsas">
                 <h2>📈 Guia Completo das Bolsas de Valores Globais, Abertura e Fechamento</h2>
-                <p>Os mercados acionários funcionam como um revezamento ao longo da semana útil. Quando as bolsas da Ásia e do Pacífico encerram o expediente, a Europa já está em plena atividade; poucas horas depois, o início das operações nas Américas cria janelas de maior liquidez e reação a dados macroeconômicos divulgados ao longo do dia.</p>
-                <p>Na versão atual do Global Metis, o Radar de Sessões e a faixa das 19 hubs <strong>não consomem uma API de bolsas em tempo real</strong>: o status de Aberta ou Fechada é estimado localmente no navegador a partir do relógio UTC e de dias úteis (segunda a sexta). As páginas em <code>/pt/bolsas/</code> servem como hubs de orientação, contexto de fuso e redirecionamento para fontes oficiais.</p>
+                <p>Os mercados acionários operam como um revezamento contínuo ao longo da semana útil. Quando as bolsas da Ásia e do Pacífico encerram o expediente, a Europa já está em plena atividade; poucas horas depois, o início das operações nas Américas cria janelas de maior liquidez, ajuste de preços e reação a dados macroeconômicos divulgados ao longo do dia, como decisões de juros, inflação e balanços corporativos.</p>
+                <p>Na versão atual do Global Metis, o Radar de Sessões e a faixa das 19 hubs <strong>não consomem uma API de bolsas em tempo real</strong>: o status de Aberta ou Fechada é estimado localmente no navegador a partir do relógio UTC e de dias úteis (segunda a sexta). As páginas em <code>/pt/bolsas/</code> funcionam como hubs de orientação, contexto de fuso, moeda local e redirecionamento para fontes oficiais.</p>
                 <div class="guide-table-wrap">
                     <table class="guide-table">
                         <thead>
@@ -690,16 +700,21 @@
                                 <th>Bolsa / Praça</th>
                                 <th>Fuso IANA</th>
                                 <th>Janela Regular (UTC)</th>
+                                <th>Moeda Local</th>
                                 <th>Papel no Ciclo Global</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr><td>TSE (Tóquio)</td><td>Asia/Tokyo</td><td>00:00 – 06:00</td><td>Abre o ciclo asiático e reage a dados do Japão e China.</td></tr>
-                            <tr><td>SGX (Singapura)</td><td>Asia/Singapore</td><td>01:00 – 09:00</td><td>Hub regional de derivativos, câmbio e comércio marítimo.</td></tr>
-                            <tr><td>LSE (Londres)</td><td>Europe/London</td><td>08:00 – 16:30</td><td>Ponte entre Ásia e Américas; forte liquidez em FX e ações.</td></tr>
-                            <tr><td>Xetra (Frankfurt)</td><td>Europe/Berlin</td><td>08:00 – 16:30</td><td>Termômetro industrial e corporativo da zona do euro.</td></tr>
-                            <tr><td>B3 (São Paulo)</td><td>America/Sao_Paulo</td><td>13:00 – 20:00</td><td>Principal praça da América Latina; sensível a juros e commodities.</td></tr>
-                            <tr><td>NYSE (Nova York)</td><td>America/New_York</td><td>14:30 – 21:00</td><td>Maior referência de liquidez acionária global e fluxo institucional.</td></tr>
+                            <tr><td>TSE (Tóquio)</td><td>Asia/Tokyo</td><td>00:00 – 06:00</td><td>JPY</td><td>Abre o ciclo asiático e reage a dados do Japão e China.</td></tr>
+                            <tr><td>ASX (Sydney)</td><td>Australia/Sydney</td><td>00:00 – 06:00</td><td>AUD</td><td>Referência do Pacífico, mineração e commodities regionais.</td></tr>
+                            <tr><td>SGX (Singapura)</td><td>Asia/Singapore</td><td>01:00 – 09:00</td><td>SGD</td><td>Hub regional de derivativos, câmbio e comércio marítimo.</td></tr>
+                            <tr><td>HKEX (Hong Kong)</td><td>Asia/Hong_Kong</td><td>01:30 – 08:00</td><td>HKD</td><td>Conexão relevante entre capitais globais e empresas chinesas.</td></tr>
+                            <tr><td>LSE (Londres)</td><td>Europe/London</td><td>08:00 – 16:30</td><td>GBP</td><td>Ponte entre Ásia e Américas; forte liquidez em FX e ações.</td></tr>
+                            <tr><td>Xetra (Frankfurt)</td><td>Europe/Berlin</td><td>08:00 – 16:30</td><td>EUR</td><td>Termômetro industrial e corporativo da zona do euro.</td></tr>
+                            <tr><td>Euronext (Paris)</td><td>Europe/Paris</td><td>08:00 – 16:30</td><td>EUR</td><td>Liquidez europeia em luxo, energia, indústria e bancos.</td></tr>
+                            <tr><td>SIX (Zurique)</td><td>Europe/Zurich</td><td>08:00 – 16:30</td><td>CHF</td><td>Praça defensiva com forte presença farmacêutica e financeira.</td></tr>
+                            <tr><td>B3 (São Paulo)</td><td>America/Sao_Paulo</td><td>13:00 – 20:00</td><td>BRL</td><td>Principal praça da América Latina; sensível a juros e commodities.</td></tr>
+                            <tr><td>NYSE (Nova York)</td><td>America/New_York</td><td>14:30 – 21:00</td><td>USD</td><td>Maior referência de liquidez acionária global e fluxo institucional.</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -707,8 +722,10 @@
                 <ul>
                     <li><strong>Feriados nacionais e regionais:</strong> Uma bolsa pode estar fechada em um dia útil por feriado local mesmo que a janela UTC indique horário regular.</li>
                     <li><strong>Horário de verão (DST) assimétrico:</strong> Nem todos os países alteram seus relógios na mesma semana, o que pode deslocar temporariamente a diferença em relação ao UTC.</li>
-                    <li><strong>Leilões e pregões reduzidos:</strong> Vésperas de feriados, falhas técnicas ou leilões de abertura e fechamento exigem conferência no site oficial da bolsa.</li>
+                    <li><strong>Leilões, pregões reduzidos e paralisações:</strong> Vésperas de feriados, leilões de abertura/fechamento ou interrupções técnicas exigem conferência no site oficial da operadora.</li>
                 </ul>
+                <h3>Como Usar as Hubs de Bolsa para Redirecionamento Seguro</h3>
+                <p>Ao abrir uma página de bolsa no menu ou na faixa superior, utilize o contexto de fuso e moeda como triagem inicial e, para conferir preços, comunicados oficiais ou calendário de pregões, siga para o portal institucional da respectiva bolsa ou corretora regulada. Evite tomar decisões de execução baseadas apenas em indicadores estáticos de sessão.</p>
                 <div class="guide-highlight">
                     <strong>Janela de sobreposição:</strong> O encontro entre Londres e Nova York (em torno de 13h30–16h30 UTC, conforme a época do ano) costuma concentrar o maior volume de notícias e ajustes simultâneos.
                 </div>
@@ -716,20 +733,22 @@
 
             <article class="guide-article" id="guide_cambio">
                 <h2>💱 Mercado de Câmbio (Forex) e Dinâmica Internacional das Moedas</h2>
-                <p>O mercado de câmbio opera de forma descentralizada entre bancos, câmaras de compensação, tesourarias corporativas e participantes institucionais. Ao contrário de uma bolsa única com sino de abertura, a formação de preços acompanha a liquidez das regiões ativas ao longo de cinco dias por semana.</p>
-                <p>No Global Metis, o conversor e os chips de moeda da faixa superior utilizam taxas de referência obtidas via <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" class="credit-link">ExchangeRate-API</a>. Essas cotações são excelentes para comparar ordens de grandeza, planejar viagens ou acompanhar tendências, mas não substituem o orçamento final de um banco ou corretora.</p>
+                <p>O mercado de câmbio opera de forma descentralizada entre bancos, câmaras de compensação, tesourarias corporativas e participantes institucionais. Ao contrário de uma bolsa única com sino de abertura, a formação de preços acompanha a liquidez das regiões ativas ao longo de cinco dias por semana, com maior profundidade quando centros como Londres e Nova York operam em paralelo.</p>
+                <p>No Global Metis, o conversor e os chips de moeda da faixa superior utilizam taxas de referência obtidas via <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" class="credit-link">ExchangeRate-API</a>. Essas cotações são úteis para comparar ordens de grandeza, planejar viagens ou acompanhar tendências, mas não substituem o orçamento final de um banco, corretora ou instituição de pagamento.</p>
                 <h3>Por Que a Cotação do Conversor Difere da Operação Real</h3>
                 <ul>
                     <li><strong>Spread cambial:</strong> A diferença entre compra e venda varia conforme a liquidez do par, o horário e o canal utilizado.</li>
                     <li><strong>Tributos e encargos locais:</strong> Impostos sobre operações financeiras, tarifas de remessa internacional ou taxas de cartão entram no custo efetivo.</li>
                     <li><strong>Latência de atualização:</strong> Caches periódicos e janelas de fechamento de mercados locais podem gerar defasagem em momentos de choque macroeconômico.</li>
                 </ul>
+                <h3>Boas Práticas em Compras e Remessas Internacionais</h3>
+                <p>Compare sempre o <strong>custo efetivo total</strong> (valor convertido + spread + tarifa fixa + impostos), evite conversões fracionadas desnecessárias em moedas de menor liquidez e observe o calendário de liquidação do meio de pagamento escolhido. Em contratos comerciais de médio prazo, a variação cambial pode inverter margens previstas em moeda local.</p>
             </article>
 
             <article class="guide-article" id="guide_saude">
                 <h2>💰 Saúde Financeira Pessoal e Resiliência Macroeconômica</h2>
-                <p>Saúde financeira não depende apenas de quanto se ganha, mas da distância entre o custo de vida fixo e a renda líquida, somada à capacidade de atravessar choques sem vender ativos sob pressão ou recorrer a crédito rotativo.</p>
-                <p>Quando juros e inflação mudam de patamar, famílias e pequenos negócios com dívidas de curto prazo sentem o impacto antes. Estruturar reservas e prazos compatíveis com cada objetivo reduz o risco de decisões precipitadas.</p>
+                <p>Saúde financeira não depende apenas de quanto se ganha, mas da distância entre o custo de vida fixo e a renda líquida, somada à capacidade de atravessar choques sem vender ativos sob pressão ou recorrer a crédito rotativo de alto custo.</p>
+                <p>Quando juros e inflação mudam de patamar, famílias e pequenos negócios com dívidas de curto prazo sentem o impacto antes. Estruturar reservas, revisar contratos recorrentes e ajustar prazos de crédito reduzem o risco de decisões precipitadas.</p>
                 <h3>Pilares de Organização no Cotidiano</h3>
                 <ul>
                     <li><strong>Reserva de emergência líquida:</strong> Priorize instrumentos de resgate rápido para cobrir vários meses de moradia, alimentação, saúde e transporte.</li>
@@ -737,38 +756,45 @@
                     <li><strong>Separação de horizontes:</strong> Dinheiro de curto prazo exige previsibilidade; metas de longo prazo comportam aportes constantes e revisão periódica.</li>
                     <li><strong>Custo de oportunidade em câmbio:</strong> Manter parte de metas internacionais em moeda forte pode ajudar no planejamento, desde que respeite taxas de conversão e horizonte de uso.</li>
                 </ul>
+                <h3>Diagnóstico Trimestral Recomendado</h3>
+                <p>A cada três meses, some o saldo líquido disponível, compare com a média de despesas essenciais, mapeie vencimentos de dívidas e verifique se seguros, assinaturas e planos ainda correspondem à realidade atual do domicílio ou da operação. Pequenos ajustes recorrentes costumam ter efeito maior do que cortes isolados.</p>
             </article>
 
             <article class="guide-article" id="guide_clima">
                 <h2>🌦️ Meteorologia de Alta Resolução e Impacto Econômico</h2>
-                <p>O clima é uma variável econômica concreta. Ondas de calor elevam o pico de consumo elétrico e pressionam cadeias de refrigeração; secas prolongadas afetam safras, reservatórios e fretes fluviais; tempestades severas interrompem portos, rodovias e voos.</p>
+                <p>O clima é uma variável econômica concreta. Ondas de calor elevam o pico de consumo elétrico e pressionam cadeias de refrigeração; secas prolongadas afetam safras, reservatórios e fretes fluviais; tempestades severas interrompem portos, rodovias, cadeias de suprimento e operações aéreas.</p>
                 <p>Este portal utiliza dados de previsão do <a href="https://www.met.no/" target="_blank" rel="noopener noreferrer" class="credit-link">Instituto Meteorológico da Noruega (MET Norway)</a>, com coordenadas truncadas para respeitar as boas práticas do serviço e conversão para o fuso horário da cidade consultada.</p>
                 <h3>Como Ler Temperatura, Sensação Térmica e Probabilidade</h3>
                 <ul>
                     <li><strong>Mínima e máxima do dia:</strong> Indicam a amplitude térmica; amplitudes grandes costumam exigir roupas em camadas e atenção a deslocamentos no fim da tarde.</li>
-                    <li><strong>Probabilidade de precipitação:</strong> Mostra a chance de chuva no intervalo, mas não mede sozinha o volume acumulado em milímetros.</li>
-                    <li><strong>Cruzamento com operações:</strong> Em logística e comércio, combine a previsão por hora com os horários de recebimento e expedição das praças envolvidas.</li>
+                    <li><strong>Probabilidade de precipitação:</strong> Mostra a chance de chuva no intervalo, mas não mede sozinha o volume acumulado em milímetros nem a severidade de rajadas.</li>
+                    <li><strong>Cruzamento com operações:</strong> Em logística, construção e comércio, combine a previsão por hora com os horários de recebimento e expedição das praças envolvidas.</li>
                 </ul>
+                <h3>Limites dos Modelos Atmosféricos</h3>
+                <p>Previsões de curto prazo (até 48–72 horas) tendem a apresentar maior estabilidade do que projeções estendidas, especialmente em regiões montanhosas, costeiras ou sujeitas a sistemas convectivos rápidos. Reavalie rotas e cronogramas conforme novas rodadas de dados entram no ar.</p>
                 <div class="guide-highlight">
-                    <strong>Aviso informativo:</strong> As previsões, cotações e simulações têm caráter educativo e informativo, sem substituir laudos meteorológicos oficiais ou consultoria financeira regulamentada.
+                    <strong>Aviso informativo:</strong> As previsões, cotações e simulações têm caráter educativo e informativo, sem substituir alertas meteorológicos oficiais de defesa civil ou consultoria financeira regulamentada.
                 </div>
             </article>
 
             <article class="guide-article" id="guide_metodologia">
                 <h2>📚 Metodologia, Fontes de Dados e Perguntas Frequentes (FAQ)</h2>
-                <p>Transparência sobre a origem dos números evita interpretações erradas em decisões financeiras ou operacionais:</p>
+                <p>Transparência sobre a origem dos números evita interpretações erradas em decisões financeiras, logísticas ou operacionais. Abaixo estão os critérios adotados em cada módulo do Global Metis:</p>
                 <ul>
-                    <li><strong>Clima:</strong> <a href="https://www.met.no/" target="_blank" rel="noopener noreferrer" class="credit-link">Instituto Meteorológico da Noruega (MET Norway)</a> (licença CC BY 4.0).</li>
+                    <li><strong>Clima:</strong> <a href="https://www.met.no/" target="_blank" rel="noopener noreferrer" class="credit-link">Instituto Meteorológico da Noruega (MET Norway)</a> (licença CC BY 4.0), com arredondamento de coordenadas e conversão para o fuso local.</li>
                     <li><strong>Câmbio de referência:</strong> <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" class="credit-link">ExchangeRate-API</a>, com atualização periódica e fallback local caso a rede falhe.</li>
-                    <li><strong>Bolsas de valores:</strong> Estimativa local por horário UTC e dias úteis, sem API de *feed* ao vivo.</li>
+                    <li><strong>Bolsas de valores:</strong> Estimativa local por horário UTC e dias úteis, sem API de <em>feed</em> ao vivo.</li>
                     <li><strong>FAQ — Posso usar os valores do conversor para fechar câmbio?</strong> Não como garantia final; use-os como referência e confirme spread, tarifas e impostos com a instituição financeira.</li>
                     <li><strong>FAQ — Por que o radar mostra uma bolsa aberta em feriado local?</strong> Porque o cálculo atual verifica apenas dia da semana (seg–sex) e janela UTC, sem calendário de feriados de cada país.</li>
+                    <li><strong>FAQ — As calculadoras consideram impostos ou seguros?</strong> Não; ambas operam sobre os parâmetros matemáticos informados para fins educativos e comparativos.</li>
                 </ul>
             </article>
 
             <article class="guide-article" id="guide_compostos">
                 <h2>📊 Juros Compostos na Prática: Tempo, Constância e Taxa Efetiva</h2>
-                <p>Nos juros compostos, cada período calcula o rendimento sobre o principal somado aos juros já incorporados. No início, o aporte mensal domina o crescimento do saldo; com o passar dos anos, os juros acumulados passam a responder por parcela crescente da variação mensal.</p>
+                <p>Nos juros compostos, cada período calcula o rendimento sobre o principal somado aos juros já incorporados. No início, o aporte mensal domina o crescimento do saldo; com o passar dos anos, os juros acumulados passam a responder por parcela crescente da variação mensal, criando o efeito exponencial que diferencia horizontes curtos de planos de longo prazo.</p>
+                <h3>Exemplo Numérico Ilustrativo</h3>
+                <p>Um aporte inicial de 1.000 com 200 mensais por 5 anos (60 meses) soma 13.000 em principal aportado. Dependendo da taxa efetiva e da regularidade dos aportes, o ganho acumulado pode superar uma fração relevante do total investido — mas pequenas reduções na taxa líquida ou interrupções de aportes alteram bastante o resultado final.</p>
                 <h3>Cuidados ao Simular</h3>
                 <ul>
                     <li><strong>Conversão de taxa:</strong> Quando você escolhe taxa anual na calculadora, o código converte para taxa mensal equivalente via raiz duodécima, evitando a aproximação ingênua de dividir por 12.</li>
@@ -779,29 +805,33 @@
 
             <article class="guide-article" id="guide_amortizacao">
                 <h2>🏦 Sistemas de Amortização Price e SAC: Como Avaliar Parcelas e Juros</h2>
-                <p>Financiamentos imobiliários, automotivos ou empresariais costumam ser comparados pelos sistemas Price e SAC. Ambos partem do mesmo saldo devedor e taxa de juros, mas diferem na velocidade com que o principal é abatido.</p>
+                <p>Financiamentos imobiliários, automotivos ou empresariais costumam ser comparados pelos sistemas Price e SAC. Ambos partem do mesmo saldo devedor e taxa de juros, mas diferem na velocidade com que o principal é abatido e na previsibilidade do fluxo de caixa mensal.</p>
                 <ul>
                     <li><strong>Price (parcelas fixas):</strong> Facilita o planejamento mensal por manter o valor constante, porém reduz o saldo devedor mais devagar no início.</li>
                     <li><strong>SAC (amortização constante):</strong> Começa com parcelas maiores, mas derruba os juros mês a mês e costuma gerar menor custo total de juros ao final do prazo.</li>
                     <li><strong>Encargos acessórios:</strong> Em contratos reais, compare também CET, seguros obrigatórios, taxas de avaliação e possibilidades de amortização antecipada.</li>
                 </ul>
+                <h3>Como Escolher Entre Eles</h3>
+                <p>Se a prioridade imediata é caber no orçamento inicial sem aperto, o Price costuma ser mais simples de acomodar. Se você dispõe de margem no início e pretende reduzir o custo acumulado de juros ou quitar antes do vencimento, o SAC tende a ser mais eficiente.</p>
             </article>
 
             <article class="guide-article" id="guide_fusos">
                 <h2>🕒 Fusos Horários, Horário UTC e Coordenação Global</h2>
-                <p>O Tempo Universal Coordenado (UTC) elimina ambiguidades em agendas internacionais. Em vez de depender de siglas regionais que mudam com o horário de verão, usar UTC e identificadores IANA (como <code>America/Sao_Paulo</code> ou <code>Europe/London</code>) mantém a precisão do cálculo.</p>
+                <p>O Tempo Universal Coordenado (UTC) elimina ambiguidades em agendas internacionais. Em vez de depender de siglas regionais que mudam com o horário de verão, usar UTC e identificadores IANA (como <code>America/Sao_Paulo</code>, <code>Europe/London</code> ou <code>Asia/Tokyo</code>) mantém a precisão do cálculo em qualquer época do ano.</p>
                 <ul>
                     <li><strong>Planejamento de reuniões e embarques:</strong> Confirme sempre o dia da semana na cidade de destino, especialmente na passagem entre Ásia e Américas.</li>
                     <li><strong>Leitura do relógio local:</strong> O cartão principal ajusta o <code>liveClock</code> para o fuso da cidade pesquisada, facilitando a comparação com o seu fuso atual.</li>
+                    <li><strong>Sincronia com mercados:</strong> Entender a distância entre o fuso local e o UTC ajuda a prever quando relatórios econômicos e aberturas de pregão entram no radar.</li>
                 </ul>
             </article>
 
             <article class="guide-article" id="guide_liquidez">
                 <h2>🛡️ Orçamento, Liquidez e Gestão de Risco no Planejamento</h2>
-                <p>Liquidez é a capacidade de transformar um recurso em caixa rápido sem desconto severo. Em crises de crédito ou emergências pessoais, ativos pouco líquidos ou muito voláteis podem obrigar a perdas evitáveis.</p>
+                <p>Liquidez é a capacidade de transformar um recurso em caixa rápido sem desconto severo. Em crises de crédito, quedas de receita ou emergências pessoais, ativos pouco líquidos ou muito voláteis podem obrigar a perdas evitáveis.</p>
                 <ul>
                     <li><strong>Camadas de reserva:</strong> Mantenha liquidez imediata para o mês corrente e reservas escalonadas para metas de médio prazo.</li>
                     <li><strong>Revisão periódica:</strong> Reavalie seguros, assinaturas e parcelas ao menos uma vez por ano ou após mudanças relevantes de renda.</li>
+                    <li><strong>Diversificação funcional:</strong> Evite concentrar toda a proteção financeira em um único emissor, moeda ou prazo de carência.</li>
                 </ul>
             </article>
 
@@ -811,6 +841,7 @@
                 <ul>
                     <li><strong>Inflação pessoal:</strong> O peso de aluguel, energia, plano de saúde e alimentação varia de pessoa para pessoa em relação aos índices médios oficiais.</li>
                     <li><strong>Juros reais e câmbio:</strong> Diferenciais de inflação e política monetária ajudam a explicar por que moedas se valorizam ou depreciam em ciclos mais longos.</li>
+                    <li><strong>Contratos indexados:</strong> Ao comparar reajustes de aluguel, serviços ou financiamentos, avalie a regra de correção e a periodicidade antes de renovar.</li>
                 </ul>
             </article>
         </main>
@@ -828,10 +859,10 @@
         <div class="footer-cookie-notice" id="footerCookieNotice">
             🍪 <b>Aviso de Cookies:</b> Este portal utiliza cookies e análises para personalizar previsões meteorológicas, fusos horários e anúncios em conformidade com GDPR e LGPD. Veja nossa <a href="/pt/cookies.html">Política de Cookies</a> ou <a href="#cookieBanner" onclick="event.preventDefault(); reabrirBannerCookies()">Gerenciar Preferências</a>.
         </div>
-        <p>&copy; 2026 Global Weather &amp; Markets. Todos os direitos reservados.</p>
         <p class="footer-credits" id="footerCredits">
             Dados meteorológicos fornecidos pelo <a href="https://www.met.no/" target="_blank" rel="noopener noreferrer" class="credit-link">Instituto Meteorológico da Noruega (MET Norway)</a> sob licença CC BY 4.0 · Taxas de câmbio de referência fornecidas por <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" class="credit-link">ExchangeRate-API</a>
         </p>
+        <p class="footer-copyright">&copy; 2026 Global Weather &amp; Markets. Todos os direitos reservados.</p>
     </footer>
 
     <!-- Banner de Cookies -->
