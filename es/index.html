@@ -44,7 +44,11 @@
         body.rain-theme { background: linear-gradient(135deg, #2b303a, #495057); }
 
         .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-        
+
+        /* Enlaces azules de crédito */
+        .credit-link { color: #74c0fc; text-decoration: underline; font-weight: 600; }
+        .credit-link:hover { color: #a5d8ff; }
+
         /* Menú de Navegación Superior */
         .site-nav { width: 100%; max-width: 1100px; display: flex; justify-content: space-between; align-items: center; background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(10px); padding: 12px 20px; border-radius: 16px; margin-bottom: 15px; border: 1px solid rgba(255,255,255,0.1); gap: 12px; flex-wrap: wrap; position: relative; }
         .site-logo { font-size: 16px; font-weight: bold; color: #74c0fc; text-decoration: none; }
@@ -97,36 +101,51 @@
         .menu-city-chip { padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: rgba(0,0,0,0.22); color: #e7f5ff; font-size: 11.5px; cursor: pointer; transition: all 0.2s; }
         .menu-city-chip:hover { background: #4dabf7; color: #0b192c; font-weight: 600; }
 
-        /* Ticker Financiero Dinámico Global */
-        .market-ticker { width: 100%; max-width: 1100px; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(10px); border-radius: 14px; padding: 10px 15px; margin-bottom: 15px; display: flex; gap: 20px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; font-size: 13px; border: 1px solid rgba(255,255,255,0.1); }
-        .market-ticker::-webkit-scrollbar { display: none; }
-        .market-item { display: inline-flex; align-items: center; gap: 6px; color: rgba(255,255,255,0.9); }
-        .market-item span.up { color: #51cf66; font-weight: bold; }
-        .market-item span.down { color: #ff6b6b; font-weight: bold; }
+        /* Cinta Continua de los 19 Centros */
+        .hubs-ticker-wrap { width: 100%; max-width: 1100px; background: rgba(0, 0, 0, 0.38); backdrop-filter: blur(12px); border-radius: 16px; padding: 11px 14px; margin-bottom: 15px; border: 1px solid rgba(116, 192, 252, 0.22); }
+        .hubs-ticker-bar { display: flex; align-items: center; gap: 10px; }
+        .hubs-ticker-btn { flex: 0 0 auto; padding: 7px 12px; border-radius: 10px; border: 1px solid rgba(116, 192, 252, 0.45); background: rgba(77, 171, 247, 0.18); color: #e7f5ff; font-size: 12px; font-weight: 700; cursor: pointer; transition: background 0.2s, color 0.2s; }
+        .hubs-ticker-btn:hover, .hubs-ticker-btn:focus-visible { background: #4dabf7; color: #0b192c; outline: none; }
+        .hubs-ticker-viewport { flex: 1 1 auto; min-width: 0; overflow: hidden; position: relative; border-radius: 10px; }
+        .hubs-ticker-track { display: flex; gap: 8px; width: max-content; animation: gmHubsMarquee 78s linear infinite; will-change: transform; }
+        .hubs-ticker-wrap.is-paused .hubs-ticker-track,
+        .hubs-ticker-viewport:hover .hubs-ticker-track,
+        .hubs-ticker-viewport:focus-within .hubs-ticker-track { animation-play-state: paused; }
+        .hub-ticker-chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 10px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12); color: #fff; text-decoration: none; font-size: 12px; white-space: nowrap; transition: border-color 0.2s, background 0.2s; }
+        .hub-ticker-chip:hover, .hub-ticker-chip:focus-visible { background: rgba(116, 192, 252, 0.22); border-color: #74c0fc; outline: none; }
+        .hub-chip-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+        .hub-chip-dot.open { background: #51cf66; box-shadow: 0 0 6px rgba(81, 207, 102, 0.7); }
+        .hub-chip-dot.closed { background: #ff6b6b; }
+        .hub-chip-val { color: #ffd43b; font-weight: 700; }
+        .hubs-ticker-meta { margin-top: 8px; font-size: 11.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.78); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+        @keyframes gmHubsMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        @media (prefers-reduced-motion: reduce) {
+            .hubs-ticker-track { animation: none; flex-wrap: wrap; width: auto; }
+        }
 
         /* Contenedor Principal */
         .app-container { width: 100%; max-width: 480px; background: rgba(11, 25, 44, 0.45); backdrop-filter: blur(20px); border-radius: 30px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.4); display: flex; flex-direction: column; position: relative; padding-bottom: 20px; }
         .app-container > *, .card-section, .calc-grid, .calc-row-2, .calc-field, .markets-grid, .market-status-card { min-width: 0; }
-        
-        /* Barra de Búsqueda Original de la Página Inicial (Ciudades y Países) */
-        .search-box { padding: 20px 20px 10px 20px; display: flex; gap: 8px; z-index: 10; align-items: center; }
-        .search-box input { flex: 1; padding: 12px 16px; border-radius: 20px; border: none; background: rgba(255, 255, 255, 0.2); color: #fff; font-size: 15px; outline: none; min-width: 0; }
+
+        /* Barra de Búsqueda Original de la Página Inicial */
+        .search-box { display: flex; gap: 8px; padding: 20px 20px 10px 20px; }
+        .search-box input { flex: 1; padding: 12px 15px; border-radius: 15px; border: none; background: rgba(255, 255, 255, 0.2); color: #fff; font-size: 15px; outline: none; min-width: 0; }
         .search-box input::placeholder { color: rgba(255, 255, 255, 0.7); }
-        .search-box button { padding: 0 14px; height: 44px; border-radius: 20px; border: none; background: #fff; color: #0b192c; font-weight: bold; cursor: pointer; flex-shrink: 0; }
-        .btn-gps { background: rgba(116, 192, 252, 0.25) !important; color: #74c0fc !important; font-size: 17px; border: 1px solid rgba(116, 192, 252, 0.4) !important; }
-        .btn-fav { background: rgba(255,255,255,0.2) !important; color: #ffd43b !important; font-size: 17px; }
-        
+        .search-box button { padding: 12px 15px; border-radius: 15px; border: none; background: rgba(255, 255, 255, 0.9); color: #0b192c; font-weight: bold; cursor: pointer; flex-shrink: 0; }
+        .btn-gps { background: rgba(116, 192, 252, 0.3) !important; color: #74c0fc !important; font-size: 18px; }
+        .btn-fav { background: rgba(255, 212, 59, 0.2) !important; color: #ffd43b !important; font-size: 18px; }
+
         .hero-section { padding: 10px 20px 20px 20px; position: relative; text-align: left; }
         .location-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; gap: 10px; }
         .location-name { font-size: 20px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
         .live-clock { font-size: 14px; background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 12px; font-weight: 500; white-space: nowrap; }
-        
+
         .temp-main { font-size: 72px; font-weight: 300; line-height: 1; margin-bottom: 5px; }
         .condition-text { font-size: 22px; font-weight: 500; margin-bottom: 12px; }
         .temp-min-max, .feels-like, .summary-box { font-size: 14px; color: rgba(255, 255, 255, 0.85); margin-bottom: 6px; line-height: 1.5; }
         .hero-context-note { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.1); font-size: 12.5px; line-height: 1.65; color: rgba(255, 255, 255, 0.88); }
         .hero-context-note p + p { margin-top: 6px; }
-        
+
         /* Mascota Globinho Moderna */
         .mascot-stage { width: 100%; height: 184px; display: flex; justify-content: center; align-items: center; position: relative; margin: 14px 0 4px 0; }
         .mascot-svg { width: 172px; height: 172px; animation: globeFloat 3.4s ease-in-out infinite; filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.3)); }
@@ -136,12 +155,21 @@
         .rain-drop-anim { animation: dropFall 1.3s linear infinite; }
         .rain-drop-anim-delay { animation: dropFall 1.3s linear 0.65s infinite; }
         @keyframes dropFall { 0% { transform: translateY(-4px); opacity: 0.95; } 100% { transform: translateY(10px); opacity: 0.15; } }
-        
+
         .card-section { background: rgba(255, 255, 255, 0.12); margin: 10px 20px; border-radius: 20px; padding: 16px; overflow-wrap: break-word; scroll-margin-top: 20px; }
         .section-title { font-size: 15px; color: #fff; margin-bottom: 12px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
         .section-lead { font-size: 12.5px; line-height: 1.65; color: rgba(255, 255, 255, 0.85); margin-bottom: 12px; }
-        
-        /* Favoritos Chips con botón X para eliminar */
+
+        /* Tabla de Horarios de Apertura y Cierre (UTC + IANA) */
+        .sessions-table-wrap { width: 100%; overflow-x: auto; margin-top: 8px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(0, 0, 0, 0.22); }
+        .sessions-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 420px; }
+        .sessions-table th, .sessions-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+        .sessions-table th { color: #74c0fc; font-weight: 700; background: rgba(255, 255, 255, 0.05); }
+        .sessions-table tr:last-child td { border-bottom: none; }
+        .sessions-table a { color: #a5d8ff; text-decoration: none; font-weight: 600; }
+        .sessions-table a:hover { text-decoration: underline; }
+
+        /* Favoritos */
         .favorites-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 5px; margin: 0 20px 10px 20px; scrollbar-width: none; }
         .favorites-bar::-webkit-scrollbar { display: none; }
         .fav-chip { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 15px; font-size: 12px; color: #fff; cursor: pointer; white-space: nowrap; transition: background 0.2s; }
@@ -183,8 +211,8 @@
 
         .hourly-scroll { display: flex; overflow-x: auto; gap: 15px; padding-bottom: 5px; scrollbar-width: none; }
         .hourly-scroll::-webkit-scrollbar { display: none; }
-        .hour-item { display: flex; flex-direction: column; align-items: center; min-width: 56px; font-size: 14px; gap: 6px; }
-        
+        .hour-item { display: flex; flex-direction: column; align-items: center; min-width: 52px; font-size: 14px; gap: 6px; }
+
         .daily-row { display: flex; justify-content: space-between; align-items: center; font-size: 15px; padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
         .daily-row:last-child { border-bottom: none; }
 
@@ -197,44 +225,34 @@
         .hub-links { display: flex; flex-wrap: wrap; gap: 6px; }
         .hub-links a { background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.12); color: #e7f5ff; text-decoration: none; font-size: 12px; padding: 6px 11px; border-radius: 10px; transition: all 0.2s; }
         .hub-links a:hover { background: #4dabf7; color: #0b192c; font-weight: 600; }
-        
-        /* Guías Completas & Inteligencia Editorial */
-        .guides-wrapper { margin: 15px 20px; display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 20px; }
-        .guide-article { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 22px; padding: 26px; font-size: 14.5px; line-height: 1.8; color: rgba(255, 255, 255, 0.92); text-align: left; scroll-margin-top: 20px; }
-        .guide-article h2 { font-size: 19px; color: #74c0fc; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
-        .guide-article h3 { font-size: 15.5px; color: #ffd43b; margin-top: 18px; margin-bottom: 8px; }
-        .guide-article p { margin-bottom: 14px; }
-        .guide-article ul { margin-left: 20px; margin-bottom: 14px; }
-        .guide-article li { margin-bottom: 10px; }
-        .guide-highlight { background: rgba(77, 171, 247, 0.12); border-left: 3px solid #4dabf7; padding: 13px 16px; border-radius: 0 12px 12px 0; margin: 16px 0; font-size: 13.5px; color: #e7f5ff; line-height: 1.65; }
 
-        .adsense-box { margin: 10px 20px; background: rgba(255, 255, 255, 0.03); border-radius: 12px; min-height: 50px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        /* Guías Completas & Inteligencia Editorial (Alta Densidad) */
+        .guides-wrapper { margin: 15px 20px; display: flex; flex-direction: column; gap: 26px; scroll-margin-top: 20px; }
+        .guide-article { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 22px; padding: 32px; font-size: 14.5px; line-height: 1.9; color: rgba(255, 255, 255, 0.92); text-align: left; scroll-margin-top: 20px; }
+        .guide-article h2 { font-size: 20.5px; color: #74c0fc; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 10px; }
+        .guide-article h3 { font-size: 16px; color: #ffd43b; margin-top: 22px; margin-bottom: 8px; }
+        .guide-article p { margin-bottom: 14px; }
+        .guide-article ul, .guide-article ol { margin-left: 22px; margin-bottom: 14px; }
+        .guide-article li { margin-bottom: 10px; }
+        .guide-highlight { background: rgba(77, 171, 247, 0.12); border-left: 3px solid #4dabf7; padding: 14px 16px; border-radius: 0 12px 12px 0; margin: 16px 0; font-size: 13.5px; color: #e7f5ff; line-height: 1.65; }
+        .guide-table-wrap { width: 100%; overflow-x: auto; margin: 16px 0; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: rgba(0,0,0,0.22); }
+        .guide-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 540px; }
+        .guide-table th, .guide-table td { padding: 9px 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .guide-table th { color: #74c0fc; background: rgba(255,255,255,0.06); }
 
         /* Pie de Página Profesional */
         footer { padding: 22px 20px; text-align: center; font-size: 12px; color: rgba(255, 255, 255, 0.7); border-top: 1px solid rgba(255, 255, 255, 0.12); margin-top: 20px; width: 100%; max-width: 480px; }
         footer .footer-links { display: flex; justify-content: center; align-items: center; gap: 15px; margin-bottom: 12px; flex-wrap: wrap; }
         footer .footer-links a { color: rgba(255, 255, 255, 0.9); text-decoration: none; cursor: pointer; font-weight: 500; }
         footer .footer-links a:hover { text-decoration: underline; color: #74c0fc; }
-        
+
         .btn-footer-install { display: none; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25); color: #fff; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; transition: background 0.2s ease; }
         .btn-footer-install:hover { background: rgba(116, 192, 252, 0.25); border-color: #74c0fc; color: #74c0fc; }
 
         .footer-cookie-notice { background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; font-size: 11.5px; color: rgba(255, 255, 255, 0.78); line-height: 1.5; }
         .footer-cookie-notice a { color: #74c0fc; text-decoration: underline; cursor: pointer; font-weight: 600; }
-        .footer-credits { font-size: 11px; color: rgba(255, 255, 255, 0.45); margin-top: 6px; }
-
-        /* Ventana Modal Profesional (Avisos y Ayuda Rápida) */
-        #infoModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); z-index: 10000; justify-content: center; align-items: center; padding: 15px; }
-        .modal-content { background: #0f172a; border: 1px solid rgba(255,255,255,0.18); width: 100%; max-width: 760px; border-radius: 24px; padding: 32px; box-shadow: 0 25px 50px rgba(0,0,0,0.8); max-height: 85vh; overflow-y: auto; text-align: left; }
-        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 15px; position: sticky; top: -32px; background: #0f172a; z-index: 2; }
-        .modal-header h3 { font-size: 22px; color: #4dabf7; font-weight: 700; }
-        .modal-close { background: rgba(255,255,255,0.1); border: none; color: #fff; font-size: 24px; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
-        .modal-close:hover { background: rgba(255,255,255,0.25); }
-        .modal-body h4 { font-size: 16px; color: #74c0fc; margin-top: 20px; margin-bottom: 8px; font-weight: 600; }
-        .modal-body p { font-size: 14px; color: rgba(255,255,255,0.88); line-height: 1.7; margin-bottom: 14px; }
-        .modal-body ul { margin-left: 20px; margin-bottom: 16px; font-size: 14px; color: rgba(255,255,255,0.88); line-height: 1.7; }
-        .modal-body li { margin-bottom: 8px; }
-        .modal-body a { color: #4dabf7; text-decoration: underline; }
+        .footer-credits { font-size: 11.5px; color: rgba(255, 255, 255, 0.72); margin-top: 6px; margin-bottom: 10px; line-height: 1.6; }
+        .footer-copyright { font-size: 12px; color: rgba(255, 255, 255, 0.78); margin-top: 4px; }
 
         /* Banner de Cookies */
         #cookieBanner { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); width: calc(100% - 30px); max-width: 1080px; background: rgba(15, 23, 42, 0.98); backdrop-filter: blur(14px); color: #fff; padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; z-index: 9999; border-radius: 20px; border: 1px solid rgba(116, 192, 252, 0.35); box-shadow: 0 15px 40px rgba(0,0,0,0.75); }
@@ -248,15 +266,13 @@
         /* ESCRITORIO PANTALLA COMPLETA */
         @media (min-width: 900px) {
             body { padding: 30px 30px 100px 30px; justify-content: center; }
-            .site-nav { max-width: 1100px; }
-            .market-ticker { max-width: 1100px; }
+            .site-nav, .hubs-ticker-wrap { max-width: 1100px; }
             .app-container { max-width: 1100px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(340px, 1fr); gap: 20px; padding: 30px; border-radius: 35px; align-items: start; }
             .search-box { grid-column: span 2; padding: 10px 0; }
             .favorites-bar { grid-column: span 2; margin: 0 0 10px 0; }
             .hero-section { grid-column: 1; padding: 10px; }
             .mascot-stage { height: 204px; }
             .mascot-svg { width: 192px; height: 192px; }
-            .adsense-box { grid-column: span 2; margin: 10px 0; }
             .card-section { margin: 0; }
             .hubs-section { grid-column: span 2; margin: 10px 0; }
             .hubs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -291,7 +307,6 @@
                 <p class="menu-panel-lead">Busca secciones, artículos y herramientas del sitio o navega directamente por los accesos directos:</p>
             </div>
 
-            <!-- Barra de Búsqueda con Lupa y Varredura del Sitio dentro del Menú -->
             <div class="menu-search-wrapper" id="menuSearchWrapper">
                 <div class="menu-search-box">
                     <div class="menu-search-input-shell">
@@ -308,7 +323,6 @@
             </div>
 
             <div class="menu-explainer-grid" id="menuCardsGrid">
-                <!-- 1 -->
                 <div class="menu-exp-card">
                     <div>
                         <strong>1. Clima y Hora Local</strong>
@@ -319,18 +333,16 @@
                         <a href="#cardDailySection" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu()">Próximos días</a>
                     </div>
                 </div>
-                <!-- 2 -->
                 <div class="menu-exp-card">
                     <div>
                         <strong>2. Divisas y Bolsas Globales</strong>
-                        Conversor de divisas de referencia, estado de las principales sesiones bursátiles y centros por ciudad y moneda.
+                        Conversor de divisas de referencia, estado estimado de las sesiones bursátiles y centros por ciudad y moneda.
                     </div>
                     <div class="menu-card-actions">
                         <a href="#cardConverterSection" class="menu-choice-btn" onclick="fecharPainelMenu()">Conversor</a>
                         <a href="#cardRadarSection" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu()">Radar de bolsas</a>
                     </div>
                 </div>
-                <!-- 3 -->
                 <div class="menu-exp-card">
                     <div>
                         <strong>3. Calculadoras Financieras</strong>
@@ -341,18 +353,16 @@
                         <a href="#cardLoanSection" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu()">Préstamos</a>
                     </div>
                 </div>
-                <!-- 4 -->
                 <div class="menu-exp-card">
                     <div>
                         <strong>4. Favoritos y Ubicación GPS</strong>
-                        Usa el GPS para detectar tu posición exacta, guarda hasta 4 ciudades favoritas y alterna entre ellas fácilmente.
+                        Usa el GPS para detectar tu posición exacta, guarda hasta 4 ciudades favoritas y alterna entre ellas con rapidez.
                     </div>
                     <div class="menu-card-actions">
                         <button type="button" class="menu-choice-btn" onclick="fecharPainelMenu(); usarLocalizacaoGPS()">Usar GPS</button>
                         <button type="button" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu(); salvarCidadeAtual()">Guardar actual</button>
                     </div>
                 </div>
-                <!-- 5 -->
                 <div class="menu-exp-card">
                     <div>
                         <strong>5. Centros de Divisas y Bolsas</strong>
@@ -363,51 +373,46 @@
                         <a href="#hubsSection" class="menu-choice-btn menu-choice-secondary" onclick="fecharPainelMenu()">Centros bursátiles</a>
                     </div>
                 </div>
-                <!-- 6 -->
                 <div class="menu-exp-card">
                     <div>
-                        <strong>6. Artículo: Interés Compuesto y Capitalización</strong>
-                        Cómo el tiempo, la constancia en los aportes y la tasa efectiva actúan en la formación de patrimonio.
+                        <strong>6. Metodología, Fuentes y FAQ</strong>
+                        Detalles técnicos sobre actualización de divisas, ventanas UTC, licencias de datos y límites de las simulaciones.
+                    </div>
+                    <div class="menu-card-actions">
+                        <a href="#guide_metodologia" class="menu-choice-btn" onclick="fecharPainelMenu()">Leer FAQ</a>
+                    </div>
+                </div>
+                <div class="menu-exp-card">
+                    <div>
+                        <strong>7. Artículo: Interés Compuesto</strong>
+                        Cómo el tiempo, la frecuencia de aportes y la tasa efectiva actúan en la formación de patrimonio a largo plazo.
                     </div>
                     <div class="menu-card-actions">
                         <a href="#guide_compostos" class="menu-choice-btn" onclick="fecharPainelMenu()">Leer artículo</a>
                     </div>
                 </div>
-                <!-- 7 -->
                 <div class="menu-exp-card">
                     <div>
-                        <strong>7. Artículo: Sistemas Price y SAC</strong>
-                        Diferencias prácticas entre cuotas constantes y amortización constante en intereses y saldo pendiente.
+                        <strong>8. Artículo: Sistemas Price y SAC</strong>
+                        Diferencias prácticas entre cuotas constantes y amortización constante en composición de intereses y saldo pendiente.
                     </div>
                     <div class="menu-card-actions">
                         <a href="#guide_amortizacao" class="menu-choice-btn" onclick="fecharPainelMenu()">Leer artículo</a>
                     </div>
                 </div>
-                <!-- 8 -->
                 <div class="menu-exp-card">
                     <div>
-                        <strong>8. Artículo: Husos Horarios y UTC</strong>
-                        Cómo el tiempo universal coordinado organiza sesiones bursátiles internacionales, logística y liquidez.
+                        <strong>9. Artículo: Husos Horarios y UTC</strong>
+                        Cómo el tiempo universal coordinado organiza sesiones bursátiles internacionales, logística y ventanas de liquidez.
                     </div>
                     <div class="menu-card-actions">
                         <a href="#guide_fusos" class="menu-choice-btn" onclick="fecharPainelMenu()">Leer artículo</a>
                     </div>
                 </div>
-                <!-- 9 -->
                 <div class="menu-exp-card">
                     <div>
-                        <strong>9. Artículo: Presupuesto, Liquidez y Riesgo</strong>
-                        Estructura de reserva financiera, control de gastos fijos y adecuación de plazos para mayor estabilidad.
-                    </div>
-                    <div class="menu-card-actions">
-                        <a href="#guide_liquidez" class="menu-choice-btn" onclick="fecharPainelMenu()">Leer artículo</a>
-                    </div>
-                </div>
-                <!-- 10 -->
-                <div class="menu-exp-card">
-                    <div>
-                        <strong>10. Artículo: Inflación y Poder Adquisitivo</strong>
-                        Cómo la variación general de los precios afecta el ingreso real, las tasas de interés y las cotizaciones.
+                        <strong>10. Artículo: Presupuesto e Inflación</strong>
+                        Reserva de liquidez, gestión de riesgo e impacto de la inflación en el poder adquisitivo y las tasas reales.
                     </div>
                     <div class="menu-card-actions">
                         <a href="#guide_inflacao" class="menu-choice-btn" onclick="fecharPainelMenu()">Leer artículo</a>
@@ -418,16 +423,27 @@
                 <span>Consulta rápida de ciudad:</span>
                 <button type="button" class="menu-city-chip" onclick="selecionarCidadeRapida(40.4168, -3.7038, 'Madrid, Comunidad de Madrid', 'Europe/Madrid')">Madrid</button>
                 <button type="button" class="menu-city-chip" onclick="selecionarCidadeRapida(40.7128, -74.0060, 'Nueva York, NY', 'America/New_York')">Nueva York</button>
-                <button type="button" class="menu-city-chip" onclick="selecionarCidadeRapida(-23.5505, -46.6333, 'São Paulo, SP', 'America/Sao_Paulo')">São Paulo</button>
+                <button type="button" class="menu-city-chip" onclick="selecionarCidadeRapida(51.5074, -0.1278, 'Londres, Reino Unido', 'Europe/London')">Londres</button>
                 <button type="button" class="menu-city-chip" onclick="selecionarCidadeRapida(35.6762, 139.6503, 'Tokio, Japón', 'Asia/Tokyo')">Tokio</button>
             </div>
         </div>
     </nav>
 
-    <!-- Ticker Financiero Dinámico Global -->
-    <div class="market-ticker" id="marketTicker">
-        <div class="market-item" id="txtLoadingMarkets">📈 Mercados Financieros Globales en Vivo</div>
-    </div>
+    <!-- Cinta Continua de los 19 Centros -->
+    <section class="hubs-ticker-wrap" id="hubsTickerWrap" aria-label="Cinta continua de los 19 centros financieros">
+        <div class="hubs-ticker-bar">
+            <button type="button" class="hubs-ticker-btn" id="btnToggleHubsTicker" aria-pressed="false" onclick="alternarPausaHubsTicker()">Pausar</button>
+            <div class="hubs-ticker-viewport" tabindex="0" aria-label="Cotizaciones y estado de los 19 centros. Pasa el cursor, enfoca o haz clic para abrir el centro.">
+                <div class="hubs-ticker-track" id="hubsTickerTrack"></div>
+            </div>
+        </div>
+        <div class="hubs-ticker-meta">
+            <span>
+                <strong>Observación y margen de error:</strong> Tipos de cambio de referencia proporcionados por <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" class="credit-link">ExchangeRate-API</a> (actualización periódica en caché de ~5 min, sin comisiones bancarias, margen o impuestos); estado de las bolsas estimado localmente en UTC sin flujo en vivo (margen de hasta 15 min, sin festivos nacionales, horario de verano local ni sesiones reducidas). Actualizado a las <b id="hubsTickerUpdated">--:--:--</b>.
+            </span>
+            <a href="#guide_bolsas" class="credit-link">Ver horarios de apertura y cierre</a>
+        </div>
+    </section>
 
     <!-- Barra de Ciudades Favoritas -->
     <div class="favorites-bar" id="favoritesBar" style="display:none;"></div>
@@ -436,10 +452,11 @@
         <div class="search-box">
             <label for="searchInput" class="sr-only">Ingresa ciudad, país o región</label>
             <input type="text" id="searchInput" placeholder="Ingresa ciudad, país o región..." onkeypress="if(event.key==='Enter') buscarCidade()">
-            <button type="button" onclick="buscarCidade()" title="Buscar">🔍</button>
-            <button type="button" class="btn-gps" onclick="usarLocalizacaoGPS()" title="Usar Mi Ubicación Exacta 🎯">🎯</button>
-            <button type="button" class="btn-fav" onclick="salvarCidadeAtual()" title="Guardar Ciudad ⭐">⭐</button>
+            <button type="button" onclick="buscarCidade()" aria-label="Buscar ciudad">🔍</button>
+            <button type="button" class="btn-gps" onclick="usarLocalizacaoGPS()" title="Usar Mi Ubicación Exacta 🎯" aria-label="Usar ubicación GPS">🎯</button>
+            <button type="button" class="btn-fav" onclick="salvarCidadeAtual()" title="Guardar Ciudad ⭐" aria-label="Guardar ciudad favorita">⭐</button>
         </div>
+
         <div class="hero-section">
             <div class="location-header">
                 <div class="location-name" id="locationName">📍 Madrid, Comunidad de Madrid</div>
@@ -456,12 +473,10 @@
             </div>
             <div class="mascot-stage" id="mascotStage"></div>
         </div>
-        
-        <div class="adsense-box" id="adsenseBox"></div>
-        
+
         <div class="card-section" id="cardHourlySection">
             <div class="section-title" id="titleHourly">Pronóstico por Hora</div>
-            <p class="section-lead" id="leadHourly">Observa la evolución de la temperatura y la probabilidad de lluvia en las próximas horas para planificar traslados, entregas y actividades al aire libre. Los cambios térmicos y de humedad suelen requerir ajustes de agenda a lo largo del día.</p>
+            <p class="section-lead" id="leadHourly">Observa la evolución de la temperatura y la probabilidad de lluvia en las próximas horas para planificar traslados, entregas y actividades al aire libre. Los cambios bruscos de temperatura y humedad suelen exigir ajustes de ruta y agenda a lo largo del día.</p>
             <div class="hourly-scroll" id="hourlyScroll"></div>
         </div>
         <div class="card-section" id="cardDailySection">
@@ -470,7 +485,7 @@
             <div id="dailyContainer"></div>
         </div>
 
-        <!-- 1. Conversor de Divisas Instantáneo + Texto Informativo -->
+        <!-- 1. Conversor de Divisas Instantáneo -->
         <div class="card-section" id="cardConverterSection">
             <div class="section-title" id="titleConv">💱 Conversor de Divisas Instantáneo</div>
             <div class="converter-box">
@@ -490,19 +505,41 @@
         <!-- 2. Radar de Sesiones de Mercados Globales -->
         <div class="card-section" id="cardRadarSection">
             <div class="section-title" id="titleMarketsRadar">🌐 Radar de Sesiones de Mercados Globales</div>
-            <p class="section-lead" id="leadRadar">Estado operativo estimado de las principales bolsas de valores según la hora UTC y los días hábiles. Observar la secuencia entre Asia, Europa y América facilita el seguimiento del ritmo global de liquidez.</p>
+            <p class="section-lead" id="leadRadar">Estado operativo estimado de las principales bolsas de valores según la hora UTC y los días hábiles (sin API de bolsa en tiempo real). Observar la apertura y el cierre entre Asia, Europa y América facilita el seguimiento del ritmo global de liquidez.</p>
             <div class="markets-grid" id="marketsGrid">
                 <div class="market-status-card"><span id="txtNyse">NYSE (Nueva York)</span><span id="statusNYSE">🟢 Abierta</span></div>
                 <div class="market-status-card"><span id="txtLse">LSE (Londres)</span><span id="statusLSE">🟢 Abierta</span></div>
                 <div class="market-status-card"><span id="txtTse">TSE (Tokio)</span><span id="statusTSE">🔴 Cerrada</span></div>
                 <div class="market-status-card"><span id="txtB3">B3 (São Paulo)</span><span id="statusB3">🟢 Abierta</span></div>
             </div>
+
+            <div class="sessions-table-wrap" aria-label="Tabla de apertura y cierre en UTC">
+                <table class="sessions-table">
+                    <thead>
+                        <tr>
+                            <th>Plaza</th>
+                            <th>Zona Oficial</th>
+                            <th>Franja UTC (lun–vie)</th>
+                            <th>Centro</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Nueva York (NYSE)</td><td>America/New_York</td><td>14:30 – 21:00 UTC</td><td><a href="/es/bolsas/newyork.html">Abrir</a></td></tr>
+                        <tr><td>Londres (LSE)</td><td>Europe/London</td><td>08:00 – 16:30 UTC</td><td><a href="/es/bolsas/london.html">Abrir</a></td></tr>
+                        <tr><td>Fráncfort (Xetra)</td><td>Europe/Berlin</td><td>08:00 – 16:30 UTC</td><td><a href="/es/bolsas/frankfurt.html">Abrir</a></td></tr>
+                        <tr><td>Tokio (TSE)</td><td>Asia/Tokyo</td><td>00:00 – 06:00 UTC</td><td><a href="/es/bolsas/tokyo.html">Abrir</a></td></tr>
+                        <tr><td>Singapur (SGX)</td><td>Asia/Singapore</td><td>01:00 – 09:00 UTC</td><td><a href="/es/bolsas/singapore.html">Abrir</a></td></tr>
+                        <tr><td>São Paulo (B3)</td><td>America/Sao_Paulo</td><td>13:00 – 20:00 UTC</td><td><a href="/es/bolsas/saopaulo.html">Abrir</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
             <div class="tool-info">
-                <p><strong>Referencia operativa:</strong> Las franjas mostradas consideran sesiones regulares de lunes a viernes en UTC, sin descontar festivos locales específicos de cada país.</p>
+                <p><strong>Observación y margen de error:</strong> Las franjas mostradas reflejan sesiones regulares estimadas de lunes a viernes en UTC (variaciones estacionales de horario de verano en cada país, festivos nacionales y subastas de apertura y cierre no se descuentan automáticamente).</p>
             </div>
         </div>
 
-        <!-- 3. Calculadora de Interés Compuesto + Texto Informativo -->
+        <!-- 3. Calculadora de Interés Compuesto -->
         <div class="card-section" id="cardCompoundSection">
             <div class="section-title" id="titleCompound">📈 Calculadora de Interés Compuesto</div>
             <div class="calc-grid">
@@ -548,7 +585,7 @@
             <div class="tool-info" id="ciInfoBox"></div>
         </div>
 
-        <!-- 4. Calculadora de Préstamos y Financiación + Texto Informativo -->
+        <!-- 4. Calculadora de Préstamos y Financiación -->
         <div class="card-section" id="cardLoanSection">
             <div class="section-title" id="titleLoan">🏦 Calculadora de Préstamos y Financiación</div>
             <div class="calc-grid">
@@ -588,27 +625,27 @@
             <div class="tool-info" id="loanInfoBox"></div>
         </div>
 
-        <!-- 5. Centros Globales SEO (apuntando a /es/cambio/ y /es/bolsas/) -->
+        <!-- 5. Centros Globales SEO (19 Centros: 9 de Divisas + 10 de Bolsas) -->
         <nav class="hubs-section" id="hubsSection" aria-label="Centros Financieros y de Divisas Globales">
             <h3 id="hubsMainTitle">🌍 Centros Globales Financieros y de Divisas</h3>
-            <p class="hubs-intro">Cada centro reúne contexto local de divisa, horarios de mercado y lectura económica por plaza financiera. Usa los enlaces siguientes para recorrer monedas de referencia y sesiones bursátiles que conectan economías regionales con el panorama global.</p>
+            <p class="hubs-intro">Cada centro reúne contexto local de divisa, horarios de apertura y cierre y lectura económica por plaza financiera. Utiliza los enlaces siguientes para recorrer monedas de referencia y sesiones bursátiles que conectan economías regionales con el panorama global.</p>
             <div class="hubs-grid">
                 <div class="hub-group">
-                    <h4 id="hubsCurrencyTitle">💱 Centros de Cambio de Divisas</h4>
+                    <h4 id="hubsCurrencyTitle">💱 Centros de Cambio de Divisas (9)</h4>
                     <div class="hub-links">
-                        <a href="/es/cambio/newyork.html">Tipos de Cambio USD - Nueva York</a>
-                        <a href="/es/cambio/london.html">Tipos de Cambio GBP - Londres</a>
-                        <a href="/es/cambio/tokyo.html">Tipos de Cambio JPY - Tokio</a>
-                        <a href="/es/cambio/saopaulo.html">Tipos de Cambio BRL - São Paulo</a>
-                        <a href="/es/cambio/frankfurt.html">Tipos de Cambio EUR - Fráncfort</a>
-                        <a href="/es/cambio/hongkong.html">Tipos de Cambio HKD - Hong Kong</a>
-                        <a href="/es/cambio/singapore.html">Tipos de Cambio SGD - Singapur</a>
-                        <a href="/es/cambio/paris.html">Tipos de Cambio EUR - París</a>
-                        <a href="/es/cambio/sydney.html">Tipos de Cambio AUD - Sídney</a>
+                        <a href="/es/cambio/newyork.html">Cambio USD - Nueva York</a>
+                        <a href="/es/cambio/london.html">Cambio GBP - Londres</a>
+                        <a href="/es/cambio/tokyo.html">Cambio JPY - Tokio</a>
+                        <a href="/es/cambio/saopaulo.html">Cambio BRL - São Paulo</a>
+                        <a href="/es/cambio/frankfurt.html">Cambio EUR - Fráncfort</a>
+                        <a href="/es/cambio/hongkong.html">Cambio HKD - Hong Kong</a>
+                        <a href="/es/cambio/singapore.html">Cambio SGD - Singapur</a>
+                        <a href="/es/cambio/paris.html">Cambio EUR - París</a>
+                        <a href="/es/cambio/sydney.html">Cambio AUD - Sídney</a>
                     </div>
                 </div>
                 <div class="hub-group">
-                    <h4 id="hubsStocksTitle">📈 Centros Bursátiles Globales</h4>
+                    <h4 id="hubsStocksTitle">📈 Centros Bursátiles Globales (10)</h4>
                     <div class="hub-links">
                         <a href="/es/bolsas/newyork.html">Bolsa NYSE - Nueva York</a>
                         <a href="/es/bolsas/london.html">Bolsa LSE - Londres</a>
@@ -625,139 +662,186 @@
             </div>
         </nav>
 
-        <!-- 6. Guías Completas & Inteligencia Editorial (10 Artículos Renderizados en el HTML) -->
+        <!-- 6. Guías Completas & Inteligencia Editorial (Alta Densidad) -->
         <main class="guides-wrapper" id="guidesWrapper">
             <article class="guide-article" id="guide_uso">
-                <h2>🧭 Cómo Global Metis Reúne Clima, Divisas y Bolsas en el Mismo Lugar</h2>
-                <p>Tomar decisiones de viaje, presupuesto familiar, compras internacionales o seguimiento de mercado exige observar variables que se cruzan en el día a día. En la página principal de <strong>Global Metis</strong> en español, encuentras pronóstico meteorológico local y regional, cotizaciones de referencia, el estado de las principales sesiones de bolsas y simuladores financieros en un único flujo de lectura.</p>
-                <p>Mientras el clima afecta desplazamientos, logística, consumo de energía y cadenas agrícolas, los tipos de cambio y las tasas de interés influyen en el poder adquisitivo, los costos de importación y el comportamiento de los activos globales. Reunir estas señales evita alternar entre decenas de pestañas aisladas cuando necesitas contexto rápido.</p>
-                <h3>Cómo Usar las Herramientas en la Práctica</h3>
+                <h2>🧭 Cómo Usar Global Metis en el Día a Día</h2>
+                <p>Las decisiones cotidianas en logística, viajes, rutina urbana, comercio exterior, comercio electrónico transfronterizo o planificación financiera rara vez dependen de un único indicador aislado. Un frente frío o una tormenta intensa retrasan entregas, alteran el consumo energético en naves y viviendas y exigen rutas alternativas; las diferencias horarias afectan reuniones, ventanas de atención, embarques y seguimiento de mercados; las simulaciones previas a firmar un contrato evitan sorpresas en el presupuesto mensual.</p>
+                <p>Global Metis reúne en una sola interfaz el pronóstico meteorológico local, el reloj sincronizado de la ciudad consultada, los tipos de cambio de referencia, el radar estimado de sesiones bursátiles y las calculadoras financieras. En lugar de alternar entre pestañas desconectadas, puedes cruzar el clima de la región con el ritmo de operación de las plazas financieras y el impacto numérico en tu presupuesto.</p>
+                <h3>Flujo Práctico de Consulta por Perfil</h3>
                 <ul>
-                    <li><strong>Búsqueda, GPS y Ciudades Favoritas:</strong> Usa la barra de búsqueda para consultar cualquier ciudad, activa el botón de GPS para detectar tu posición actual o guarda hasta cuatro ciudades favoritas con el ícono de estrella para alternar entre destinos (como casa, trabajo o viaje) en un toque.</li>
-                    <li><strong>Reloj Local y Pronóstico en Capas:</strong> Observa el reloj sincronizado con la zona horaria del lugar seleccionado, compara la temperatura actual con máxima, mínima y sensación térmica, y sigue tanto la evolución hora a hora como la tendencia de los próximos días.</li>
-                    <li><strong>Conversor y Calculadoras de Planificación:</strong> Prueba escenarios de conversión de divisas antes de gastos en dólar, euro o real, simula el efecto de los aportes mensuales en el interés compuesto y compara cuotas constantes (Price) o decrecientes (SAC) en financiaciones.</li>
+                    <li><strong>Rutina local y desplazamientos:</strong> Comienza por la barra de búsqueda o por el botón <strong>🎯 (GPS)</strong> para cargar la temperatura actual, la sensación térmica, la amplitud térmica y la probabilidad de lluvia en las próximas horas.</li>
+                    <li><strong>Seguimiento recurrente de sedes o ciudades:</strong> Guarda hasta 4 ciudades frecuentes con el botón <strong>⭐</strong> para alternar entre oficinas, destinos de viaje o centros financieros en un clic.</li>
+                    <li><strong>Navegación en la cinta de los 19 centros:</strong> Usa la cinta continua superior para abrir directamente las páginas temáticas de divisas o bolsas; haz clic en <strong>Pausar</strong> o pasa el cursor para inspeccionar un elemento con calma.</li>
+                    <li><strong>Simulación antes de compromisos:</strong> Usa las calculadoras de interés compuesto y préstamos para comparar plazos, tasas y sistemas de amortización antes de asumir cuotas o metas de largo plazo.</li>
                 </ul>
+                <h3>Escenarios Operativos en los que el Cruce de Datos Ayuda</h3>
+                <p>En operaciones minoristas y de distribución, los picos de calor o la lluvia prolongada alteran la demanda de artículos estacionales y la productividad en campo. En equipos distribuidos entre zonas horarias, verificar la hora local del destino antes de programar aprobaciones o cierres reduce fallos de coordinación. En finanzas personales, probar dos escenarios de plazo o tasa antes de contratar un crédito ayuda a identificar el límite real de tolerancia del presupuesto.</p>
+                <h3>Lista de Verificación Rápida Antes de Decidir</h3>
+                <ol>
+                    <li>Confirma la zona horaria de la ciudad consultada en <code>liveClock</code> para evitar errores de agenda entre países.</li>
+                    <li>Observa la tendencia de lluvia y temperatura en las próximas 6 a 12 horas en rutas críticas o eventos al aire libre.</li>
+                    <li>Trata el conversor de divisas como estimación de referencia y valida margen, impuestos y comisiones con tu banco.</li>
+                    <li>Usa el radar de bolsas como guía de franja UTC, verificando festivos locales y avisos oficiales en las páginas de centro.</li>
+                </ol>
                 <div class="guide-highlight">
-                    <strong>Lectura Combinada:</strong> Usa los números instantáneos de la pantalla para responder a la pregunta inmediata (qué hacer hoy o esta semana) y los centros de divisas y bolsas para entender el contexto más amplio de esa plaza financiera.
+                    <strong>Consejo de lectura:</strong> Al alternar entre ciudades de hemisferios opuestos, recuerda que el tema visual y la mascota acompañan el día o la noche del lugar consultado, no solo el reloj de tu equipo.
                 </div>
             </article>
 
             <article class="guide-article" id="guide_bolsas">
-                <h2>📈 Guía Completa de las Bolsas de Valores Globales y Sesiones de Mercado</h2>
-                <p>Entender cómo operan las bolsas internacionales en diferentes zonas horarias es esencial para inversores, operadores y empresas que siguen los flujos globales de capital. Los mercados financieros siguen un ciclo continuo durante los días hábiles, transfiriendo liquidez de Asia-Pacífico hacia Europa y, luego, hacia América.</p>
-                <h3>Principales Centros Financieros Globales</h3>
+                <h2>📈 Guía Completa de las Bolsas de Valores Globales, Apertura y Cierre</h2>
+                <p>Los mercados accionarios operan como un relevo continuo a lo largo de la semana hábil. Cuando las bolsas de Asia y el Pacífico cierran la jornada, Europa ya está en plena actividad; pocas horas después, el inicio de las operaciones en América crea ventanas de mayor liquidez, ajuste de precios y reacción a datos macroeconómicos publicados durante el día, como decisiones de tasas, inflación y resultados corporativos.</p>
+                <p>En la versión actual de Global Metis, el Radar de Sesiones y la cinta de los 19 centros <strong>no consumen una API de bolsas en tiempo real</strong>: el estado de Abierta o Cerrada se estima localmente en el navegador a partir del reloj UTC y los días hábiles (lunes a viernes). Las páginas en <code>/es/bolsas/</code> funcionan como centros de orientación, contexto horario, moneda local y derivación a fuentes oficiales.</p>
+                <div class="guide-table-wrap">
+                    <table class="guide-table">
+                        <thead>
+                            <tr>
+                                <th>Bolsa / Plaza</th>
+                                <th>Zona IANA</th>
+                                <th>Franja Regular (UTC)</th>
+                                <th>Moneda Local</th>
+                                <th>Rol en el Ciclo Global</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>TSE (Tokio)</td><td>Asia/Tokyo</td><td>00:00 – 06:00</td><td>JPY</td><td>Abre el ciclo asiático y reacciona a datos de Japón y China.</td></tr>
+                            <tr><td>ASX (Sídney)</td><td>Australia/Sydney</td><td>00:00 – 06:00</td><td>AUD</td><td>Referencia del Pacífico, minería y materias primas regionales.</td></tr>
+                            <tr><td>SGX (Singapur)</td><td>Asia/Singapore</td><td>01:00 – 09:00</td><td>SGD</td><td>Centro regional de derivados, divisas y comercio marítimo.</td></tr>
+                            <tr><td>HKEX (Hong Kong)</td><td>Asia/Hong_Kong</td><td>01:30 – 08:00</td><td>HKD</td><td>Conexión relevante entre capitales globales y empresas chinas.</td></tr>
+                            <tr><td>LSE (Londres)</td><td>Europe/London</td><td>08:00 – 16:30</td><td>GBP</td><td>Puente entre Asia y América; fuerte liquidez en FX y acciones.</td></tr>
+                            <tr><td>Xetra (Fráncfort)</td><td>Europe/Berlin</td><td>08:00 – 16:30</td><td>EUR</td><td>Termómetro industrial y corporativo de la zona del euro.</td></tr>
+                            <tr><td>Euronext (París)</td><td>Europe/Paris</td><td>08:00 – 16:30</td><td>EUR</td><td>Liquidez europea en lujo, energía, industria y banca.</td></tr>
+                            <tr><td>SIX (Zúrich)</td><td>Europe/Zurich</td><td>08:00 – 16:30</td><td>CHF</td><td>Plaza defensiva con fuerte presencia farmacéutica y financiera.</td></tr>
+                            <tr><td>B3 (São Paulo)</td><td>America/Sao_Paulo</td><td>13:00 – 20:00</td><td>BRL</td><td>Principal plaza de América Latina; sensible a tasas y materias primas.</td></tr>
+                            <tr><td>NYSE (Nueva York)</td><td>America/New_York</td><td>14:30 – 21:00</td><td>USD</td><td>Mayor referencia de liquidez accionaria global y flujo institucional.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <h3>Lo que el Reloj UTC No Cubre Automáticamente</h3>
                 <ul>
-                    <li><strong>Bolsa de Nueva York (NYSE) y NASDAQ:</strong> Los mayores mercados accionarios del mundo por capitalización bursátil, sirviendo de referencia global para tecnología, industria y acciones de gran liquidez.</li>
-                    <li><strong>Bolsa de Londres (LSE):</strong> El principal centro de liquidez de Europa, conectando el cierre asiático con la mañana norteamericana y generando picos relevantes de volumen.</li>
-                    <li><strong>Bolsa de Tokio (TSE):</strong> El centro de las acciones asiáticas, fuertemente influenciado por exportadoras, política monetaria del Banco de Japón y movimientos del par USD/JPY.</li>
-                    <li><strong>B3 (Brasil, Bolsa, Balcão — São Paulo):</strong> La principal bolsa de América Latina, reflejando ciclos de materias primas, flujo de capital hacia mercados emergentes y diferenciales de tasas.</li>
+                    <li><strong>Festivos nacionales y regionales:</strong> Una bolsa puede estar cerrada en un día hábil por festivo local aunque la franja UTC indique horario regular.</li>
+                    <li><strong>Horario de verano (DST) asimétrico:</strong> No todos los países cambian sus relojes en la misma semana, lo que puede desplazar temporalmente la diferencia respecto a UTC.</li>
+                    <li><strong>Subastas, sesiones reducidas y suspensiones:</strong> Vísperas de festivos, subastas de apertura/cierre o incidencias técnicas requieren verificación en el portal oficial del operador.</li>
                 </ul>
+                <h3>Cómo Usar los Centros Bursátiles para una Derivación Segura</h3>
+                <p>Al abrir una página de bolsa desde el menú o la cinta superior, utiliza el contexto horario y de moneda como filtro inicial y, para consultar precios, comunicados oficiales o calendarios de sesiones, acude al portal institucional de la bolsa o intermediario regulado. Evita tomar decisiones de ejecución basadas únicamente en indicadores estáticos de sesión.</p>
                 <div class="guide-highlight">
-                    <strong>Superposición de Mercados:</strong> La mayor liquidez y volatilidad diaria suelen ocurrir en la superposición entre Londres y Nueva York (13:30 a 16:30 UTC), cuando las mesas institucionales de ambos lados del Atlántico realizan ajustes importantes de posición.
+                    <strong>Ventana de superposición:</strong> El cruce entre Londres y Nueva York (alrededor de 13:30–16:30 UTC, según la época del año) suele concentrar el mayor volumen de noticias y ajustes simultáneos.
                 </div>
             </article>
 
             <article class="guide-article" id="guide_cambio">
                 <h2>💱 Mercado de Divisas (Forex) y Dinámica Internacional de las Monedas</h2>
-                <p>El mercado cambiario es el mayor y más líquido mercado financiero del mundo, con un volumen diario que supera billones de dólares. A diferencia de las bolsas centralizadas, la negociación de monedas ocurre en el mercado extrabursátil (OTC) a través de redes bancarias globales.</p>
-                <h3>Principales Vectores de los Tipos de Cambio</h3>
+                <p>El mercado de divisas opera de forma descentralizada entre bancos, cámaras de compensación, tesorerías corporativas y participantes institucionales. A diferencia de una bolsa única con campana de apertura, la formación de precios sigue la liquidez de las regiones activas durante cinco días por semana, con mayor profundidad cuando centros como Londres y Nueva York operan en paralelo.</p>
+                <p>En Global Metis, el conversor y las fichas de moneda de la cinta superior utilizan tasas de referencia obtenidas mediante <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" class="credit-link">ExchangeRate-API</a>. Estas cotizaciones son útiles para comparar órdenes de magnitud, planificar viajes o seguir tendencias, pero no sustituyen el presupuesto final de un banco, corredor o entidad de pago.</p>
+                <h3>Por Qué la Cotización del Conversor Difiere de la Operación Real</h3>
                 <ul>
-                    <li><strong>Tasas de Interés de los Bancos Centrales:</strong> Las decisiones de la Reserva Federal (Fed), el Banco Central Europeo (BCE), el Banco de Japón (BoJ) y el Banco Central de Brasil (BCB) influyen directamente en el diferencial de tasas y la atracción de capitales.</li>
-                    <li><strong>Inflación y Poder Adquisitivo:</strong> Los datos de inflación al consumidor determinan las tasas reales; las monedas con inflación controlada tienden a preservar mejor el poder adquisitivo a largo plazo.</li>
-                    <li><strong>Balanza Comercial y Materias Primas:</strong> Los países exportadores de materias primas (como Brasil y Australia) suelen ver apreciación cambiaria cuando crece la demanda global de materias primas, energía y productos agrícolas.</li>
+                    <li><strong>Margen cambiario (spread):</strong> La diferencia entre compra y venta varía según la liquidez del par, la hora y el canal utilizado.</li>
+                    <li><strong>Impuestos y cargos locales:</strong> Tributos sobre operaciones financieras, comisiones de transferencia internacional o recargos de tarjeta forman parte del costo efectivo.</li>
+                    <li><strong>Latencia de actualización:</strong> Cachés periódicos y cierres de mercados locales pueden generar desfase en episodios de choque macroeconómico.</li>
                 </ul>
-                <p>Utilizar herramientas de conversión en tiempo real ayuda a viajeros, profesionales remotos, importadores e inversores a seguir variaciones de cotización y planificar transferencias internacionales con mayor precisión.</p>
+                <h3>Buenas Prácticas en Compras y Remesas Internacionales</h3>
+                <p>Compara siempre el <strong>costo efectivo total</strong> (importe convertido + margen + comisión fija + impuestos), evita conversiones fraccionadas innecesarias en divisas de menor liquidez y observa el calendario de liquidación del medio de pago elegido. En contratos comerciales de mediano plazo, la variación cambiaria puede revertir márgenes previstos en moneda local.</p>
             </article>
 
             <article class="guide-article" id="guide_saude">
                 <h2>💰 Salud Financiera Personal y Resiliencia Macroeconómica</h2>
-                <p>Construir una salud financiera sólida exige proteger el presupuesto personal frente a la inflación, las oscilaciones cambiarias y las desaceleraciones económicas. Ya sea en un gran centro financiero o en una economía emergente, los hábitos estructurados crean estabilidad a largo plazo.</p>
-                <h3>4 Pilares de una Salud Financiera Fuerte</h3>
+                <p>La salud financiera no depende solo de cuánto se ingresa, sino de la distancia entre el costo de vida fijo y el ingreso neto, sumada a la capacidad de atravesar imprevistos sin vender activos bajo presión ni recurrir a crédito rotativo de alto costo.</p>
+                <p>Cuando las tasas de interés y la inflación cambian de nivel, los hogares y pequeños negocios con deudas de corto plazo sienten el impacto antes. Estructurar reservas, revisar contratos recurrentes y ajustar plazos de crédito reducen el riesgo de decisiones precipitadas.</p>
+                <h3>Pilares de Organización en el Día a Día</h3>
                 <ul>
-                    <li><strong>1. Reserva de Emergencia y Diversificación Cambial:</strong> Mantén de 6 a 12 meses de gastos esenciales en instrumentos de alta liquidez y bajo riesgo. Diversificar una parte en monedas fuertes (como USD, EUR o CHF) ayuda a reducir el impacto de devaluaciones locales.</li>
-                    <li><strong>2. Asignación Inteligente del Presupuesto:</strong> Adopta una referencia estructurada, como 50% para necesidades esenciales, 30% para estilo de vida y desarrollo personal, y al menos 20% destinados al pago de deudas y formación de patrimonio.</li>
-                    <li><strong>3. Protección Contra la Inflación:</strong> Dejar recursos inactivos sin rendimiento erosiona el poder adquisitivo con el paso del tiempo. Prioriza bonos indexados a la inflación, acciones que pagan dividendos o fondos diversificados alineados con tu perfil de riesgo.</li>
-                    <li><strong>4. Gestión Continua del Riesgo:</strong> Evita deudas de consumo con intereses elevados y nunca destines la reserva de emergencia de corto plazo a activos de alta volatilidad, como criptomonedas o derivados apalancados.</li>
+                    <li><strong>Reserva de emergencia líquida:</strong> Prioriza instrumentos de rescate rápido para cubrir varios meses de vivienda, alimentación, salud y transporte.</li>
+                    <li><strong>Tope de endeudamiento:</strong> Evita sumar préstamos, cuotas de tarjeta y contratos recurrentes por encima de lo que el presupuesto soporta en meses de menor ingreso.</li>
+                    <li><strong>Separación de horizontes:</strong> El dinero de corto plazo exige previsibilidad; las metas de largo plazo admiten aportes constantes y revisión periódica.</li>
+                    <li><strong>Costo de oportunidad cambiario:</strong> Mantener parte de metas internacionales en moneda fuerte puede ayudar en la planificación, siempre que respete costos de conversión y horizonte de uso.</li>
                 </ul>
+                <h3>Diagnóstico Trimestral Recomendado</h3>
+                <p>Cada tres meses, suma el saldo líquido disponible, compáralo con el promedio de gastos esenciales, mapea vencimientos de deudas y comprueba si seguros, suscripciones y planes siguen ajustándose a la realidad actual del hogar o la operación. Los ajustes pequeños y sostenidos suelen tener mayor efecto que los recortes aislados.</p>
             </article>
 
             <article class="guide-article" id="guide_clima">
-                <h2>🌦️ Meteorología de Alta Resolución, Estacionalidad e Impacto Económico</h2>
-                <p>Global Metis integra modelos numéricos atmosféricos proporcionados por el <strong>Instituto Meteorológico de Noruega (MET Norway)</strong>. Además de su utilidad en el día a día, los pronósticos meteorológicos precisos ejercen un papel relevante en las cadenas de suministro, el consumo de energía, la logística aérea y los precios de las materias primas agrícolas.</p>
-                <p>Las anomalías térmicas afectan directamente la demanda de gas natural y energía eléctrica en América del Norte y en Europa, mientras que los regímenes de lluvia y olas de calor en América del Sur influyen en las cosechas globales de soja, maíz, café y azúcar — conectando la meteorología en tiempo real con los mercados financieros.</p>
-                <h3>Puntos de Atención al Interpretar Datos y Simulaciones</h3>
+                <h2>🌦️ Meteorología de Alta Resolución e Impacto Económico</h2>
+                <p>El clima es una variable económica concreta. Las olas de calor elevan el pico de consumo eléctrico y presionan las cadenas de refrigeración; las sequías prolongadas afectan cosechas, embalses y fletes fluviales; las tormentas severas interrumpen puertos, carreteras, cadenas de suministro y operaciones aéreas.</p>
+                <p>Este portal utiliza datos de pronóstico del <a href="https://www.met.no/" target="_blank" rel="noopener noreferrer" class="credit-link">Instituto Meteorológico de Noruega (MET Norway)</a>, con coordenadas truncadas para respetar las buenas prácticas del servicio y conversión a la zona horaria de la ciudad consultada.</p>
+                <h3>Cómo Leer Temperatura, Sensación Térmica y Probabilidad</h3>
                 <ul>
-                    <li><strong>Diferencia Entre Referencia y Operación Real:</strong> Las cotizaciones mostradas sirven como referencia informativa; en operaciones cambiarias o compras internacionales, considera el margen (spread), impuestos locales, tarifas de transferencia y horarios de cierre del mercado.</li>
-                    <li><strong>Supuestos de Simulación:</strong> En interés compuesto y financiaciones, pequeñas variaciones en la tasa efectiva, el plazo o los costos accesorios alteran el resultado final. Revisa siempre las condiciones reales antes de cerrar cualquier contrato o inversión.</li>
+                    <li><strong>Mínima y máxima del día:</strong> Indican la amplitud térmica; las amplitudes amplias suelen requerir vestimenta por capas y atención en desplazamientos vespertinos.</li>
+                    <li><strong>Probabilidad de precipitación:</strong> Muestra la opción de lluvia en el intervalo, pero no mide por sí sola el acumulado en milímetros ni la intensidad de las ráfagas.</li>
+                    <li><strong>Cruce con operaciones:</strong> En logística, construcción y comercio, combina el pronóstico por hora con los horarios de recepción y despacho de las plazas involucradas.</li>
                 </ul>
-            </article>
-
-            <!-- Artículo 6 -->
-            <article class="guide-article" id="guide_compostos">
-                <h2>📊 Interés Compuesto en la Práctica: Tiempo, Constancia y Tasa Efectiva</h2>
-                <p>El interés compuesto se calcula no solo sobre el capital inicial, sino también sobre los intereses acumulados de cada período anterior. En plazos cortos, la diferencia frente al interés simple suele ser moderada; con el paso de los años, la curva adquiere mayor pendiente.</p>
-                <p>En la práctica, dos factores suelen pesar más que buscar pequeñas diferencias puntuales de tasa: la regularidad en los aportes periódicos y la constancia durante el horizonte previsto.</p>
-                <h3>Factores que Definen el Resultado</h3>
-                <ul>
-                    <li><strong>Horizonte de capitalización:</strong> A mayor número de períodos compuestos, mayor es el peso de los intereses generados sobre los intereses ya acumulados.</li>
-                    <li><strong>Aportes periódicos:</strong> Las contribuciones constantes amplían la base sobre la que actúa la tasa cada mes, reduciendo la dependencia de un capital inicial elevado.</li>
-                    <li><strong>Tasa nominal vs. tasa efectiva:</strong> Comparar tasas requiere alinear el período de referencia (mensual o anual) y considerar la conversión equivalente entre intervalos.</li>
-                </ul>
+                <h3>Límites de los Modelos Atmosféricos</h3>
+                <p>Los pronósticos de corto plazo (hasta 48–72 horas) suelen presentar mayor estabilidad que las proyecciones extendidas, en especial en zonas montañosas, costeras o sujetas a sistemas convectivos rápidos. Reevalúa rutas y cronogramas conforme ingresan nuevas actualizaciones.</p>
                 <div class="guide-highlight">
-                    <strong>Cómo probar escenarios:</strong> En la Calculadora de Interés Compuesto, modifica el plazo o el aporte mensual manteniendo la misma tasa para observar cómo el tiempo potencia el saldo final.
+                    <strong>Aviso informativo:</strong> Los pronósticos, cotizaciones y simulaciones tienen carácter educativo e informativo, sin sustituir alertas meteorológicas oficiales de protección civil ni asesoría financiera regulada.
                 </div>
             </article>
 
-            <!-- Artículo 7 -->
+            <article class="guide-article" id="guide_metodologia">
+                <h2>📚 Metodología, Fuentes de Datos y Preguntas Frecuentes (FAQ)</h2>
+                <p>La transparencia sobre el origen de las cifras evita interpretaciones erróneas en decisiones financieras, logísticas o técnicas. A continuación se detallan los criterios adoptados en cada módulo de Global Metis:</p>
+                <ul>
+                    <li><strong>Clima:</strong> <a href="https://www.met.no/" target="_blank" rel="noopener noreferrer" class="credit-link">Instituto Meteorológico de Noruega (MET Norway)</a> (licencia CC BY 4.0), con redondeo de coordenadas y conversión a la zona local.</li>
+                    <li><strong>Divisas de referencia:</strong> <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" class="credit-link">ExchangeRate-API</a>, con actualización periódica y respaldo local si falla la red.</li>
+                    <li><strong>Bolsas de valores:</strong> Estimación local por hora UTC y días hábiles, sin API de flujo en vivo.</li>
+                    <li><strong>FAQ — ¿Puedo usar los valores del conversor para cerrar cambio?</strong> No como garantía final; úsalos como referencia y confirma margen, comisiones e impuestos con la entidad financiera.</li>
+                    <li><strong>FAQ — ¿Por qué el radar muestra una bolsa abierta en un festivo local?</strong> Porque el cálculo actual verifica solo día de la semana (lun–vie) y franja UTC, sin calendario de festivos de cada país.</li>
+                    <li><strong>FAQ — ¿Las calculadoras consideran impuestos o seguros?</strong> No; ambas operan sobre los parámetros matemáticos ingresados con fines educativos y comparativos.</li>
+                </ul>
+            </article>
+
+            <article class="guide-article" id="guide_compostos">
+                <h2>📊 Interés Compuesto en la Práctica: Tiempo, Constancia y Tasa Efectiva</h2>
+                <p>En el interés compuesto, cada período calcula el rendimiento sobre el capital inicial más los intereses ya incorporados. Al comienzo, el aporte mensual domina el crecimiento del saldo; con el paso de los años, los intereses acumulados pasan a explicar una fracción creciente de la variación mensual, generando el efecto exponencial que distingue los horizontes cortos de los planes de largo plazo.</p>
+                <h3>Ejemplo Numérico Ilustrativo</h3>
+                <p>Un aporte inicial de 1.000 con 200 mensuales durante 5 años (60 meses) suma 13.000 en capital aportado. Según la tasa efectiva y la regularidad de los aportes, la ganancia acumulada puede superar una parte relevante del total invertido, pero las reducciones en la tasa neta o las pausas en los aportes alteran de forma notable el resultado final.</p>
+                <h3>Precauciones al Simular</h3>
+                <ul>
+                    <li><strong>Conversión de tasa:</strong> Cuando eliges tasa anual en la calculadora, el código la convierte a tasa mensual equivalente mediante raíz duodécima, evitando dividir por 12.</li>
+                    <li><strong>Constancia frente a acierto de momento:</strong> Interrumpir aportes en fases de caída suele reducir más el resultado final que pequeñas diferencias de tasa inicial.</li>
+                    <li><strong>Impuestos e inflación:</strong> Las simulaciones brutas muestran la matemática del capital; para metas reales, descuenta tributos y pérdida de poder adquisitivo.</li>
+                </ul>
+            </article>
+
             <article class="guide-article" id="guide_amortizacao">
                 <h2>🏦 Sistemas de Amortización Price y SAC: Cómo Evaluar Cuotas e Intereses</h2>
-                <p>Al contratar un préstamo o financiación en cuotas, cada pago mensual combina dos componentes: la amortización (reducción del capital principal adeudado) y los intereses (costo del financiamiento en el período sobre el saldo restante).</p>
-                <p>Los sistemas Price y SAC reparten esa relación de distinta manera a lo largo del contrato, modificando el comportamiento de las cuotas y el total de intereses abonados al finalizar el plazo.</p>
-                <h3>Comparación Entre Price y SAC</h3>
+                <p>Los préstamos hipotecarios, automotrices o empresariales suelen compararse mediante los sistemas Price y SAC. Ambos parten del mismo saldo pendiente y tasa de interés, pero difieren en la velocidad con que se reduce el capital y en la previsibilidad del flujo de caja mensual.</p>
                 <ul>
-                    <li><strong>Sistema Price (cuotas fijas):</strong> Mantiene el importe de la cuota constante de principio a fin. Al inicio, los intereses ocupan una proporción mayor y la amortización avanza más despacio.</li>
-                    <li><strong>Sistema SAC (amortización constante):</strong> Reduce el saldo deudor de forma lineal cada mes, haciendo que los intereses disminuyan progresivamente y las cuotas sean decrecientes.</li>
-                    <li><strong>Impacto en el presupuesto:</strong> La elección depende de la previsibilidad buscada para la cuota mensual y de la capacidad para asumir cuotas iniciales más altas en el SAC.</li>
+                    <li><strong>Price (cuotas fijas):</strong> Facilita la planificación mensual al mantener el importe constante, aunque reduce el saldo pendiente con mayor lentitud al principio.</li>
+                    <li><strong>SAC (amortización constante):</strong> Comienza con cuotas más altas, pero reduce los intereses mes a mes y suele generar un menor costo total de intereses al final del plazo.</li>
+                    <li><strong>Cargos accesorios:</strong> En contratos reales, compara también TAE/CAE, seguros obligatorios, comisiones de tasación y opciones de amortización anticipada.</li>
                 </ul>
-                <p>Antes de firmar cualquier operación de crédito, conviene comparar simulaciones lado a lado y revisar condiciones adicionales como comisiones administrativas, seguros e impuestos aplicables.</p>
+                <h3>Cómo Elegir Entre Ambos</h3>
+                <p>Si la prioridad inmediata es encajar en el presupuesto inicial sin tensión, Price suele ser más sencillo de acomodar. Si dispones de margen al inicio y buscas reducir el costo acumulado de intereses o cancelar antes del vencimiento, SAC tiende a ser más eficiente.</p>
             </article>
 
-            <!-- Artículo 8 -->
             <article class="guide-article" id="guide_fusos">
                 <h2>🕒 Husos Horarios, Hora UTC y Coordinación Global</h2>
-                <p>El Tiempo Universal Coordinado (UTC) actúa como referencia neutral para sincronizar horarios en distintas regiones del mundo, evitando confusiones derivadas de desplazamientos horarios o ajustes estacionales en determinados países.</p>
-                <p>Cuando un equipo, operación logística o seguimiento de mercados observa ciudades en distintos continentes, consultar el reloj local de cada plaza junto con la referencia UTC facilita una lectura más precisa.</p>
-                <h3>Buenas Prácticas en Agendas Multirregionales</h3>
+                <p>El Tiempo Universal Coordinado (UTC) elimina ambigüedades en agendas internacionales. En lugar de depender de siglas regionales que cambian con el horario de verano, emplear UTC e identificadores IANA (como <code>Europe/Madrid</code>, <code>America/New_York</code> o <code>Asia/Tokyo</code>) mantiene la precisión del cálculo en cualquier época del año.</p>
                 <ul>
-                    <li><strong>Lectura cruzada de horarios:</strong> Compara la hora local mostrada en la tarjeta superior con la zona horaria de tu dispositivo antes de coordinar reuniones o envíos.</li>
-                    <li><strong>Secuencia de sesiones:</strong> Asia, Europa y América abren y cierran en franjas distintas, generando ventanas de transición con distinto nivel de actividad y noticias.</li>
-                    <li><strong>Planificación operativa:</strong> En viajes y logística internacional, considera tanto la diferencia horaria como el ritmo diurno o nocturno de la ciudad de destino.</li>
+                    <li><strong>Planificación de reuniones y envíos:</strong> Confirma siempre el día de la semana en la ciudad de destino, en especial en el cruce entre Asia y América.</li>
+                    <li><strong>Lectura del reloj local:</strong> La tarjeta principal ajusta <code>liveClock</code> a la zona de la ciudad consultada, facilitando la comparación con tu hora actual.</li>
+                    <li><strong>Sincronía con mercados:</strong> Comprender la distancia entre la zona local y UTC ayuda a anticipar cuándo entran en juego informes económicos y aperturas de sesión.</li>
                 </ul>
             </article>
 
-            <!-- Artículo 9 -->
             <article class="guide-article" id="guide_liquidez">
                 <h2>🛡️ Presupuesto, Liquidez y Gestión de Riesgo en la Planificación</h2>
-                <p>La liquidez indica la facilidad y rapidez con la que un recurso puede utilizarse para cubrir compromisos sin pérdida significativa de valor ni necesidad de recurrir a crédito costoso.</p>
-                <p>Un presupuesto equilibrado separa los gastos esenciales previsibles de los gastos variables y fija límites claros para compromisos de largo plazo, conservando un margen de seguridad.</p>
-                <h3>Pilares de Resiliencia Financiera</h3>
+                <p>La liquidez es la capacidad de convertir un recurso en efectivo rápido sin descuento severo. En crisis de crédito, caídas de ingresos o emergencias personales, los activos poco líquidos o muy volátiles pueden obligar a asumir pérdidas evitables.</p>
                 <ul>
-                    <li><strong>Fondo de liquidez:</strong> Contar con recursos disponibles para imprevistos evita que emergencias personales o laborales obliguen a liquidar posiciones en momentos adversos.</li>
-                    <li><strong>Compromiso de ingresos:</strong> Sumar cuotas de préstamos y gastos fijos permite comprobar si queda margen suficiente ante variaciones estacionales del presupuesto.</li>
-                    <li><strong>Plazo de cada meta:</strong> Los objetivos de corto plazo requieren mayor estabilidad y disponibilidad inmediata; los de largo plazo admiten una planificación gradual.</li>
+                    <li><strong>Capas de reserva:</strong> Mantén liquidez inmediata para el mes en curso y reservas escalonadas para metas de mediano plazo.</li>
+                    <li><strong>Revisión periódica:</strong> Reevalúa seguros, suscripciones y cuotas al menos una vez al año o tras cambios relevantes de ingresos.</li>
+                    <li><strong>Diversificación funcional:</strong> Evita concentrar toda la protección financiera en un único emisor, moneda o plazo de carencia.</li>
                 </ul>
             </article>
 
-            <!-- Artículo 10 -->
             <article class="guide-article" id="guide_inflacao">
                 <h2>📉 Inflación, Poder Adquisitivo y Lectura de Indicadores Económicos</h2>
-                <p>La inflación mide la variación general de los precios de bienes y servicios a lo largo del tiempo. Cuando el nivel general de precios sube, un mismo monto nominal adquiere menos bienes o servicios que antes, reduciendo el poder adquisitivo.</p>
-                <p>Por ello, evaluar rendimientos, costos o metas únicamente en cifras nominales puede distorsionar la lectura real: el avance real considera el crecimiento por encima de la pérdida inflacionaria del período.</p>
-                <h3>Cómo Interpretar Indicadores en el Día a Día</h3>
+                <p>La inflación modifica el valor real del dinero con el tiempo. Un saldo que crece 6% anual en términos nominales pierde poder adquisitivo si la cesta de gastos del hogar sube 8% en el mismo período.</p>
                 <ul>
-                    <li><strong>Canasta de consumo propia:</strong> El impacto de la inflación varía según el peso de rubros como vivienda, alimentación, energía y transporte en cada hogar.</li>
-                    <li><strong>Tasas de interés y expectativas:</strong> Los bancos centrales ajustan sus tasas de referencia ante presiones inflacionarias y el ritmo económico, influyendo en el crédito y las divisas.</li>
-                    <li><strong>Comparación internacional:</strong> Las diferencias de inflación y tasas entre países ayudan a explicar parte de la evolución de los tipos de cambio en el mediano y largo plazo.</li>
+                    <li><strong>Inflación personal:</strong> El peso de alquiler, energía, seguro médico y alimentación varía de persona a persona frente a los índices medios oficiales.</li>
+                    <li><strong>Tasas reales y divisas:</strong> Los diferenciales de inflación y política monetaria ayudan a explicar por qué las monedas se aprecian o deprecian en ciclos más largos.</li>
+                    <li><strong>Contratos indexados:</strong> Al comparar actualizaciones de alquiler, servicios o créditos, evalúa la regla de ajuste y la periodicidad antes de renovar.</li>
                 </ul>
             </article>
         </main>
@@ -770,31 +854,22 @@
             <a id="linkCookies" href="/es/cookies.html">Política de Cookies</a>
             <a id="linkTerms" href="/es/terms.html">Términos de Uso</a>
             <a id="linkDisclaimer" href="/es/disclaimer.html">Aviso Legal</a>
-            <button id="btnFooterInstall" type="button" class="btn-footer-install" onclick="instalarAppPWA()">📱 Instalar App</button>
+            <button type="button" id="btnFooterInstall" class="btn-footer-install" onclick="instalarAppPWA()">📱 Instalar App</button>
         </div>
         <div class="footer-cookie-notice" id="footerCookieNotice">
             🍪 <b>Aviso de Cookies:</b> Este portal utiliza cookies y analítica para personalizar pronósticos meteorológicos, zonas horarias y anuncios en cumplimiento con el RGPD y la LGPD. Consulta nuestra <a href="/es/cookies.html">Política de Cookies</a> o <a href="#cookieBanner" onclick="event.preventDefault(); reabrirBannerCookies()">Gestionar Preferencias</a>.
         </div>
-        <p>&copy; 2026 Global Weather &amp; Markets. Todos los derechos reservados.</p>
-        <p class="footer-credits" id="footerCredits">Datos meteorológicos proporcionados por el <a href="https://www.met.no/" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">Instituto Meteorológico de Noruega (MET Norway)</a> bajo licencia CC BY 4.0</p>
+        <p class="footer-credits" id="footerCredits">
+            Datos meteorológicos proporcionados por el <a href="https://www.met.no/" target="_blank" rel="noopener noreferrer" class="credit-link">Instituto Meteorológico de Noruega (MET Norway)</a> bajo licencia CC BY 4.0 · Tipos de cambio de referencia proporcionados por <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" class="credit-link">ExchangeRate-API</a>
+        </p>
+        <p class="footer-copyright">&copy; 2026 Global Weather &amp; Markets. Todos los derechos reservados.</p>
     </footer>
 
-    <!-- Ventana Modal de Avisos Rápidos -->
-    <div id="infoModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 id="modalTitle">Información</h3>
-                <button type="button" class="modal-close" onclick="fecharModal()">&times;</button>
-            </div>
-            <div class="modal-body" id="modalBody"></div>
-        </div>
-    </div>
-
     <!-- Banner de Cookies -->
-    <div id="cookieBanner">
+    <div id="cookieBanner" role="region" aria-label="Aviso de Cookies">
         <div class="cookie-text-group">
             <div class="cookie-header-title" id="cookieTitle">🍪 Valoramos Tu Privacidad y Transparencia</div>
-            <p id="cookieText">Utilizamos cookies y datos de geolocalización para personalizar pronósticos, ajustar zonas horarias locales y mostrar anuncios relevantes conforme al RGPD y la LGPD. Lee nuestra <a href="/es/cookies.html">Política de Cookies</a>.</p>
+            <p id="cookieText">Utilizamos cookies y datos de geolocalización para personalizar pronósticos, ajustar zonas horarias locales y mostrar anuncios relevantes conforme al RGPD y la LGPD. Lee nuestra <a href="/es/cookies.html" class="credit-link">Política de Cookies</a>.</p>
         </div>
         <div class="cookie-actions">
             <button type="button" class="btn-reject" id="btnReject" onclick="salvarPreferenciaCookies('essential')">Solo Esenciales</button>
@@ -805,12 +880,15 @@
     <script>
         const userLang = navigator.language || navigator.userLanguage || 'es-ES';
         const IDIOMA_PAGINA = 'es';
+        let idiomaUsuario = IDIOMA_PAGINA;
 
-        function detectarIdiomaInicial() {
-            return IDIOMA_PAGINA;
+        function escaparHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
         }
-
-        let idiomaUsuario = detectarIdiomaInicial();
 
         function alternarPainelMenu() {
             const panel = document.getElementById('menuExplainerPanel');
@@ -853,7 +931,6 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        /* Varredura en Tiempo Real en la Barra de Búsqueda del Menú */
         function fecharDropdownBusca() {
             const dd = document.getElementById('searchScanDropdown');
             if (dd) dd.classList.remove('open');
@@ -875,7 +952,6 @@
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 fecharPainelMenu();
-                fecharModal();
                 fecharDropdownBusca();
             }
         });
@@ -889,7 +965,6 @@
 
         function coletarItensVarreduraSite() {
             const itens = [];
-
             const secoes = [
                 { id: 'cardHourlySection', titulo: 'Pronóstico por Hora', categoria: 'Clima' },
                 { id: 'cardDailySection', titulo: 'Próximos Días', categoria: 'Clima' },
@@ -937,23 +1012,6 @@
                 });
             });
 
-            const docs = [
-                { key: 'about', href: '/es/about.html', titulo: 'Acerca de Global Weather & Markets Intelligence' },
-                { key: 'privacy', href: '/es/privacy.html', titulo: 'Política de Privacidad (RGPD, LGPD y AdSense)' },
-                { key: 'cookies', href: '/es/cookies.html', titulo: 'Política de Cookies y Tecnologías de Seguimiento' },
-                { key: 'terms', href: '/es/terms.html', titulo: 'Términos de Uso y Acuerdo de la Plataforma' },
-                { key: 'disclaimer', href: '/es/disclaimer.html', titulo: 'Aviso Legal y Exención de Responsabilidad Financiera' }
-            ];
-            docs.forEach(d => {
-                itens.push({
-                    categoria: 'Institucional',
-                    titulo: d.titulo,
-                    trecho: `Abrir página institucional: ${d.titulo} (${d.href})`,
-                    tipo: 'link',
-                    href: d.href
-                });
-            });
-
             return itens;
         }
 
@@ -990,25 +1048,23 @@
             }
 
             const qNorm = normalizarTextoBusca(query);
-            const todosItens = coletarItensVarreduraSite();
-            const matches = todosItens.filter(item =>
+            const matches = coletarItensVarreduraSite().filter(item =>
                 normalizarTextoBusca(item.titulo).includes(qNorm) ||
                 normalizarTextoBusca(item.categoria).includes(qNorm) ||
                 normalizarTextoBusca(item.trecho).includes(qNorm)
             ).slice(0, 8);
 
-            let html = `<div class="scan-group-label">🔎 Búsqueda en el sitio para "${query.replace(/</g, '&lt;')}"</div>`;
-
+            let html = `<div class="scan-group-label">🔎 Búsqueda en el sitio para "${escaparHtml(query)}"</div>`;
             if (matches.length > 0) {
                 matches.forEach(m => {
                     const snippet = gerarTrechoDestaque(m.trecho, qNorm);
                     html += `
-                        <button type="button" class="scan-result-item" onclick="executarAcaoResultado('${m.tipo}', '${m.alvo || ''}', '${m.href || ''}')">
+                        <button type="button" class="scan-result-item" onclick="executarAcaoResultado('${m.tipo}', '${escaparHtml(m.alvo || '')}', '${escaparHtml(m.href || '')}')">
                             <span class="scan-item-title">
-                                <span>${m.titulo}</span>
-                                <span class="scan-item-tag">${m.categoria}</span>
+                                <span>${escaparHtml(m.titulo)}</span>
+                                <span class="scan-item-tag">${escaparHtml(m.categoria)}</span>
                             </span>
-                            <span class="scan-item-snippet">${snippet}</span>
+                            <span class="scan-item-snippet">${escaparHtml(snippet)}</span>
                         </button>
                     `;
                 });
@@ -1020,7 +1076,7 @@
                 <div class="scan-city-action">
                     <button type="button" class="scan-result-item" onclick="fecharPainelMenu(); document.getElementById('searchInput').value = ${JSON.stringify(query)}; buscarCidade()">
                         <span class="scan-item-title">
-                            <span>🌍 Buscar ciudad o país "${query.replace(/</g, '&lt;')}"</span>
+                            <span>🌍 Buscar ciudad o país "${escaparHtml(query)}"</span>
                             <span class="scan-item-tag">Clima</span>
                         </span>
                         <span class="scan-item-snippet">Consultar pronóstico meteorológico y zona horaria de esta ubicación.</span>
@@ -1062,22 +1118,19 @@
                 navPrivacy: "Política de Privacidad",
                 about: "Acerca de", privacy: "Política de Privacidad", cookies: "Política de Cookies", terms: "Términos de Uso", disclaimer: "Aviso Legal",
                 installBtn: "📱 Instalar App",
-                iosInstallTitle: "Instalar en iPhone / iPad",
-                iosInstallHtml: "<p>En Safari, toca el botón <b>Compartir</b> (cuadrado con flecha), desplázate hacia abajo y toca <b>Añadir a pantalla de inicio</b>.</p>",
                 cookieTitle: "🍪 Valoramos Tu Privacidad y Transparencia",
-                cookieMsg: "Utilizamos cookies y datos de geolocalización para personalizar pronósticos, ajustar zonas horarias locales y mostrar anuncios relevantes conforme al RGPD y la LGPD. Lee nuestra <a href=\"/es/cookies.html\">Política de Cookies</a>.",
-                footerCookieHtml: "🍪 <b>Aviso de Cookies:</b> Este portal utiliza cookies para personalizar pronósticos y anuncios conforme al RGPD y la LGPD. Consulta nuestra <a href=\"/es/cookies.html\">Política de Cookies</a> o <a href=\"#cookieBanner\" onclick=\"event.preventDefault(); reabrirBannerCookies()\">Gestionar Preferencias</a>.",
+                cookieMsg: 'Utilizamos cookies y datos de geolocalización para personalizar pronósticos, ajustar zonas horarias locales y mostrar anuncios relevantes conforme al RGPD y la LGPD. Lee nuestra <a href="/es/cookies.html" class="credit-link">Política de Cookies</a>.',
+                footerCookieHtml: '🍪 <b>Aviso de Cookies:</b> Este portal utiliza cookies para personalizar pronósticos y anuncios conforme al RGPD y la LGPD. Consulta nuestra <a href="/es/cookies.html" class="credit-link">Política de Cookies</a> o <a href="#cookieBanner" class="credit-link" onclick="event.preventDefault(); reabrirBannerCookies()">Gestionar Preferencias</a>.',
                 reject: "Solo Esenciales", accept: "Aceptar Todo",
-                loadingMarkets: "📈 Mercados Financieros Globales en Vivo",
                 feelsLike: "Sensación térmica",
-                credits: "Datos meteorológicos proporcionados por el <a href=\"https://www.met.no/\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit; text-decoration:underline;\">Instituto Meteorológico de Noruega (MET Norway)</a> bajo licencia CC BY 4.0",
+                credits: 'Datos meteorológicos proporcionados por el <a href="https://www.met.no/" target="_blank" rel="noopener noreferrer" class="credit-link">Instituto Meteorológico de Noruega (MET Norway)</a> bajo licencia CC BY 4.0 · Tipos de cambio de referencia proporcionados por <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" class="credit-link">ExchangeRate-API</a>',
                 hourlyTitle: "Pronóstico por Hora",
                 dailyTitle: "Próximos Días",
                 titleConv: "💱 Conversor de Divisas Instantáneo",
                 convInfoHtml: `
-                    <p><strong>Para qué sirve:</strong> Comparar montos rápidamente entre divisas para viajes internacionales, compras en el exterior y seguimiento de cotizaciones.</p>
-                    <p><strong>Cómo usarlo:</strong> Escribe el importe, selecciona la moneda base (USD, EUR o BRL) y consulta la conversión equivalente al instante.</p>
-                    <p><strong>Qué ofrece:</strong> Cotizaciones de referencia actualizadas periódicamente. El margen bancario, las comisiones de tarjeta y los impuestos locales pueden variar.</p>
+                    <p><strong>Finalidad:</strong> Comparar importes entre divisas para viajes, compras internacionales y seguimiento de tasas de referencia.</p>
+                    <p><strong>Cómo utilizar:</strong> Introduce el importe, selecciona la moneda base (USD, EUR o BRL) y consulta los valores equivalentes al instante.</p>
+                    <p><strong>Observación:</strong> Cotizaciones de referencia periódicas proporcionadas por <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" class="credit-link">ExchangeRate-API</a>; diferencias bancarias, comisiones e impuestos pueden alterar el importe final de la operación.</p>
                 `,
                 titleMarketsRadar: "🌐 Radar de Sesiones de Mercados Globales",
                 titleCompound: "📈 Calculadora de Interés Compuesto",
@@ -1096,9 +1149,9 @@
                 ciInvestedLabel: "Total Aportado",
                 ciInterestLabel: "Total de Intereses Ganados",
                 ciInfoHtml: `
-                    <p><strong>Para qué sirve:</strong> Simular cómo crece el dinero a lo largo del tiempo cuando los intereses generados en cada período pasan a generar nuevos intereses.</p>
-                    <p><strong>Cómo usarlo:</strong> Indica el monto inicial, el aporte mensual recurrente, la tasa de interés (anual o mensual) y el plazo deseado.</p>
-                    <p><strong>Qué ofrece:</strong> Proyección del saldo final, total invertido y total de intereses acumulados con fines educativos — sin carácter de recomendación financiera.</p>
+                    <p><strong>Finalidad:</strong> Proyectar la evolución de un capital con aportes periódicos y capitalización compuesta a lo largo del tiempo.</p>
+                    <p><strong>Cómo utilizar:</strong> Completa el monto inicial, el aporte mensual, la tasa de interés (anual o mensual) y el plazo en años o meses.</p>
+                    <p><strong>Observación:</strong> Simulación educativa basada en los parámetros ingresados, sin constituir recomendación de inversión.</p>
                 `,
                 titleLoan: "🏦 Calculadora de Préstamos y Financiación",
                 lblLoanAmount: "Monto Prestado / Financiado",
@@ -1116,13 +1169,13 @@
                 loanTotalPaid: "Total Pagado",
                 loanTotalInterest: "Total de Intereses Pagados",
                 loanInfoHtml: `
-                    <p><strong>Para qué sirve:</strong> Estimar cuotas mensuales y el costo total de intereses antes de solicitar un préstamo o financiación.</p>
-                    <p><strong>Cómo usarlo:</strong> Completa el monto financiado, la tasa de interés, el número de cuotas mensuales y elige entre cuotas fijas (Price) o decrecientes (SAC).</p>
-                    <p><strong>Qué ofrece:</strong> Estimación del valor de las cuotas, monto total pagado y costo total de intereses. Las propuestas bancarias reales pueden incluir comisiones, seguros o tributos.</p>
+                    <p><strong>Finalidad:</strong> Estimar cuotas mensuales y el costo total de intereses en operaciones de crédito o financiación.</p>
+                    <p><strong>Cómo utilizar:</strong> Indica el monto financiado, la tasa de interés, el número de cuotas mensuales y el sistema de amortización (Price o SAC).</p>
+                    <p><strong>Observación:</strong> Estimación ilustrativa; las propuestas formales pueden incluir comisiones, seguros, impuestos u otros cargos.</p>
                 `,
                 hubsMainTitle: "🌍 Centros Globales Financieros y de Divisas",
-                hubsCurrencyTitle: "💱 Centros de Cambio de Divisas",
-                hubsStocksTitle: "📈 Centros Bursátiles Globales",
+                hubsCurrencyTitle: "💱 Centros de Cambio de Divisas (9)",
+                hubsStocksTitle: "📈 Centros Bursátiles Globales (10)",
                 locatingText: "📍 Localizando GPS...",
                 gpsDenied: "Permite el acceso a la ubicación en la configuración del navegador o busca tu ciudad manualmente."
             }
@@ -1156,7 +1209,6 @@
             document.getElementById('convInfoBox').innerHTML = t.convInfoHtml;
             document.getElementById('titleMarketsRadar').innerText = t.titleMarketsRadar;
 
-            // Calculadora de Interés Compuesto
             document.getElementById('titleCompound').innerText = t.titleCompound;
             document.getElementById('lblCiInitial').innerText = t.lblCiInitial;
             document.getElementById('lblCiMonthly').innerText = t.lblCiMonthly;
@@ -1171,7 +1223,6 @@
             document.getElementById('btnCalcCompound').innerText = t.btnCalcCompound;
             document.getElementById('ciInfoBox').innerHTML = t.ciInfoHtml;
 
-            // Calculadora de Préstamos y Financiación
             document.getElementById('titleLoan').innerText = t.titleLoan;
             document.getElementById('lblLoanAmount').innerText = t.lblLoanAmount;
             document.getElementById('lblLoanRate').innerText = t.lblLoanRate;
@@ -1185,7 +1236,6 @@
             document.getElementById('btnCalcLoan').innerText = t.btnCalcLoan;
             document.getElementById('loanInfoBox').innerHTML = t.loanInfoHtml;
 
-            // Centros y Pie de Página
             document.getElementById('hubsMainTitle').innerText = t.hubsMainTitle;
             document.getElementById('hubsCurrencyTitle').innerText = t.hubsCurrencyTitle;
             document.getElementById('hubsStocksTitle').innerText = t.hubsStocksTitle;
@@ -1200,36 +1250,28 @@
             document.getElementById('footerCookieNotice').innerHTML = t.footerCookieHtml;
             document.getElementById('btnReject').innerText = t.reject;
             document.getElementById('btnAccept').innerText = t.accept;
-            document.getElementById('txtLoadingMarkets').innerText = t.loadingMarkets;
             document.getElementById('footerCredits').innerHTML = t.credits;
 
             atualizarRadarBolsas();
             converterMoedas();
             calcularJurosCompostos();
             calcularFinanciamento();
+            renderizarTicker19Hubs();
         }
 
         function definirIdiomaManual(novoIdioma) {
             if (!['en', 'pt', 'es', 'ja'].includes(novoIdioma)) return;
             localStorage.setItem('preferredLang', novoIdioma);
-
-            const rotasIdioma = {
-                en: '/',
-                pt: '/pt/',
-                es: '/es/',
-                ja: '/ja/'
-            };
-
+            const rotasIdioma = { en: '/', pt: '/pt/', es: '/es/', ja: '/ja/' };
             const destino = rotasIdioma[novoIdioma] || '/';
             if (window.location.pathname !== destino) {
                 window.location.href = destino;
             }
         }
 
-        function fecharModal() { document.getElementById('infoModal').style.display = 'none'; }
-        window.onclick = function(event) { const modal = document.getElementById('infoModal'); if (event.target === modal) modal.style.display = 'none'; }
-
-        if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(() => {}); }
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js').catch(() => {});
+        }
 
         function salvarPreferenciaCookies(nivel) {
             document.getElementById('cookieBanner').style.display = 'none';
@@ -1262,9 +1304,7 @@
                     deferredPrompt = null;
                 });
             } else if (isIosDevice && !isStandaloneApp) {
-                document.getElementById('modalTitle').innerText = t.iosInstallTitle || 'Instalar en iPhone';
-                document.getElementById('modalBody').innerHTML = t.iosInstallHtml || '<p>Toca Compartir y luego Añadir a pantalla de inicio.</p>';
-                document.getElementById('infoModal').style.display = 'flex';
+                alert('En Safari, toca Compartir y luego Añadir a pantalla de inicio.');
             }
         }
 
@@ -1291,55 +1331,121 @@
             }
         }
 
-        function atualizarRadarBolsas() {
+        function obterStatusSessoesUTC() {
             const now = new Date();
             const utcHour = now.getUTCHours() + now.getUTCMinutes() / 60;
             const day = now.getUTCDay();
             const isWeekday = day >= 1 && day <= 5;
+            return {
+                nyse: isWeekday && utcHour >= 14.5 && utcHour < 21,
+                lse: isWeekday && utcHour >= 8 && utcHour < 16.5,
+                xetra: isWeekday && utcHour >= 8 && utcHour < 16.5,
+                tse: isWeekday && utcHour >= 0 && utcHour < 6,
+                b3: isWeekday && utcHour >= 13 && utcHour < 20,
+                sgx: isWeekday && utcHour >= 1 && utcHour < 9,
+                hkex: isWeekday && utcHour >= 1.5 && utcHour < 8,
+                euronext: isWeekday && utcHour >= 8 && utcHour < 16.5,
+                asx: isWeekday && utcHour >= 0 && utcHour < 6,
+                six: isWeekday && utcHour >= 8 && utcHour < 16.5
+            };
+        }
 
-            const nyseOpen = isWeekday && utcHour >= 14.5 && utcHour < 21;
-            const lseOpen = isWeekday && utcHour >= 8 && utcHour < 16.5;
-            const tseOpen = isWeekday && utcHour >= 0 && utcHour < 6;
-            const b3Open = isWeekday && utcHour >= 13 && utcHour < 20;
-
+        function atualizarRadarBolsas() {
+            const st = obterStatusSessoesUTC();
             const renderBadge = (isOpen) => isOpen
                 ? `<span class="badge-open">🟢 Abierta</span>`
                 : `<span class="badge-closed">🔴 Cerrada</span>`;
 
-            document.getElementById('statusNYSE').innerHTML = renderBadge(nyseOpen);
-            document.getElementById('statusLSE').innerHTML = renderBadge(lseOpen);
-            document.getElementById('statusTSE').innerHTML = renderBadge(tseOpen);
-            document.getElementById('statusB3').innerHTML = renderBadge(b3Open);
+            document.getElementById('statusNYSE').innerHTML = renderBadge(st.nyse);
+            document.getElementById('statusLSE').innerHTML = renderBadge(st.lse);
+            document.getElementById('statusTSE').innerHTML = renderBadge(st.tse);
+            document.getElementById('statusB3').innerHTML = renderBadge(st.b3);
         }
         setInterval(atualizarRadarBolsas, 30000);
 
-        const FALLBACK_RATES = {
-            usdToBrl: 5.5,
-            eurToBrl: 6.0,
-            eurToUsd: 1.09,
-            btcToBrl: 350000
-        };
+        let rateTable = { USD: 1, BRL: 5.5, EUR: 0.92, JPY: 155, GBP: 0.79, HKD: 7.78, SGD: 1.34, AUD: 1.53 };
+        let hubsTickerPausado = false;
 
-        let globalRates = { ...FALLBACK_RATES };
+        function alternarPausaHubsTicker() {
+            const wrap = document.getElementById('hubsTickerWrap');
+            const btn = document.getElementById('btnToggleHubsTicker');
+            if (!wrap || !btn) return;
+            hubsTickerPausado = !hubsTickerPausado;
+            wrap.classList.toggle('is-paused', hubsTickerPausado);
+            btn.setAttribute('aria-pressed', String(hubsTickerPausado));
+            btn.textContent = hubsTickerPausado ? 'Reanudar' : 'Pausar';
+        }
+
+        function montarDados19Hubs() {
+            const st = obterStatusSessoesUTC();
+            const brlPerUsd = rateTable.BRL || 5.5;
+            const eurPerUsd = rateTable.EUR || 0.92;
+            const jpyPerUsd = rateTable.JPY || 155;
+            const gbpPerUsd = rateTable.GBP || 0.79;
+            const hkdPerUsd = rateTable.HKD || 7.78;
+            const sgdPerUsd = rateTable.SGD || 1.34;
+            const audPerUsd = rateTable.AUD || 1.53;
+            const fmt = (n, d = 2) => Number(n).toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+            return [
+                { label: 'FX USD/NY', value: `R$ ${fmt(brlPerUsd, 2)}`, open: true, href: '/es/cambio/newyork.html' },
+                { label: 'FX GBP/LON', value: `1 USD = ${fmt(gbpPerUsd, 3)} GBP`, open: true, href: '/es/cambio/london.html' },
+                { label: 'FX JPY/TYO', value: `¥${fmt(jpyPerUsd, 2)}`, open: true, href: '/es/cambio/tokyo.html' },
+                { label: 'FX BRL/SAO', value: `1 USD = R$${fmt(brlPerUsd, 2)}`, open: true, href: '/es/cambio/saopaulo.html' },
+                { label: 'FX EUR/FRA', value: `1 USD = €${fmt(eurPerUsd, 3)}`, open: true, href: '/es/cambio/frankfurt.html' },
+                { label: 'FX HKD/HKG', value: `${fmt(hkdPerUsd, 2)} HKD`, open: true, href: '/es/cambio/hongkong.html' },
+                { label: 'FX SGD/SIN', value: `${fmt(sgdPerUsd, 3)} SGD`, open: true, href: '/es/cambio/singapore.html' },
+                { label: 'FX EUR/PAR', value: `EUR/USD ${fmt(1 / eurPerUsd, 4)}`, open: true, href: '/es/cambio/paris.html' },
+                { label: 'FX AUD/SYD', value: `${fmt(audPerUsd, 3)} AUD`, open: true, href: '/es/cambio/sydney.html' },
+                { label: 'NYSE NY', value: st.nyse ? 'Abierta' : 'Cerrada', open: st.nyse, href: '/es/bolsas/newyork.html' },
+                { label: 'LSE LON', value: st.lse ? 'Abierta' : 'Cerrada', open: st.lse, href: '/es/bolsas/london.html' },
+                { label: 'TSE TYO', value: st.tse ? 'Abierta' : 'Cerrada', open: st.tse, href: '/es/bolsas/tokyo.html' },
+                { label: 'B3 SAO', value: st.b3 ? 'Abierta' : 'Cerrada', open: st.b3, href: '/es/bolsas/saopaulo.html' },
+                { label: 'Xetra FRA', value: st.xetra ? 'Abierta' : 'Cerrada', open: st.xetra, href: '/es/bolsas/frankfurt.html' },
+                { label: 'HKEX HKG', value: st.hkex ? 'Abierta' : 'Cerrada', open: st.hkex, href: '/es/bolsas/hongkong.html' },
+                { label: 'SGX SIN', value: st.sgx ? 'Abierta' : 'Cerrada', open: st.sgx, href: '/es/bolsas/singapore.html' },
+                { label: 'Euronext PAR', value: st.euronext ? 'Abierta' : 'Cerrada', open: st.euronext, href: '/es/bolsas/paris.html' },
+                { label: 'ASX SYD', value: st.asx ? 'Abierta' : 'Cerrada', open: st.asx, href: '/es/bolsas/sydney.html' },
+                { label: 'SIX ZRH', value: st.six ? 'Abierta' : 'Cerrada', open: st.six, href: '/es/bolsas/zurich.html' }
+            ];
+        }
+
+        function renderizarTicker19Hubs() {
+            const track = document.getElementById('hubsTickerTrack');
+            if (!track) return;
+            const hubs = montarDados19Hubs();
+            const construirBloco = (passada) => hubs.map((h) => `
+                <a class="hub-ticker-chip" href="${h.href}" aria-label="${escaparHtml(h.label)}: ${escaparHtml(h.value)} (${h.open ? 'Abierta' : 'Cerrada'})" ${passada > 0 ? 'aria-hidden="true" tabindex="-1"' : ''}>
+                    <span class="hub-chip-dot ${h.open ? 'open' : 'closed'}"></span>
+                    <span>${escaparHtml(h.label)}</span>
+                    <span class="hub-chip-val">${escaparHtml(h.value)}</span>
+                </a>
+            `).join('');
+
+            track.innerHTML = construirBloco(0) + construirBloco(1);
+
+            const upd = document.getElementById('hubsTickerUpdated');
+            if (upd) {
+                upd.textContent = new Date().toLocaleTimeString(t.locale || 'es-ES', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                });
+            }
+        }
+        setInterval(renderizarTicker19Hubs, 30000);
 
         function converterMoedas() {
             const val = parseFloat(document.getElementById('convInput').value) || 0;
             const base = document.getElementById('convSelect').value;
+            const baseInUsd = base === 'USD' ? val : (val / (rateTable[base] || 1));
 
-            const usdToBrl = Number.isFinite(globalRates.usdToBrl) && globalRates.usdToBrl > 0 ? globalRates.usdToBrl : FALLBACK_RATES.usdToBrl;
-            const eurToBrl = Number.isFinite(globalRates.eurToBrl) && globalRates.eurToBrl > 0 ? globalRates.eurToBrl : FALLBACK_RATES.eurToBrl;
-            const btcToBrl = Number.isFinite(globalRates.btcToBrl) && globalRates.btcToBrl > 0 ? globalRates.btcToBrl : FALLBACK_RATES.btcToBrl;
+            const resUSD = formatarNumero(baseInUsd * (rateTable.USD || 1), 2);
+            const resEUR = formatarNumero(baseInUsd * (rateTable.EUR || 0.92), 2);
+            const resBRL = formatarNumero(baseInUsd * (rateTable.BRL || 5.5), 2);
+            const resJPY = formatarNumero(baseInUsd * (rateTable.JPY || 155), 0);
 
-            let valInBrl = val;
-            if (base === 'USD') valInBrl = val * usdToBrl;
-            if (base === 'EUR') valInBrl = val * eurToBrl;
-
-            const resUSD = formatarNumero(valInBrl / usdToBrl, 2);
-            const resEUR = formatarNumero(valInBrl / eurToBrl, 2);
-            const resBRL = formatarNumero(valInBrl, 2);
-            const resBTC = formatarNumero(valInBrl / btcToBrl, 6);
-
-            document.getElementById('convResult').innerText = `= $${resUSD} USD | €${resEUR} EUR | R$ ${resBRL} BRL | ₿${resBTC} BTC`;
+            document.getElementById('convResult').innerText = `= $${resUSD} USD | €${resEUR} EUR | R$ ${resBRL} BRL | ¥${resJPY} JPY`;
         }
 
         function calcularJurosCompostos() {
@@ -1351,14 +1457,10 @@
             const timeUnit = document.getElementById('ciTimeUnit').value;
 
             const months = timeUnit === 'years' ? timeInput * 12 : timeInput;
-            const monthlyRate = rateType === 'annual'
-                ? Math.pow(1 + rateInput / 100, 1 / 12) - 1
-                : rateInput / 100;
+            const monthlyRate = rateType === 'annual' ? Math.pow(1 + rateInput / 100, 1 / 12) - 1 : rateInput / 100;
 
             let balance = initial;
-            for (let i = 0; i < months; i++) {
-                balance = balance * (1 + monthlyRate) + monthly;
-            }
+            for (let i = 0; i < months; i++) balance = balance * (1 + monthlyRate) + monthly;
 
             const totalInvested = initial + monthly * months;
             const totalInterest = balance - totalInvested;
@@ -1377,10 +1479,7 @@
             const months = Math.max(1, parseInt(document.getElementById('loanMonths').value, 10) || 1);
             const system = document.getElementById('loanSystem').value;
 
-            const monthlyRate = rateType === 'annual'
-                ? Math.pow(1 + rateInput / 100, 1 / 12) - 1
-                : rateInput / 100;
-
+            const monthlyRate = rateType === 'annual' ? Math.pow(1 + rateInput / 100, 1 / 12) - 1 : rateInput / 100;
             let paymentHtml = '';
             let totalPaid = 0;
             let totalInterest = 0;
@@ -1390,7 +1489,6 @@
             } else if (monthlyRate === 0) {
                 const pmt = principal / months;
                 totalPaid = principal;
-                totalInterest = 0;
                 paymentHtml = `<div class="calc-result-main">${t.loanPaymentFixed}: ${formatarNumero(pmt, 2)}</div>`;
             } else if (system === 'sac') {
                 const amort = principal / months;
@@ -1414,47 +1512,43 @@
             `;
         }
 
-        function renderizarTickerMercados() {
-            const ticker = document.getElementById('marketTicker');
-            if (!ticker) return;
-            const usdBrl = globalRates.usdToBrl || FALLBACK_RATES.usdToBrl;
-            const eurUsd = globalRates.eurToUsd || FALLBACK_RATES.eurToUsd;
-            const btcUsd = (globalRates.btcToBrl || FALLBACK_RATES.btcToBrl) / usdBrl;
-
-            ticker.innerHTML = `
-                <div class="market-item">💵 USD/BRL: <b>R$ ${usdBrl.toFixed(2)}</b></div>
-                <div class="market-item">💶 EUR/USD: <b>$${eurUsd.toFixed(4)}</b></div>
-                <div class="market-item">₿ Bitcoin: <b>$${btcUsd.toLocaleString('en-US', { maximumFractionDigits: 0 })}</b></div>
-            `;
+        function aplicarTaxasNoTicker(brl, eur, jpy, gbp, hkd, sgd, aud) {
+            rateTable = {
+                USD: 1,
+                BRL: brl > 0 ? brl : rateTable.BRL,
+                EUR: eur > 0 ? eur : rateTable.EUR,
+                JPY: jpy > 0 ? jpy : rateTable.JPY,
+                GBP: gbp > 0 ? gbp : rateTable.GBP,
+                HKD: hkd > 0 ? hkd : rateTable.HKD,
+                SGD: sgd > 0 ? sgd : rateTable.SGD,
+                AUD: aud > 0 ? aud : rateTable.AUD
+            };
+            converterMoedas();
+            renderizarTicker19Hubs();
         }
 
         async function carregarMercados() {
             try {
-                const res = await fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' });
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                const data = await res.json();
-                const rates = data && data.rates;
-                if (data && data.result === 'success' && rates && rates.BRL && rates.EUR) {
-                    const usdToBrl = parseFloat(rates.BRL);
-                    const eurToUsd = 1 / parseFloat(rates.EUR);
-                    const eurToBrl = usdToBrl * eurToUsd;
-                    if (Number.isFinite(usdToBrl) && Number.isFinite(eurToBrl) && Number.isFinite(eurToUsd)) {
-                        globalRates = {
-                            ...globalRates,
-                            usdToBrl,
-                            eurToBrl,
-                            eurToUsd
-                        };
-                    }
+                const resAlt = await fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' });
+                if (!resAlt.ok) throw new Error('ER-API HTTP ' + resAlt.status);
+                const dataAlt = await resAlt.json();
+                const rates = dataAlt?.rates || {};
+                if (Number(rates.BRL) > 0 && Number(rates.EUR) > 0) {
+                    aplicarTaxasNoTicker(
+                        Number(rates.BRL), Number(rates.EUR), Number(rates.JPY),
+                        Number(rates.GBP), Number(rates.HKD), Number(rates.SGD), Number(rates.AUD)
+                    );
+                    return;
                 }
-            } catch (_) {
-                // Fallback silencioso para evitar errores de CORS/red en la consola
-            }
-            converterMoedas();
-            renderizarTickerMercados();
+            } catch (e) {}
+
+            aplicarTaxasNoTicker(
+                rateTable.BRL, rateTable.EUR, rateTable.JPY,
+                rateTable.GBP, rateTable.HKD, rateTable.SGD, rateTable.AUD
+            );
         }
         carregarMercados();
-        setInterval(carregarMercados, 60000);
+        setInterval(carregarMercados, 300000);
 
         let cidadeAtualInfo = { name: "Madrid, Comunidad de Madrid", lat: 40.4168, lon: -3.7038 };
 
@@ -1479,14 +1573,29 @@
         function renderizarFavoritos() {
             const bar = document.getElementById('favoritesBar');
             const favs = JSON.parse(localStorage.getItem('savedFavs') || '[]');
+            if (!bar) return;
+
             if (favs.length > 0) {
                 bar.style.display = 'flex';
-                bar.innerHTML = favs.map(f => `
-                    <div class="fav-chip" onclick="carregarClima(${f.lat}, ${f.lon}, '${f.name}')">
-                        <span>📍 ${f.name}</span>
-                        <span class="fav-remove" onclick="removerFavorito('${f.name}', event)" title="Eliminar">&times;</span>
-                    </div>
-                `).join('');
+                bar.innerHTML = '';
+                favs.forEach(f => {
+                    const chip = document.createElement('div');
+                    chip.className = 'fav-chip';
+                    chip.addEventListener('click', () => carregarClima(f.lat, f.lon, f.name));
+
+                    const labelSpan = document.createElement('span');
+                    labelSpan.textContent = `📍 ${f.name}`;
+
+                    const remSpan = document.createElement('span');
+                    remSpan.className = 'fav-remove';
+                    remSpan.title = 'Eliminar';
+                    remSpan.textContent = '×';
+                    remSpan.addEventListener('click', (ev) => removerFavorito(f.name, ev));
+
+                    chip.appendChild(labelSpan);
+                    chip.appendChild(remSpan);
+                    bar.appendChild(chip);
+                });
             } else {
                 bar.style.display = 'none';
             }
@@ -1545,38 +1654,11 @@
             `;
 
             if (isRain) {
-                stage.innerHTML = `
-                    <svg class="mascot-svg" viewBox="0 0 120 120">
-                        ${globeBase}
-                        ${modernFace}
-                        ${modernStand}
-                        <path d="M34,42 Q60,12 86,42 Z" fill="#ff6b6b" stroke="#ffa8a8" stroke-width="1.5"/>
-                        <line x1="60" y1="22" x2="60" y2="37" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
-                        <circle class="rain-drop-anim" cx="24" cy="48" r="2.6" fill="#74c0fc"/>
-                        <circle class="rain-drop-anim-delay" cx="96" cy="50" r="2.6" fill="#74c0fc"/>
-                    </svg>
-                `;
+                stage.innerHTML = `<svg class="mascot-svg" viewBox="0 0 120 120">${globeBase}${modernFace}${modernStand}<path d="M34,42 Q60,12 86,42 Z" fill="#ff6b6b" stroke="#ffa8a8" stroke-width="1.5"/><line x1="60" y1="22" x2="60" y2="37" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle class="rain-drop-anim" cx="24" cy="48" r="2.6" fill="#74c0fc"/><circle class="rain-drop-anim-delay" cx="96" cy="50" r="2.6" fill="#74c0fc"/></svg>`;
             } else if (isDay) {
-                stage.innerHTML = `
-                    <svg class="mascot-svg" viewBox="0 0 120 120">
-                        <circle cx="96" cy="24" r="11" fill="#ffd43b" opacity="0.95"/>
-                        <circle cx="96" cy="24" r="15" fill="none" stroke="#ffe066" stroke-width="1.8" stroke-dasharray="3 3"/>
-                        ${globeBase}
-                        ${modernFace}
-                        ${modernStand}
-                    </svg>
-                `;
+                stage.innerHTML = `<svg class="mascot-svg" viewBox="0 0 120 120"><circle cx="96" cy="24" r="11" fill="#ffd43b" opacity="0.95"/><circle cx="96" cy="24" r="15" fill="none" stroke="#ffe066" stroke-width="1.8" stroke-dasharray="3 3"/>${globeBase}${modernFace}${modernStand}</svg>`;
             } else {
-                stage.innerHTML = `
-                    <svg class="mascot-svg" viewBox="0 0 120 120">
-                        <path d="M94,16 A10,10 0 1,0 103,26 A8,8 0 1,1 94,16 Z" fill="#fff3bf"/>
-                        <circle cx="26" cy="26" r="2" fill="#e7f5ff"/>
-                        <circle cx="76" cy="18" r="1.6" fill="#ffd43b"/>
-                        ${globeBase}
-                        ${modernFace}
-                        ${modernStand}
-                    </svg>
-                `;
+                stage.innerHTML = `<svg class="mascot-svg" viewBox="0 0 120 120"><path d="M94,16 A10,10 0 1,0 103,26 A8,8 0 1,1 94,16 Z" fill="#fff3bf"/><circle cx="26" cy="26" r="2" fill="#e7f5ff"/><circle cx="76" cy="18" r="1.6" fill="#ffd43b"/>${globeBase}${modernFace}${modernStand}</svg>`;
             }
         }
 
@@ -1585,34 +1667,15 @@
             let isDay = forcarDiaOuNoite !== null ? forcarDiaOuNoite : verificarSeEhDiaNoLocal();
             if (code.includes('night')) isDay = false;
 
-            let icone = "☁️";
-            let textoEn = "Cloudy";
-
-            if (code.includes('clearsky')) {
-                icone = isDay ? "☀️" : "🌙";
-                textoEn = isDay ? "Clear Sky" : "Clear Night";
-            } else if (code.includes('fair') || code.includes('partlycloudy')) {
-                icone = isDay ? "⛅" : "☁️";
-                textoEn = "Partly Cloudy";
-            } else if (code.includes('cloudy')) {
-                icone = "☁️";
-                textoEn = "Cloudy";
-            } else if (code.includes('rainshowers')) {
-                icone = "🌦️";
-                textoEn = "Rain Showers";
-            } else if (code.includes('rain') || code.includes('heavyrain')) {
-                icone = "🌧️";
-                textoEn = "Rain";
-            } else if (code.includes('thunder')) {
-                icone = "⛈️";
-                textoEn = "Thunderstorm";
-            } else if (code.includes('snow')) {
-                icone = "❄️";
-                textoEn = "Snow";
-            } else if (code.includes('fog')) {
-                icone = "🌫️";
-                textoEn = "Fog";
-            }
+            let icone = "☁️", textoEn = "Cloudy";
+            if (code.includes('clearsky')) { icone = isDay ? "☀️" : "🌙"; textoEn = isDay ? "Clear Sky" : "Clear Night"; }
+            else if (code.includes('fair') || code.includes('partlycloudy')) { icone = isDay ? "⛅" : "☁️"; textoEn = "Partly Cloudy"; }
+            else if (code.includes('cloudy')) { icone = "☁️"; textoEn = "Cloudy"; }
+            else if (code.includes('rainshowers')) { icone = "🌦️"; textoEn = "Rain Showers"; }
+            else if (code.includes('rain') || code.includes('heavyrain')) { icone = "🌧️"; textoEn = "Rain"; }
+            else if (code.includes('thunder')) { icone = "⛈️"; textoEn = "Thunderstorm"; }
+            else if (code.includes('snow')) { icone = "❄️"; textoEn = "Snow"; }
+            else if (code.includes('fog')) { icone = "🌫️"; textoEn = "Fog"; }
             return { texto: traduzirCondicao(textoEn), icone, isDay };
         }
 
@@ -1623,6 +1686,7 @@
                 const lonFix = Number(lon).toFixed(4);
 
                 const res = await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${latFix}&lon=${lonFix}`);
+                if (!res.ok) return;
                 const dados = await res.json();
 
                 const timeseries = dados.properties.timeseries;
@@ -1630,8 +1694,7 @@
                 const currentSymbol = timeseries[0].data.next_1_hours?.summary?.symbol_code || timeseries[0].data.next_6_hours?.summary?.symbol_code || 'clearsky_day';
 
                 const tempAtual = Math.round(currentInstant.air_temperature);
-                const ehDiaAgora = verificarSeEhDiaNoLocal();
-                const infoClima = interpretarClimaMET(currentSymbol, ehDiaAgora);
+                const infoClima = interpretarClimaMET(currentSymbol, verificarSeEhDiaNoLocal());
 
                 document.getElementById('locationName').innerText = `📍 ${nomeLocal}`;
                 document.getElementById('tempMain').innerText = `${tempAtual}°`;
@@ -1643,12 +1706,8 @@
                     const dateStr = item.time.split('T')[0];
                     const tVal = item.data.instant.details.air_temperature;
                     const sym = item.data.next_1_hours?.summary?.symbol_code || item.data.next_6_hours?.summary?.symbol_code || 'clearsky_day';
-                    if (!dailyMap[dateStr]) {
-                        dailyMap[dateStr] = { temps: [tVal], symbols: [sym] };
-                    } else {
-                        dailyMap[dateStr].temps.push(tVal);
-                        dailyMap[dateStr].symbols.push(sym);
-                    }
+                    if (!dailyMap[dateStr]) dailyMap[dateStr] = { temps: [tVal], symbols: [sym] };
+                    else { dailyMap[dateStr].temps.push(tVal); dailyMap[dateStr].symbols.push(sym); }
                 });
 
                 const diasKeys = Object.keys(dailyMap).sort();
@@ -1667,18 +1726,15 @@
                 for (let i = 0; i < 12 && i < timeseries.length; i++) {
                     const step = timeseries[i];
                     const stepDate = new Date(step.time);
-                    let horaStr = '';
-                    let stepIsDay = true;
+                    let horaStr = '', stepIsDay = true;
                     try {
                         horaStr = stepDate.toLocaleTimeString(t.locale || userLang, { timeZone: fusoHorarioAtual, hour: '2-digit', minute: '2-digit' });
                         const horaNum = parseInt(stepDate.toLocaleTimeString('en-US', { timeZone: fusoHorarioAtual, hour12: false, hour: '2-digit' }), 10);
                         stepIsDay = horaNum >= 6 && horaNum < 18;
                     } catch (errTime) {
                         horaStr = stepDate.toLocaleTimeString(t.locale || userLang, { hour: '2-digit', minute: '2-digit' });
-                        const horaFallback = stepDate.getHours();
-                        stepIsDay = horaFallback >= 6 && horaFallback < 18;
+                        stepIsDay = stepDate.getHours() >= 6 && stepDate.getHours() < 18;
                     }
-
                     const stepTemp = Math.round(step.data.instant.details.air_temperature);
                     const stepSym = step.data.next_1_hours?.summary?.symbol_code || 'clearsky_day';
                     const stepInfo = interpretarClimaMET(stepSym, stepIsDay);
@@ -1702,8 +1758,7 @@
                     const dMin = Math.round(Math.min(...dData.temps));
                     const dSym = dData.symbols[Math.floor(dData.symbols.length / 2)] || 'clearsky_day';
                     const dInfo = interpretarClimaMET(dSym, true);
-                    const dataObj = new Date(dKey + 'T12:00:00');
-                    const diaNome = dataObj.toLocaleDateString(t.locale || userLang, { weekday: 'short' });
+                    const diaNome = new Date(dKey + 'T12:00:00').toLocaleDateString(t.locale || userLang, { weekday: 'short' });
 
                     dailyContainer.innerHTML += `
                         <div class="daily-row">
@@ -1712,10 +1767,7 @@
                             <span>↑ ${dMax}° / ↓ ${dMin}°</span>
                         </div>`;
                 }
-
-            } catch (e) {
-                console.error(e);
-            }
+            } catch (e) {}
         }
 
         async function buscarCidade() {
@@ -1727,10 +1779,7 @@
                 const data = await res.json();
                 if (data.results && data.results.length > 0) {
                     const c = data.results[0];
-                    if (c.timezone) {
-                        fusoHorarioAtual = c.timezone;
-                        atualizarRelogio();
-                    }
+                    if (c.timezone) { fusoHorarioAtual = c.timezone; atualizarRelogio(); }
                     carregarClima(c.latitude, c.longitude, `${c.name}, ${c.admin1 || c.country}`);
                 } else {
                     alert("Ubicación no encontrada.");
@@ -1749,25 +1798,18 @@
                 const addr = data.address || {};
                 const ciudad = addr.city || addr.town || addr.village || addr.municipality || "Región Local";
                 const estado = addr.state || addr.country || "";
-                const nomeCompleto = estado ? `${ciudad}, ${estado}` : ciudad;
-                carregarClima(lat, lon, nomeCompleto);
+                carregarClima(lat, lon, estado ? `${ciudad}, ${estado}` : ciudad);
             } catch (e) {
                 carregarClima(lat, lon, "Ubicación Exacta");
             }
         }
 
         function usarLocalizacaoGPS() {
-            if (!("geolocation" in navigator)) {
-                alert(t.gpsDenied);
-                return;
-            }
+            if (!("geolocation" in navigator)) { alert(t.gpsDenied); return; }
             document.getElementById('locationName').innerText = t.locatingText;
             navigator.geolocation.getCurrentPosition(
                 (pos) => obterNomePorCoordenadas(pos.coords.latitude, pos.coords.longitude),
-                (err) => {
-                    alert(t.gpsDenied);
-                    detectarLocalizacaoPorIP();
-                },
+                () => { alert(t.gpsDenied); detectarLocalizacaoPorIP(); },
                 { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
             );
         }
@@ -1777,10 +1819,7 @@
                 const ipRes = await fetch('https://get.geojs.io/v1/ip/geo.json');
                 const ipData = await ipRes.json();
                 if (ipData && ipData.latitude && ipData.longitude) {
-                    if (ipData.timezone) {
-                        fusoHorarioAtual = ipData.timezone;
-                        atualizarRelogio();
-                    }
+                    if (ipData.timezone) { fusoHorarioAtual = ipData.timezone; atualizarRelogio(); }
                     const localIp = ipData.region ? `${ipData.city}, ${ipData.region}` : `${ipData.city}, ${ipData.country}`;
                     carregarClima(parseFloat(ipData.latitude), parseFloat(ipData.longitude), localIp);
                 } else {
@@ -1791,9 +1830,7 @@
             }
         }
 
-        async function detectarLocalizacaoAutomatica() {
-            await detectarLocalizacaoPorIP();
-        }
+        async function detectarLocalizacaoAutomatica() { await detectarLocalizacaoPorIP(); }
 
         aplicarIdiomaInterface();
         detectarLocalizacaoAutomatica();
