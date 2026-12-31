@@ -439,7 +439,7 @@
         </div>
         <div class="hubs-ticker-meta">
             <span>
-                <strong>Note &amp; margin of error:</strong> Reference exchange rates provided by <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" class="credit-link">ExchangeRate-API</a> (periodic cache of ~5 min, excluding bank fees, spreads, or taxes); exchange status estimated locally in UTC without live feed (up to ~15 min margin, excluding national holidays, local DST shifts, or shortened sessions). Updated at <b id="hubsTickerUpdated">--:--:--</b>.
+                <strong>Note &amp; margin of error:</strong> Reference exchange rates provided by <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" class="credit-link">ExchangeRate-API</a> (periodic cache of ~5 min, excluding bank fees, spreads, or taxes); exchange status estimated locally in UTC without live feed (up to ~15 min margin, excluding national holidays, local DST shifts, or shortened sessions). Updated at <b id="hubsTickerUpdated" translate="no">--:--:--</b>.
             </span>
             <a href="#guide_bolsas" class="credit-link">View opening &amp; closing hours</a>
         </div>
@@ -460,12 +460,12 @@
         <div class="hero-section">
             <div class="location-header">
                 <div class="location-name" id="locationName">📍 New York, NY</div>
-                <div class="live-clock" id="liveClock">🕒 --:--:--</div>
+                <div class="live-clock" id="liveClock"><span translate="no">🕒</span> <span id="liveClockText" translate="no">--:--:--</span></div>
             </div>
-            <div class="temp-main" id="tempMain">20°</div>
+            <div class="temp-main" id="tempMain" translate="no">20°</div>
             <div class="condition-text" id="conditionText">Clear Sky</div>
-            <div class="temp-min-max" id="tempMinMax">↑ 24° / ↓ 15°</div>
-            <div class="feels-like" id="feelsLike">Feels like 21°</div>
+            <div class="temp-min-max" id="tempMinMax" translate="no">↑ 24° / ↓ 15°</div>
+            <div class="feels-like" id="feelsLike">Feels like <span translate="no">21°</span></div>
             <div class="summary-box" id="summaryBox">Syncing local forecast...</div>
             <div class="hero-context-note" id="heroContextNote">
                 <p><strong>Platform overview:</strong> Global Metis brings together local weather data, the selected city's time zone, reference exchange rates, an exchange radar, and financial calculators in one structure for fast daily lookup.</p>
@@ -498,7 +498,7 @@
                     <option value="BRL">BRL</option>
                 </select>
             </div>
-            <div class="converter-result" id="convResult">= $100.00 USD</div>
+            <div class="converter-result" id="convResult" translate="no">= $100.00 USD</div>
             <div class="tool-info" id="convInfoBox"></div>
         </div>
 
@@ -581,7 +581,7 @@
                 </div>
             </div>
             <button type="button" class="calc-btn" id="btnCalcCompound" onclick="calcularJurosCompostos()">Calculate Growth</button>
-            <div class="calc-result-box" id="ciResultBox"></div>
+            <div class="calc-result-box" id="ciResultBox" translate="no"></div>
             <div class="tool-info" id="ciInfoBox"></div>
         </div>
 
@@ -621,7 +621,7 @@
                 </div>
             </div>
             <button type="button" class="calc-btn" id="btnCalcLoan" onclick="calcularFinanciamento()">Calculate Payments</button>
-            <div class="calc-result-box" id="loanResultBox"></div>
+            <div class="calc-result-box" id="loanResultBox" translate="no"></div>
             <div class="tool-info" id="loanInfoBox"></div>
         </div>
 
@@ -888,6 +888,54 @@
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;');
+        }
+
+        function tradutorNavegadorAtivo() {
+            const h = document.documentElement;
+            return h.classList.contains('translated-ltr') ||
+                   h.classList.contains('translated-rtl') ||
+                   !!document.querySelector('font.skiptranslate, iframe.skiptranslate');
+        }
+
+        function formatarHoraRegraUsuario(date, timeZone, incluirSegundos = true) {
+            const opts = {
+                timeZone,
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            };
+            if (incluirSegundos) opts.second = '2-digit';
+
+            let parts;
+            try {
+                parts = new Intl.DateTimeFormat('en-US', opts).formatToParts(date);
+            } catch (e) {
+                parts = new Intl.DateTimeFormat('en-US', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    ...(incluirSegundos ? { second: '2-digit' } : {}),
+                    hour12: true
+                }).formatToParts(date);
+            }
+
+            const map = {};
+            parts.forEach(p => { map[p.type] = p.value; });
+
+            const periodo = (map.dayPeriod || '').toUpperCase();
+            let horaNum = parseInt(map.hour || '0', 10);
+
+            if (periodo === 'PM') {
+                if (horaNum < 12) horaNum += 12;
+                const hh = String(horaNum).padStart(2, '0');
+                return incluirSegundos
+                    ? `${hh}:${map.minute}:${map.second}`
+                    : `${hh}:${map.minute}`;
+            }
+
+            const hh = String(horaNum).padStart(2, '0');
+            return incluirSegundos
+                ? `${hh}:${map.minute}:${map.second} AM`
+                : `${hh}:${map.minute} AM`;
         }
 
         function alternarPainelMenu() {
@@ -1310,12 +1358,15 @@
 
         let fusoHorarioAtual = Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/New_York';
         function atualizarRelogio() {
-            try {
-                const agora = new Date().toLocaleTimeString(t.locale || userLang, { timeZone: fusoHorarioAtual, hour: '2-digit', minute: '2-digit', second: '2-digit' });
-                document.getElementById('liveClock').innerText = `🕒 ${agora}`;
-            } catch (e) {
-                document.getElementById('liveClock').innerText = `🕒 ${new Date().toLocaleTimeString()}`;
+            const elTexto = document.getElementById('liveClockText');
+            const agora = formatarHoraRegraUsuario(new Date(), fusoHorarioAtual, true);
+            if (elTexto) {
+                if (tradutorNavegadorAtivo() && elTexto.querySelector('font')) return;
+                if (elTexto.textContent !== agora) elTexto.textContent = agora;
+                return;
             }
+            const el = document.getElementById('liveClock');
+            if (el) el.textContent = `🕒 ${agora}`;
         }
         atualizarRelogio();
         setInterval(atualizarRelogio, 1000);
@@ -1414,23 +1465,37 @@
             const track = document.getElementById('hubsTickerTrack');
             if (!track) return;
             const hubs = montarDados19Hubs();
-            const construirBloco = (passada) => hubs.map((h) => `
-                <a class="hub-ticker-chip" href="${h.href}" aria-label="${escaparHtml(h.label)}: ${escaparHtml(h.value)} (${h.open ? 'Open' : 'Closed'})" ${passada > 0 ? 'aria-hidden="true" tabindex="-1"' : ''}>
-                    <span class="hub-chip-dot ${h.open ? 'open' : 'closed'}"></span>
-                    <span>${escaparHtml(h.label)}</span>
-                    <span class="hub-chip-val">${escaparHtml(h.value)}</span>
-                </a>
-            `).join('');
+            const existingChips = track.querySelectorAll('.hub-ticker-chip');
 
-            track.innerHTML = construirBloco(0) + construirBloco(1);
+            if (tradutorNavegadorAtivo() && existingChips.length === hubs.length * 2) {
+                hubs.forEach((h, idx) => {
+                    [idx, idx + hubs.length].forEach(pos => {
+                        const chip = existingChips[pos];
+                        if (!chip) return;
+                        const dot = chip.querySelector('.hub-chip-dot');
+                        if (dot) dot.className = `hub-chip-dot ${h.open ? 'open' : 'closed'}`;
+                        const valEl = chip.querySelector('.hub-chip-val');
+                        if (valEl && valEl.textContent !== h.value) valEl.textContent = h.value;
+                    });
+                });
+            } else {
+                const construirBloco = (passada) => hubs.map((h) => `
+                    <a class="hub-ticker-chip" href="${h.href}" aria-label="${escaparHtml(h.label)}: ${escaparHtml(h.value)} (${h.open ? 'Open' : 'Closed'})" ${passada > 0 ? 'aria-hidden="true" tabindex="-1"' : ''}>
+                        <span class="hub-chip-dot ${h.open ? 'open' : 'closed'}"></span>
+                        <span>${escaparHtml(h.label)}</span>
+                        <span class="hub-chip-val" translate="no">${escaparHtml(h.value)}</span>
+                    </a>
+                `).join('');
+
+                track.innerHTML = construirBloco(0) + construirBloco(1);
+            }
 
             const upd = document.getElementById('hubsTickerUpdated');
             if (upd) {
-                upd.textContent = new Date().toLocaleTimeString(t.locale || 'en-US', {
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    second: '2-digit'
-                });
+                const horaUpd = formatarHoraRegraUsuario(new Date(), fusoHorarioAtual, true);
+                if (!(tradutorNavegadorAtivo() && upd.querySelector('font')) && upd.textContent !== horaUpd) {
+                    upd.textContent = horaUpd;
+                }
             }
         }
         setInterval(renderizarTicker19Hubs, 30000);
@@ -1699,7 +1764,7 @@
                 document.getElementById('locationName').innerText = `📍 ${nomeLocal}`;
                 document.getElementById('tempMain').innerText = `${tempAtual}°`;
                 document.getElementById('conditionText').innerText = infoClima.texto;
-                document.getElementById('feelsLike').innerText = `${t.feelsLike} ${Math.round(currentInstant.air_temperature)}°`;
+                document.getElementById('feelsLike').innerHTML = `${t.feelsLike} <span translate="no">${Math.round(currentInstant.air_temperature)}°</span>`;
 
                 const dailyMap = {};
                 timeseries.forEach(item => {
@@ -1728,11 +1793,11 @@
                     const stepDate = new Date(step.time);
                     let horaStr = '', stepIsDay = true;
                     try {
-                        horaStr = stepDate.toLocaleTimeString(t.locale || userLang, { timeZone: fusoHorarioAtual, hour: '2-digit', minute: '2-digit' });
+                        horaStr = formatarHoraRegraUsuario(stepDate, fusoHorarioAtual, false);
                         const horaNum = parseInt(stepDate.toLocaleTimeString('en-US', { timeZone: fusoHorarioAtual, hour12: false, hour: '2-digit' }), 10);
                         stepIsDay = horaNum >= 6 && horaNum < 18;
                     } catch (errTime) {
-                        horaStr = stepDate.toLocaleTimeString(t.locale || userLang, { hour: '2-digit', minute: '2-digit' });
+                        horaStr = formatarHoraRegraUsuario(stepDate, Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC', false);
                         stepIsDay = stepDate.getHours() >= 6 && stepDate.getHours() < 18;
                     }
                     const stepTemp = Math.round(step.data.instant.details.air_temperature);
@@ -1742,10 +1807,10 @@
 
                     horaScroll.innerHTML += `
                         <div class="hour-item">
-                            <span>${horaStr}</span>
+                            <span translate="no">${horaStr}</span>
                             <span style="font-size:20px;">${stepInfo.icone}</span>
-                            <span>${stepTemp}°</span>
-                            <span style="font-size:11px; color:#a5d8ff;">💧${Math.round(pop)}%</span>
+                            <span translate="no">${stepTemp}°</span>
+                            <span style="font-size:11px; color:#a5d8ff;" translate="no">💧${Math.round(pop)}%</span>
                         </div>`;
                 }
 
@@ -1764,7 +1829,7 @@
                         <div class="daily-row">
                             <span translate="no" style="text-transform:capitalize;">${diaNome}</span>
                             <span>${dInfo.icone}</span>
-                            <span>↑ ${dMax}° / ↓ ${dMin}°</span>
+                            <span translate="no">↑ ${dMax}° / ↓ ${dMin}°</span>
                         </div>`;
                 }
             } catch (e) {}
