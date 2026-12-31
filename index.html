@@ -902,40 +902,24 @@
                 timeZone,
                 hour: '2-digit',
                 minute: '2-digit',
-                hour12: true
+                hourCycle: 'h23'
             };
             if (incluirSegundos) opts.second = '2-digit';
 
-            let parts;
             try {
-                parts = new Intl.DateTimeFormat('en-US', opts).formatToParts(date);
+                return new Intl.DateTimeFormat('en-GB', opts)
+                    .format(date)
+                    .replace(/^24:/, '00:');
             } catch (e) {
-                parts = new Intl.DateTimeFormat('en-US', {
+                return new Intl.DateTimeFormat('en-GB', {
                     hour: '2-digit',
                     minute: '2-digit',
                     ...(incluirSegundos ? { second: '2-digit' } : {}),
-                    hour12: true
-                }).formatToParts(date);
+                    hourCycle: 'h23'
+                })
+                    .format(date)
+                    .replace(/^24:/, '00:');
             }
-
-            const map = {};
-            parts.forEach(p => { map[p.type] = p.value; });
-
-            const periodo = (map.dayPeriod || '').toUpperCase();
-            let horaNum = parseInt(map.hour || '0', 10);
-
-            if (periodo === 'PM') {
-                if (horaNum < 12) horaNum += 12;
-                const hh = String(horaNum).padStart(2, '0');
-                return incluirSegundos
-                    ? `${hh}:${map.minute}:${map.second}`
-                    : `${hh}:${map.minute}`;
-            }
-
-            const hh = String(horaNum).padStart(2, '0');
-            return incluirSegundos
-                ? `${hh}:${map.minute}:${map.second} AM`
-                : `${hh}:${map.minute} AM`;
         }
 
         function alternarPainelMenu() {
