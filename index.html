@@ -862,7 +862,7 @@
         <p class="footer-credits" id="footerCredits">
             Weather data provided by the <a href="https://www.met.no/" target="_blank" rel="noopener noreferrer" class="credit-link">Norwegian Meteorological Institute (MET Norway)</a> under CC BY 4.0 · Reference exchange rates provided by <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" class="credit-link">ExchangeRate-API</a>
         </p>
-        <p class="footer-copyright">&copy; 2026 Global Weather &amp; Markets. All rights reserved.</p>
+        <p class="footer-copyright">&copy; <span id="copyrightYear" translate="no">2026</span> Global Weather &amp; Markets. All rights reserved.</p>
     </footer>
 
     <!-- Cookie Banner -->
@@ -919,6 +919,15 @@
                 })
                     .format(date)
                     .replace(/^24:/, '00:');
+            }
+        }
+
+        function atualizarAnoCopyright() {
+            const anoEl = document.getElementById('copyrightYear');
+            if (!anoEl) return;
+            const textoAno = String(new Date().getFullYear());
+            if (!(tradutorNavegadorAtivo() && anoEl.querySelector('font')) && anoEl.textContent !== textoAno) {
+                anoEl.textContent = textoAno;
             }
         }
 
@@ -1284,6 +1293,7 @@
             document.getElementById('btnAccept').innerText = t.accept;
             document.getElementById('footerCredits').innerHTML = t.credits;
 
+            atualizarAnoCopyright();
             atualizarRadarBolsas();
             converterMoedas();
             calcularJurosCompostos();
@@ -1787,14 +1797,12 @@
                     const stepTemp = Math.round(step.data.instant.details.air_temperature);
                     const stepSym = step.data.next_1_hours?.summary?.symbol_code || 'clearsky_day';
                     const stepInfo = interpretarClimaMET(stepSym, stepIsDay);
-                    const pop = step.data.next_1_hours?.details?.probability_of_precipitation || 0;
 
                     horaScroll.innerHTML += `
                         <div class="hour-item">
                             <span translate="no">${horaStr}</span>
                             <span style="font-size:20px;">${stepInfo.icone}</span>
                             <span translate="no">${stepTemp}°</span>
-                            <span style="font-size:11px; color:#a5d8ff;" translate="no">💧${Math.round(pop)}%</span>
                         </div>`;
                 }
 
